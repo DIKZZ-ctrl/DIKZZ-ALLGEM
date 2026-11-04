@@ -54,34 +54,76 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
 .bar i{display:block;height:100%;background:var(--acc)}
 .submitwrap{text-align:center;margin:20px 0 40px}
 </style>
+<style>
+#timer{font-variant-numeric:tabular-nums;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:3px 10px}
+#timer.low{color:var(--bad);border-color:var(--bad)}
+.prog{max-width:900px;margin:6px auto 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.navbtns{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.navbtns button{flex:1;padding:10px}
+.flag.on{background:var(--warns);color:var(--warn);border-color:var(--warn)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.pal button{padding:6px 0;font-size:13px;position:relative}
+.pal button.ans{background:var(--accs);border-color:var(--acc)}
+.pal button.cur{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+.pal button.ok{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.pal button.no{background:var(--bads);border-color:var(--bad);color:var(--bad)}
+.pal button.fl::after{content:"⚑";position:absolute;top:-6px;right:-3px;font-size:11px;color:var(--warn)}
+.pal .lab{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:4px}
+.legend{font-size:12px;color:var(--mute);margin-top:8px}
+.setup label{margin-right:14px}
+.setup input[type=number]{width:70px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.sumq{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.sumq:hover{background:var(--bg)}
+.sumq .st{font-weight:700;min-width:22px}
+.sumq .st.ok{color:var(--ok)}.sumq .st.no{color:var(--bad)}
+.sumq small{color:var(--mute)}
+.kbd{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
+</style>
 </head>
 <body>
 <header>
 <div class="hrow">
-<h1>📝 ข้อสอบจำลอง พื้นฐานวิชาชีพเวชกรรม 1 (08-014-222) — 60 ข้อ</h1>
+<h1>📝 ข้อสอบจำลอง พื้นฐานวิชาชีพเวชกรรม 1 — 60 ข้อ</h1>
+<span id="timer">00:00</span>
 <span class="stat">ตอบแล้ว <b id="sAns">0</b>/60 · ถูก <b id="sOk">–</b></span>
-<button id="mLearn" class="on">โหมดเรียนรู้</button>
-<button id="mExam">โหมดสอบ</button>
-<button id="fWrong" class="hide">ดูเฉพาะข้อผิด</button>
+<button id="bSum">สรุป</button>
 <button id="reset">เริ่มใหม่</button>
 </div>
-<nav id="nav"></nav>
+<div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div></div>
 </header>
 <main>
-<div class="intro">
-<b>วิธีใช้</b>
-<ul style="margin:6px 0;padding-left:20px">
-<li><b>โหมดเรียนรู้</b> (ค่าเริ่มต้น): อ่าน "ทบทวนแนวคิด" ของแต่ละ lecture ก่อน แล้วทำข้อสอบ — กดตัวเลือกแล้วเฉลยขึ้นทันที พร้อมเหตุผลว่าทำไมแต่ละตัวเลือกผิด</li>
-<li><b>โหมดสอบ</b>: ซ่อนสรุปแนวคิด เลือกคำตอบได้จนกด "ส่งคำตอบ" ด้านล่าง แล้วจึงเห็นเฉลยและคะแนนรายบท</li>
-<li>ตัวเลือกถูกสลับลำดับทุกครั้งที่เริ่มใหม่ เพื่อไม่ให้จำตำแหน่งคำตอบ</li>
-</ul>
+
+<div id="vStart" class="intro">
+<b>ตั้งค่าก่อนเริ่ม</b>
+<div class="setup" style="margin:8px 0 12px">
+<label><input type="radio" name="mode" value="learn" checked> โหมดเรียนรู้ — เฉลยทันทีทีละข้อ มีสรุปแนวคิดก่อนแต่ละบท · จับเวลาแบบนับขึ้น</label><br>
+<label><input type="radio" name="mode" value="exam"> โหมดสอบ — ซ่อนเฉลยจนส่ง · จับเวลาถอยหลัง <input type="number" id="mins" value="98" min="5" max="300"> นาที (หมดเวลาส่งอัตโนมัติ)</label>
+</div>
+<button class="pri" id="bStart">เริ่มทำข้อสอบ</button>
+<p class="tip" style="margin-top:12px">⏱ เวลาเริ่มต้น 98 นาที คิดตามสัดส่วนของสอบจริง (180 นาที ÷ 110 ข้อ × 60 ข้อ) · คีย์ลัด: ← → เลื่อนข้อ · 1–5 เลือกตัวเลือก ก–จ · F ปักธง</p>
 <b>สัดส่วนข้อ</b> (ข้อสอบจริง 110 ข้อ ย่อเหลือ 60 ตามสัดส่วน):
 <table id="dist"><tr><th>Lecture</th><th>ข้อสอบจริง</th><th>ชุดนี้</th></tr></table>
-<p class="tip">ที่มาเนื้อหา: โน้ตบรรยายในโปรเจกต์ MED PRO (ไฟล์ 01–10) · ข้อที่ระบุว่า "textbook consensus" หรือ "ไม่อยู่ในสไลด์" เป็นข้อมูลเสริม ไม่ใช่เนื้อหาที่อาจารย์สอนโดยตรง · นี่ไม่ใช่ข้อสอบจริงของรายวิชา</p>
+<p class="tip">ที่มาเนื้อหา: โน้ตบรรยายในโปรเจกต์ MED PRO (ไฟล์ 01–10) · ข้อที่ระบุว่า "textbook consensus" หรือ "ไม่อยู่ในสไลด์" เป็นข้อมูลเสริม · นี่ไม่ใช่ข้อสอบจริงของรายวิชา</p>
 </div>
-<div id="app"></div>
-<div class="submitwrap"><button id="submit" class="pri hide">ส่งคำตอบ</button></div>
-<div id="result" class="res hide"></div>
+
+<div id="vQuiz" class="hide">
+<details class="primer" id="primer"><summary id="primerT"></summary><div id="primerB"></div></details>
+<div class="q" id="qbox" style="margin-top:12px"></div>
+<div class="navbtns">
+<button id="bPrev">← ก่อนหน้า</button>
+<button id="bFlag" class="flag">⚑ ปักธง</button>
+<button id="bNext">ถัดไป →</button>
+</div>
+<div class="kbd">← → เลื่อนข้อ · 1–5 เลือกตัวเลือก · F ปักธง</div>
+<div class="sec" style="margin-top:14px">
+<div class="qhead"><b>ภาพรวมข้อสอบ</b><span><button id="fWrong" class="hide">เลื่อนเฉพาะข้อผิด</button> <button id="submit" class="pri hide">ส่งคำตอบ</button></span></div>
+<div class="pal" id="pal"></div>
+<div class="legend">สีเขียวอ่อน = ตอบแล้ว · ⚑ = ปักธงไว้ทบทวน · หลังเฉลย: เขียว = ถูก, แดง = ผิด</div>
+</div>
+</div>
+
+<div id="vSum" class="res hide"></div>
 </main>
 <script>const LECS=[];</script>
 <script>
@@ -887,126 +929,140 @@ why:`<b>แก่นความเข้าใจ:</b> ความสามา
 
 </script>
 <script>
-const K="กขคงจ";
-let mode="learn", graded=false, onlyWrong=false;
-const S=[]; // flat question state
+const K="กขคงจ", $=id=>document.getElementById(id);
+let mode="learn",graded=false,onlyWrong=false,cur=0,started=false,t0=0,limit=0,tick=null,usedSec=0;
+const S=[];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function fmt(s){s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")}
+const ok=s=>s.pick===s.Q.a, shown=s=>mode==="learn"?s.pick!=null:graded;
 
-function build(){
-  const app=document.getElementById("app"),nav=document.getElementById("nav"),dist=document.getElementById("dist");
-  app.innerHTML="";nav.innerHTML="";S.length=0;
-  [...dist.querySelectorAll("tr.r")].forEach(r=>r.remove());
-  let n=0,tr=0,tm=0;
-  LECS.forEach(L=>{
-    const r=el("tr","r",`<td>${L.code} ${L.title}</td><td>${L.real||"logbook"}</td><td>${L.qs.length}</td>`);dist.appendChild(r);tr+=L.real;tm+=L.qs.length;
-    const a=el("a",null,L.code);a.href="#L"+L.id;nav.appendChild(a);
-    const sec=el("section","sec");sec.id="L"+L.id;
-    sec.innerHTML=`<h2>${L.code} · ${L.title}</h2><div class="meta">${L.teacher} · ${L.qs.length} ข้อ</div>`;
-    const d=el("details","primer");d.open=mode==="learn";d.innerHTML=`<summary>📖 ทบทวนแนวคิดก่อนทำข้อสอบ</summary>${L.primer}`;
-    sec.appendChild(d);app.appendChild(sec);
-    L.qs.forEach(Q=>{
-      n++;
-      const order=shuffle(Q.o.map((_,i)=>i));
-      const st={L,Q,n,order,pick:null,box:null};S.push(st);
-      const box=el("div","q");st.box=box;
-      box.appendChild(el("div","num",`ข้อ ${n} · ${L.code}`));
-      box.appendChild(el("div","stem",Q.q));
-      order.forEach((oi,pos)=>{
-        const b=el("button","opt",`<span class="k">${K[pos]}.</span><span>${Q.o[oi][0]}</span>`);
-        b.dataset.oi=oi;b.onclick=()=>choose(st,oi);box.appendChild(b);
-      });
-      box.appendChild(el("div","exp hide"));
-      app.appendChild(box);
-    });
-  });
-  dist.appendChild(el("tr","r",`<td><b>รวม</b></td><td><b>${tr}</b></td><td><b>${tm}</b></td>`));
-  graded=false;onlyWrong=false;
-  document.getElementById("result").classList.add("hide");
-  document.getElementById("fWrong").classList.add("hide");
-  document.getElementById("submit").classList.toggle("hide",mode!=="exam");
-  stats();
+function init(){
+  S.length=0;
+  LECS.forEach(L=>L.qs.forEach(Q=>S.push({L,Q,order:shuffle(Q.o.map((_,i)=>i)),pick:null,flag:false})));
+  const d=$("dist");[...d.querySelectorAll("tr.r")].forEach(r=>r.remove());
+  let tr=0;LECS.forEach(L=>{tr+=L.real;d.insertAdjacentHTML("beforeend",`<tr class="r"><td>${L.code} ${L.title}</td><td>${L.real||"logbook"}</td><td>${L.qs.length}</td></tr>`)});
+  d.insertAdjacentHTML("beforeend",`<tr class="r"><td><b>รวม</b></td><td><b>${tr}</b></td><td><b>${S.length}</b></td></tr>`);
+  graded=false;onlyWrong=false;cur=0;started=false;clearInterval(tick);usedSec=0;$("timer").textContent="00:00";$("timer").classList.remove("low");
+  $("fWrong").classList.add("hide");$("fWrong").classList.remove("on");
+  show("vStart");stats();
+}
+function show(v){["vStart","vQuiz","vSum"].forEach(x=>$(x).classList.toggle("hide",x!==v));window.scrollTo(0,0)}
+
+function start(){
+  mode=document.querySelector("input[name=mode]:checked").value;
+  limit=mode==="exam"?Math.max(1,+$("mins").value||98)*60:0;
+  started=true;t0=Date.now();
+  $("submit").classList.toggle("hide",mode!=="exam");
+  tick=setInterval(timer,500);timer();
+  show("vQuiz");render();
+}
+function timer(){
+  usedSec=(Date.now()-t0)/1000;
+  if(mode==="exam"){const left=limit-usedSec;$("timer").textContent="⏱ "+fmt(left);$("timer").classList.toggle("low",left<300);if(left<=0)grade(true)}
+  else $("timer").textContent="⏱ "+fmt(usedSec);
 }
 
-function choose(st,oi){
-  if(st.pick!=null&&(mode==="learn"||graded))return;
-  st.pick=oi;
-  st.box.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.oi===oi));
-  if(mode==="learn")reveal(st);
-  stats();
-}
-
-function reveal(st){
-  const Q=st.Q,ok=st.pick===Q.a;
-  st.box.querySelectorAll(".opt").forEach(b=>{
-    const oi=+b.dataset.oi;b.disabled=true;b.classList.remove("sel");
-    if(oi===Q.a)b.classList.add("right");else if(oi===st.pick)b.classList.add("wrong");
+function render(){
+  const s=S[cur],L=s.L,Q=s.Q,first=S.findIndex(x=>x.L===L)===cur;
+  // primer of current lecture
+  const p=$("primer");p.classList.toggle("hide",mode==="exam"&&!graded);
+  $("primerT").textContent=`📖 ทบทวนแนวคิด ${L.code} · ${L.title}`;$("primerB").innerHTML=L.primer;
+  p.open=mode==="learn"&&first&&s.pick==null;
+  let h=`<div class="qhead"><span class="num">ข้อ ${cur+1}/${S.length} · ${L.code} ${L.title}</span><small class="stat">${L.teacher}</small></div><div class="stem">${Q.q}</div>`;
+  s.order.forEach((oi,pos)=>{
+    let c="opt";
+    if(shown(s)){if(oi===Q.a)c+=" right";else if(oi===s.pick)c+=" wrong"}
+    else if(oi===s.pick)c+=" sel";
+    h+=`<button class="${c}" data-oi="${oi}" ${shown(s)?"disabled":""}><span class="k">${K[pos]}.</span><span>${Q.o[oi][0]}</span></button>`;
   });
-  const ex=st.box.querySelector(".exp");
-  const ck=K[st.order.indexOf(Q.a)];
-  let h=`<div class="verdict ${ok?"ok":"no"}">${st.pick==null?"ไม่ได้ตอบ":ok?"✓ ถูกต้อง":"✗ ยังไม่ถูก"} — เฉลย ข้อ ${ck}</div><div class="why">${Q.why}</div><ul class="dist">`;
-  st.order.forEach((oi,pos)=>{
-    if(oi===Q.a)h+=`<li class="c"><b>${K[pos]}. ✓</b> คำตอบที่ถูก</li>`;
-    else h+=`<li><b>${K[pos]}. ✗</b> ${Q.o[oi][1]}</li>`;
-  });
-  ex.innerHTML=h+"</ul>";ex.classList.remove("hide");
+  if(shown(s)){
+    h+=`<div class="exp"><div class="verdict ${ok(s)?"ok":"no"}">${s.pick==null?"ไม่ได้ตอบ":ok(s)?"✓ ถูกต้อง":"✗ ยังไม่ถูก"} — เฉลย ข้อ ${K[s.order.indexOf(Q.a)]}</div><div class="why">${Q.why}</div><ul class="dist">`;
+    s.order.forEach((oi,pos)=>h+=oi===Q.a?`<li class="c"><b>${K[pos]}. ✓</b> คำตอบที่ถูก</li>`:`<li><b>${K[pos]}. ✗</b> ${Q.o[oi][1]}</li>`);
+    h+="</ul></div>";
+  }
+  $("qbox").innerHTML=h;
+  $("qbox").querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.oi));
+  $("bFlag").classList.toggle("on",s.flag);
+  const nav=navList(),i=nav.indexOf(cur);
+  $("bPrev").disabled=i<=0;$("bNext").disabled=i<0||i>=nav.length-1;
+  palette();stats();
 }
+function navList(){return S.map((_,i)=>i).filter(i=>!onlyWrong||!ok(S[i]))}
+function go(d){const nav=navList(),i=nav.indexOf(cur),j=i+d;if(j>=0&&j<nav.length){cur=nav[j];render();window.scrollTo(0,0)}}
+function choose(oi){const s=S[cur];if(shown(s))return;s.pick=oi;render()}
 
+function palette(){
+  let h="",last=null;
+  S.forEach((s,i)=>{
+    if(s.L!==last){h+=`<div class="lab">${s.L.code}</div>`;last=s.L}
+    let c=s.pick!=null?"ans":"";
+    if(shown(s)||(graded&&s.pick==null))c=ok(s)?"ok":"no";
+    if(i===cur)c+=" cur";if(s.flag)c+=" fl";
+    if(onlyWrong&&ok(s))c+=" hide";
+    h+=`<button class="${c}" data-i="${i}">${i+1}</button>`;
+  });
+  $("pal").innerHTML=h;
+  $("pal").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();window.scrollTo(0,0)});
+}
 function stats(){
-  const ans=S.filter(s=>s.pick!=null).length;
-  document.getElementById("sAns").textContent=ans;
-  const show=mode==="learn"||graded;
-  document.getElementById("sOk").textContent=show?S.filter(s=>s.pick===s.Q.a).length:"–";
+  const a=S.filter(s=>s.pick!=null).length;
+  $("sAns").textContent=a;$("pbar").style.width=(a/S.length*100)+"%";
+  $("sOk").textContent=(mode==="learn"||graded)?S.filter(ok).length:"–";
 }
 
-function grade(){
+function grade(auto){
+  if(graded)return;
   const left=S.filter(s=>s.pick==null).length;
-  if(left&&!confirm(`ยังไม่ได้ตอบ ${left} ข้อ ส่งคำตอบเลยไหม`))return;
-  graded=true;S.forEach(reveal);stats();
-  document.getElementById("submit").classList.add("hide");
-  document.getElementById("fWrong").classList.remove("hide");
-  report();
+  if(!auto&&left&&!confirm(`ยังไม่ได้ตอบ ${left} ข้อ ส่งคำตอบเลยไหม`))return;
+  graded=true;clearInterval(tick);timer();stats();
+  $("submit").classList.add("hide");$("fWrong").classList.remove("hide");
+  if(auto)alert("หมดเวลา — ระบบส่งคำตอบให้อัตโนมัติ");
+  summary();
 }
 
-function report(){
-  const R=document.getElementById("result");
-  const tot=S.filter(s=>s.pick===s.Q.a).length;
-  let h=`<h2 style="margin-top:0">ผลการสอบ: ${tot}/60 (${(tot/60*100).toFixed(1)}%)</h2><table><tr><th>Lecture</th><th>ถูก</th><th style="width:40%"></th></tr>`;
-  LECS.forEach(L=>{
-    const qs=S.filter(s=>s.L===L),c=qs.filter(s=>s.pick===s.Q.a).length,p=c/qs.length*100;
-    h+=`<tr><td><a href="#L${L.id}">${L.code}</a> ${L.title}</td><td>${c}/${qs.length}</td><td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`;
+function summary(){
+  const tot=S.filter(ok).length,ans=S.filter(s=>s.pick!=null).length,final=mode==="exam"?graded:true;
+  let h=`<h2 style="margin-top:0">สรุปข้อสอบ</h2>`;
+  if(mode==="exam"&&!graded){
+    h+=`<p>โหมดสอบ: ตอบแล้ว <b>${ans}/${S.length}</b> ข้อ · ปักธง ${S.filter(s=>s.flag).length} ข้อ · เวลาที่ใช้ ${fmt(usedSec)} — คะแนนและเฉลยจะแสดงหลังกดส่งคำตอบ</p>`;
+  }else{
+    h+=`<p style="font-size:18px">คะแนน <b>${tot}/${S.length}</b> (${(tot/S.length*100).toFixed(1)}%) · ตอบ ${ans} ข้อ · เวลาที่ใช้ <b>${fmt(usedSec)}</b> (เฉลี่ย ${ans?fmt(usedSec/ans):"–"} ต่อข้อ)</p>`;
+    h+=`<table><tr><th>Lecture</th><th>ถูก/ทั้งหมด</th><th style="width:38%"></th></tr>`;
+    LECS.forEach(L=>{const q=S.filter(s=>s.L===L),c=q.filter(ok).length;
+      h+=`<tr><td>${L.code} ${L.title}</td><td>${c}/${q.length}</td><td><div class="bar"><i style="width:${c/q.length*100}%"></i></div></td></tr>`});
+    h+=`</table>`;
+    const weak=LECS.filter(L=>{const q=S.filter(s=>s.L===L);return q.filter(ok).length/q.length<0.6});
+    if(weak.length)h+=`<p class="tip">ควรทบทวน: ${weak.map(L=>L.code).join(", ")} (ได้ต่ำกว่า 60%)</p>`;
+  }
+  h+=`<h3>รายข้อ <small class="stat">(กดเพื่อไปที่ข้อนั้น)</small></h3>`;
+  S.forEach((s,i)=>{
+    const rev=final&&(mode==="exam"||s.pick!=null);
+    const st=s.pick==null?(rev?`<span class="st no">–</span>`:`<span class="st">○</span>`):rev?(ok(s)?`<span class="st ok">✓</span>`:`<span class="st no">✗</span>`):`<span class="st">●</span>`;
+    let d=`<b>${i+1}.</b> ${s.Q.q.replace(/<[^>]+>/g,"").slice(0,110)}…`;
+    if(rev)d+=`<br><small>ตอบ: ${s.pick==null?"—":s.Q.o[s.pick][0]}${ok(s)?"":` · เฉลย: <b>${s.Q.o[s.Q.a][0]}</b>`}</small>`;
+    h+=`<div class="sumq" data-i="${i}">${st}<div>${d}${s.flag?" ⚑":""}</div></div>`;
   });
-  R.innerHTML=h+`</table><p class="tip">ทบทวนบทที่ได้ต่ำกว่า 60% ก่อน — กด "ดูเฉพาะข้อผิด" ด้านบนเพื่ออ่านเฉลยเฉพาะข้อที่พลาด</p>`;
-  R.classList.remove("hide");R.scrollIntoView({behavior:"smooth"});
+  h+=`<div class="navbtns"><button id="bBack" class="pri">กลับไปที่ข้อสอบ</button></div>`;
+  $("vSum").innerHTML=h;show("vSum");
+  $("vSum").querySelectorAll(".sumq").forEach(r=>r.onclick=()=>{cur=+r.dataset.i;show("vQuiz");render()});
+  $("bBack").onclick=()=>{show("vQuiz");render()};
 }
 
-function setMode(m){
-  if(m===mode)return;
-  if(S.some(s=>s.pick!=null)&&!confirm("เปลี่ยนโหมดจะล้างคำตอบทั้งหมด ดำเนินการต่อไหม"))return;
-  mode=m;
-  document.getElementById("mLearn").classList.toggle("on",m==="learn");
-  document.getElementById("mExam").classList.toggle("on",m==="exam");
-  build();window.scrollTo(0,0);
-}
-
-document.getElementById("mLearn").onclick=()=>setMode("learn");
-document.getElementById("mExam").onclick=()=>setMode("exam");
-document.getElementById("submit").onclick=grade;
-document.getElementById("reset").onclick=()=>{if(confirm("ล้างคำตอบและสลับตัวเลือกใหม่?")){build();window.scrollTo(0,0)}};
-document.getElementById("fWrong").onclick=e=>{
-  onlyWrong=!onlyWrong;e.target.classList.toggle("on",onlyWrong);
-  S.forEach(s=>s.box.classList.toggle("hide",onlyWrong&&s.pick===s.Q.a));
-  document.querySelectorAll("details.primer").forEach(d=>d.classList.toggle("hide",onlyWrong));
-};
-build();
+$("bStart").onclick=start;
+$("bPrev").onclick=()=>go(-1);$("bNext").onclick=()=>go(1);
+$("bFlag").onclick=()=>{S[cur].flag=!S[cur].flag;render()};
+$("submit").onclick=()=>grade(false);
+$("bSum").onclick=()=>{if(started)summary()};
+$("fWrong").onclick=e=>{onlyWrong=!onlyWrong;e.target.classList.toggle("on",onlyWrong);
+  if(onlyWrong&&ok(S[cur])){const w=navList();if(w.length)cur=w[0]}render()};
+$("reset").onclick=()=>{if(!started||confirm("ล้างคำตอบ เวลา และสลับตัวเลือกใหม่?"))init()};
+document.addEventListener("keydown",e=>{
+  if($("vQuiz").classList.contains("hide")||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key==="f"||e.key==="F")$("bFlag").click();
+  else if(/^[1-5]$/.test(e.key)){const s=S[cur];const oi=s.order[+e.key-1];if(oi!=null)choose(oi)}
+});
+init();
 </script>
-<!--auto-home-btn-->
-<a href="index.html" class="auto-home-btn" aria-label="กลับไปหน้าเมนู">&#8592; เมนู</a>
-<style>
-.auto-home-btn{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;background:#ffffff;color:#1f2937;border:1px solid rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.18);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.auto-home-btn:hover,.auto-home-btn:focus-visible{background:#f3f4f6;outline:none}
-@media (prefers-color-scheme:dark){.auto-home-btn{background:#1f2937;color:#f3f4f6;border-color:rgba(255,255,255,.2)}.auto-home-btn:hover,.auto-home-btn:focus-visible{background:#374151}}
-@media print{.auto-home-btn{display:none!important}}
-</style>
 </body>
 </html>
