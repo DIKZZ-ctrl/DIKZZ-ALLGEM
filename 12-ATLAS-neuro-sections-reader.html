@@ -39,6 +39,15 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;
 .bar h2{font-size:20px;color:#fff;flex:1 1 220px}
 .tog{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid #3a4560;background:#182034;color:#e6e9ef;font:inherit;font-size:14px;cursor:pointer}
 .tog[aria-pressed=true]{background:#e6e9ef;color:#0b0e15}
+.flip{position:relative;display:grid;perspective:1600px}
+.flip>.face{grid-area:1/1;align-self:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.4,.2,.2,1)}
+.flip .back{transform:rotateY(180deg);background:#fff;border-radius:6px;padding:6px}
+.flip .back img{display:block;width:100%;height:auto}
+.flip.flipped .front{transform:rotateY(-180deg)}
+.flip.flipped .back{transform:rotateY(0)}
+.fbtn{position:absolute;right:-6px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;min-height:64px;padding:8px 6px;border-radius:12px 0 0 12px;border:1px solid #3a4560;border-right:0;background:rgba(24,32,52,.92);color:#fff;font:inherit;font-size:12px;line-height:1.2;cursor:pointer;box-shadow:-2px 2px 10px rgba(0,0,0,.4)}
+.fbtn b{font-size:20px;line-height:1}
+.fbtn:hover{background:#26314f}
 .slide{position:relative;margin:0 auto;max-width:100%}
 .slide img{display:block;width:100%;height:auto;border-radius:6px;user-select:none}
 .slide svg{position:absolute;inset:0;width:100%;height:100%}
@@ -77,6 +86,7 @@ footer{display:block;color:var(--mute);font-size:13px;padding:0 max(4vw,16px) 30
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:4px}.pin{width:22px;height:22px;font-size:11px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.fbtn{min-width:44px;font-size:11px;right:-4px}}
 </style>
 </head>
 <body>
@@ -87,7 +97,11 @@ footer{display:block;color:var(--mute);font-size:13px;padding:0 max(4vw,16px) 30
 <div class="bar"><h2 id="ttl"></h2>
 <button class="tog" id="tCirc" aria-pressed="true">แสดงวง</button>
 <button class="tog" id="tQuiz" aria-pressed="false">ฝึกจำ (ซ่อนชื่อ)</button></div>
-<div class="slide" id="slide"><img id="img" alt=""><svg id="svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+<div class="flip" id="flip">
+<div class="face front slide" id="slide"><img id="img" alt=""><svg id="svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+<div class="face back"><img id="dimg" alt=""></div>
+<button class="fbtn" id="fbtn" aria-pressed="false" title="พลิกดูภาพวาด (กด F)"><b>⟲</b><span id="flab">ภาพวาด</span></button>
+</div>
 <div class="nav2"><button class="tog" id="prev">← ระดับก่อนหน้า</button><button class="tog" id="next">ระดับถัดไป →</button></div>
 </div>
 <div class="card" id="card"></div>
@@ -133,7 +147,7 @@ function go(i,keepHash){
   if(!keepHash) history.replaceState(null,'','#'+s.id);
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-current',+c.dataset.i===cur));
   document.querySelector(`.chip[data-i="${cur}"]`).scrollIntoView({block:'nearest',inline:'center'});
-  $('ttl').textContent=s.title; $('img').src='12-ATLAS-neuro-sections-reader/'+s.id+'.jpg'; $('img').alt='Myelin-stained section: '+s.title;
+  $('ttl').textContent=s.title; $('img').src='12-ATLAS-neuro-sections-reader/'+s.id+'.jpg'; $('dimg').src='12-ATLAS-neuro-sections-reader/'+s.id+'d.jpg'; $('dimg').alt='Line drawing with labels: '+s.title; setFlip(false); $('img').alt='Myelin-stained section: '+s.title;
   $('how').textContent=LV[s.id][0]; $('clin').textContent=LV[s.id][1];
   $('svg').innerHTML=s.marks.map((m,j)=>`<path data-j="${j}" d="${smooth(m[1])}" stroke="${SYS[S[m[0]][2]][1]}" fill="${SYS[S[m[0]][2]][1]}"/>`).join('');
   document.querySelectorAll('.pin').forEach(p=>p.remove());
@@ -157,13 +171,15 @@ function render(){
   c.innerHTML=`<h3>${sel+1}. ${esc(n)}</h3><span class="tag">${typeTH[t]}</span><span class="tag"><i class="sw" style="background:${SYS[sy][1]}"></i>${esc(SYS[sy][0])}</span>
   <dl><dt>หน้าที่</dt><dd>${esc(f)}</dd><dt>เชื่อมต่อ</dt><dd>${esc(cn)}</dd><dt>ถ้าเสียหาย</dt><dd>${esc(l)}</dd></dl>`;
 }
-function pick(j){sel=sel===j?-1:j;render();if(sel>=0&&innerWidth<900)$('card').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function setFlip(on){$('flip').classList.toggle('flipped',on);$('fbtn').setAttribute('aria-pressed',on);$('flab').textContent=on?'ภาพจริง':'ภาพวาด';$('slide').setAttribute('aria-hidden',on);document.querySelector('.back').setAttribute('aria-hidden',!on)}
+$('fbtn').onclick=()=>setFlip(!$('flip').classList.contains('flipped'));
+function pick(j){setFlip(false);sel=sel===j?-1:j;render();if(sel>=0&&innerWidth<900)$('card').scrollIntoView({behavior:'smooth',block:'nearest'})}
 $('slide').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)pick(+t.dataset.j)});
 $('lst').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)pick(+t.dataset.j)});
 $('tCirc').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('stage').classList.toggle('hide',!on)};
 $('tQuiz').onclick=function(){quiz=!quiz;this.setAttribute('aria-pressed',quiz);shown=new Set();render()};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='f'||e.key==='F')$('fbtn').click()});
 document.querySelectorAll('.stack tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=document.querySelectorAll('.stack th')[i].textContent));
 const fromHash=()=>{const i=SEC.findIndex(s=>'#'+s.id===location.hash);go(i<0?0:i,true)};
 addEventListener('hashchange',fromHash);fromHash();
