@@ -53,8 +53,8 @@ const P=Q.map((q,i)=>{let a=[0,1,2,3,4],r=i*7919+268;for(let k=4;k>0;k--){r=(r*1
 let cur=0,qStart=Date.now(),list=Q.map((_,i)=>i);
 const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 setInterval(()=>{S.el++;$("tm").textContent=fmt(S.el);if(S.el%10==0)save()},1000);
-$("flt").innerHTML='<option value="all">All topics (51)</option>'+Object.keys(SEC).map(k=>`<option value="${k}">${SEC[k]} (${Q.filter(q=>q.s==k).length})</option>`).join("")+'<option value="wrong">Wrong answers only</option><option value="todo">Unanswered only</option>';
-$("flt").onchange=e=>{const v=e.target.value;list=Q.map((_,i)=>i).filter(i=>v=="all"||Q[i].s==v||(v=="wrong"&&S.ans[i]!=null&&S.ans[i]!=Q[i].a)||(v=="todo"&&S.ans[i]==null));cur=0;show()};
+$("flt").innerHTML='<option value="all">All topics (51)</option>'+Object.keys(SEC).map(k=>`<option value="${k}">${SEC[k]} (${Q.filter(q=>q.s==k).length})</option>`).join("")+`<option value="star">⭐ Starred only (${Q.filter(q=>q.k).length})</option><option value="wrong">Wrong answers only</option><option value="todo">Unanswered only</option>`;
+$("flt").onchange=e=>{const v=e.target.value;list=Q.map((_,i)=>i).filter(i=>v=="all"||Q[i].s==v||(v=="wrong"&&S.ans[i]!=null&&S.ans[i]!=Q[i].a)||(v=="todo"&&S.ans[i]==null)||(v=="star"&&Q[i].k));cur=0;show()};
 function stats(){let c=0,x=0;for(const i in S.ans)S.ans[i]==Q[i].a?c++:x++;$("nc").textContent=c;$("nx").textContent=x;$("left").textContent="Left "+(Q.length-c-x)}
 function show(){
  if(!list.length){$("qv").innerHTML='<div class="card">No questions match this filter</div>';$("pos").textContent="";grid();return}
