@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29-QUIZ NEURO MCQ Exam 1 · Set 2 (40 questions)</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--ok:#1f8a4c;--okb:#e6f5ec;--no:#c0392b;--nob:#fbe9e7;--ac:#2d5be3;--bd:#e2ded6}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--ink:#ececef;--mut:#9a9aa2;--okb:#16321f;--nob:#3a1a17;--bd:#333338}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,"Sukhumvit Set","Noto Sans Thai",sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header b{font-size:15px}.pill{padding:2px 10px;border-radius:99px;background:var(--bg);font-size:14px;white-space:nowrap}
+.ok{color:var(--ok)}.no{color:var(--no)}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--bg);color:var(--mut);margin-right:4px}
+.q{font-size:17px;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:disabled{cursor:default}.opt.c{border-color:var(--ok);background:var(--okb)}.opt.x{border-color:var(--no);background:var(--nob)}
+.why{font-size:14px;color:var(--mut);margin-top:4px}
+h3{font-size:15px;margin:14px 0 6px}ol,ul{margin:0;padding-left:20px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid var(--bd);padding:5px 6px;vertical-align:top}td:first-child{font-weight:600;width:40%}
+.hy{background:var(--bg);border-left:4px solid var(--ac);padding:8px 10px;border-radius:6px;margin-top:12px;font-weight:600}
+nav{display:flex;gap:8px;margin:8px 0}nav button,.btn,select{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.grid button{padding:7px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.grid .g1{background:var(--okb);border-color:var(--ok)}.grid .g0{background:var(--nob);border-color:var(--no)}.grid .cur{outline:2px solid var(--ac)}
+.hide{display:none}.row{display:flex;gap:8px;flex-wrap:wrap}
+</style></head><body>
+<header>
+ <b id="pos"></b><span class="pill">⏱ <span id="tm">00:00</span></span>
+ <span class="pill ok">✓ <span id="nc">0</span></span><span class="pill no">✗ <span id="nx">0</span></span>
+ <span class="pill" id="left"></span>
+</header>
+<main>
+ <div class="row" style="margin-bottom:10px">
+  <select id="flt"></select>
+  <button class="btn" id="bSum">📊 Summary</button><button class="btn" id="bGl">📖 Glossary</button>
+ </div>
+ <div id="qv"></div>
+ <nav><button id="bPrev">◀ Previous</button><button id="bNext">Next ▶</button></nav>
+ <div class="card"><div class="grid" id="grid"></div></div>
+ <div class="card hide" id="sum"></div>
+ <div class="card hide" id="gl"></div>
+ <div class="row"><button class="btn" id="bReset">↺ Reset all</button></div>
+ <p class="why">⭐ = from the real exam guide · 🔧 = written for review · กดตอบได้ครั้งเดียว เฉลยและคำอธิบายภาษาไทยจะขึ้นทันที</p>
+</main>
+<script>
+const SECS={V:"Blood supply & ventricles",CN:"Cranial nerve nuclei",BA:"Brodmann areas",SC:"Spinal cord tracts",TBL1:"Team-Based Learning 1",TBL2:"Team-Based Learning 2",PBL:"Problem-Based Learning",CBD:"Case-Based Discussion",LEC2:"Lecture 2 Autonomic",LEC3:"Lecture 3 Radiology",LEC4:"Lecture 4 Development"};
+const Q = [
+/* ===== อ.อารีฟ: blood supply & ventricles (6) ===== */
+{s:"V",t:"Dr. Nattawut (Arif)",k:1,
+q:"The precentral (prerolandic) artery, which supplies the lateral part of the precentral gyrus, is a branch of which artery?",
+o:["Anterior cerebral artery","Middle cerebral artery","Posterior cerebral artery","Anterior choroidal artery","Pericallosal artery"],a:1,
+w:["Anterior cerebral artery เลี้ยงผิวด้าน medial รวม paracentral lobule (ส่วนขา) ไม่ใช่ผิวด้านข้าง","","Posterior cerebral artery เลี้ยง occipital lobe และ inferior temporal ไม่ถึง frontal","Anterior choroidal artery แยกจาก internal carotid artery เลี้ยง posterior limb ของ internal capsule และ choroid plexus","Pericallosal artery เป็นแขนงปลายของ anterior cerebral artery วิ่งบน corpus callosum ด้าน medial"],
+y:["Middle cerebral artery วิ่งในร่อง lateral sulcus (Sylvian fissure) แล้วแตกแขนงขึ้นมาบนผิวด้านข้าง (lateral convexity) เป็นรูปเชิงเทียน","แขนงที่ขึ้นไปตามแนว central sulcus เรียงจากหน้าไปหลัง: prefrontal → precentral (prerolandic) → central (rolandic) → anterior parietal","Precentral artery มักแยกจาก superior division ของ middle cerebral artery เลี้ยงส่วนหลังของ frontal lobe และ precentral gyrus ส่วนด้านข้าง","Precentral gyrus = primary motor cortex (Brodmann area 4) ส่วนด้านข้างคุมหน้า มือ แขน; ส่วน medial (paracentral lobule) คุมขาและได้เลือดจาก anterior cerebral artery"],
+g:[["Prerolandic artery","อีกชื่อของ precentral artery (Rolando = central sulcus)"],["Lateral convexity","ผิวด้านข้างของซีกสมอง"],["Superior division","แขนงบนของ middle cerebral artery เลี้ยง frontal lobe"],["Paracentral lobule","ส่วน medial ของ precentral/postcentral gyrus คุมขา"]],
+h:"ผิวด้านข้าง = middle cerebral artery (หน้า/แขน); ผิวด้าน medial = anterior cerebral artery (ขา)"},
+
+{s:"V",t:"Dr. Nattawut (Arif)",k:1,
+q:"A branch occlusion of the left precentral artery causes which deficit?",
+o:["Right leg weakness, arm spared","Right face and arm weakness","Right hemisensory loss","Right homonymous hemianopia","Left face and arm weakness"],a:1,
+w:["ขาอยู่ผิว medial เลี้ยงด้วย anterior cerebral artery ไม่ใช่ precentral artery","","Sensory อยู่ postcentral gyrus เลี้ยงด้วย central/anterior parietal artery เป็นหลัก","ต้องเสีย optic radiation หรือ occipital cortex","ข้างผิด motor cortex คุมร่างกายซีกตรงข้าม"],
+y:["Precentral artery ซ้ายเลี้ยง precentral gyrus ซ้ายส่วนด้านข้าง = motor cortex ของหน้าและแขน","Corticospinal และ corticobulbar fiber จากที่นี่ไขว้ข้างลงไป → อ่อนแรงหน้าส่วนล่างและแขนซีกขวา (Upper Motor Neuron pattern)","ขามักรอดเพราะส่วนขาอยู่ medial ใน territory ของ anterior cerebral artery","ถ้าซีกซ้าย (dominant) เสียลามถึง Brodmann area 44, 45 อาจมี Broca aphasia ร่วม"],
+g:[["Branch occlusion","อุดเฉพาะแขนงย่อย ไม่ใช่ลำหลัก"],["Upper Motor Neuron pattern","อ่อนแรง reflex ไว Babinski บวก"],["Dominant hemisphere","ซีกที่มีศูนย์ภาษา ส่วนใหญ่คือซีกซ้าย"]],
+h:"Precentral artery = แขนงของ middle cerebral artery → หน้า + แขนซีกตรงข้าม ขารอด"},
+
+{s:"V",t:"Dr. Nattawut (Arif)",k:1,
+q:"Which structure forms the roof of the body of the lateral ventricle?",
+o:["Fornix","Thalamus","Corpus callosum","Septum pellucidum","Body of caudate nucleus"],a:2,
+w:["Fornix อยู่ขอบล่างของ medial wall","Thalamus (ผิวบน) เป็นพื้นของ body","","Septum pellucidum เป็นผนัง medial กั้นสองซีก","Body of caudate เป็นส่วนของพื้นด้านข้าง"],
+y:["Lateral ventricle แบ่ง 5 ส่วน: anterior (frontal) horn, body, atrium (trigone), posterior (occipital) horn, inferior (temporal) horn","Body: หลังคา = corpus callosum; พื้น = thalamus + body of caudate + stria terminalis + thalamostriate vein; ผนัง medial = septum pellucidum + fornix","Anterior horn: หลังคา = corpus callosum; ผนังด้านข้าง = head of caudate (ฝ่อใน Huntington disease → horn บาน); ผนัง medial = septum pellucidum","Inferior horn: พื้น = hippocampus; หลังคา = tail of caudate; ปลายหน้า = amygdala"],
+g:[["Corpus callosum","มัดใยเชื่อมซีกซ้ายขวา"],["Septum pellucidum","แผ่นบางกั้น anterior horn สองข้าง"],["Stria terminalis","ใยจาก amygdala วิ่งตามร่องระหว่าง caudate กับ thalamus"],["Atrium (trigone)","ส่วนที่ body, posterior horn และ inferior horn มาบรรจบ"]],
+h:"หลังคา = corpus callosum; พื้น body = thalamus + caudate; พื้น inferior horn = hippocampus"},
+
+{s:"V",t:"Dr. Nattawut (Arif)",k:1,
+q:"Which parts of the lateral ventricle contain NO choroid plexus?",
+o:["Body, atrium and inferior horn","Inferior horn only","Atrium and inferior horn","Anterior and posterior horns","Body only"],a:3,
+w:["ทั้งสามส่วนมี choroid plexus (เรียงเป็นแนวตัว C)","Inferior horn มี choroid plexus ต่อจาก atrium","ทั้งสองส่วนมี choroid plexus","","Body มี choroid plexus"],
+y:["Choroid plexus ของ lateral ventricle วิ่งต่อเนื่องเป็นรูปตัว C: body → atrium → inferior horn แล้วต่อไป 3rd ventricle ผ่าน interventricular foramen","Anterior horn (หน้า foramen of Monro) และ posterior horn ไม่มี choroid plexus","ที่ atrium choroid plexus หนาเป็นก้อนเรียก glomus มักมี calcification เห็นบน Computed Tomography ในผู้ใหญ่ (ใช้เป็น landmark)","เลือด: anterior choroidal artery (จาก internal carotid artery) + posterior choroidal artery (จาก posterior cerebral artery)"],
+g:[["Choroid plexus","กลุ่มหลอดเลือดฝอยที่สร้าง Cerebrospinal Fluid"],["Glomus","ก้อน choroid plexus หนาที่ atrium"],["Interventricular foramen","รูต่อ lateral ventricle กับ 3rd ventricle (Monro)"]],
+h:"Choroid plexus อยู่ body → atrium → inferior horn; ไม่มีใน anterior และ posterior horn"},
+
+{s:"V",t:"Dr. Nattawut (Arif)",k:0,
+q:"What forms the floor of the inferior (temporal) horn of the lateral ventricle?",
+o:["Tail of caudate","Amygdala","Hippocampus","Optic radiation","Insula"],a:2,
+w:["Tail of caudate อยู่ที่หลังคา","Amygdala อยู่ปลายด้านหน้าของ horn","","Optic radiation (Meyer loop) วิ่งในผนังด้านข้าง/หลังคา","Insula อยู่ลึกใน lateral sulcus ไม่ใช่ผนัง ventricle"],
+y:["Inferior horn วิ่งลงไปใน medial temporal lobe","พื้นนูนจาก hippocampus (ด้าน medial) และ collateral eminence (ด้าน lateral)","หลังคามี tail of caudate และ stria terminalis; ผนังด้านข้างมี optic radiation ส่วน Meyer loop","Clinical: hydrocephalus ระยะแรกเห็น temporal horn บานก่อน; hippocampus ฝ่อ (Alzheimer disease) → temporal horn กว้าง"],
+g:[["Hippocampus","โครงสร้างใน medial temporal lobe เกี่ยวกับความจำ"],["Collateral eminence","นูนจาก collateral sulcus บนพื้น inferior horn"],["Meyer loop","optic radiation ส่วนล่างที่อ้อมผ่าน temporal lobe"]],
+h:"Inferior horn: พื้น = hippocampus, หลังคา = tail of caudate, ปลายหน้า = amygdala"},
+
+{s:"V",t:"Dr. Nattawut (Arif)",k:0,
+q:"In cavernous sinus thrombosis, which cranial nerve is usually affected first?",
+o:["Oculomotor nerve","Trochlear nerve","Abducens nerve","Ophthalmic nerve","Maxillary nerve"],a:2,
+w:["อยู่ในผนังด้านข้างของ sinus ถูกกระทบหลัง abducens","อยู่ในผนังด้านข้าง","","อยู่ในผนังด้านข้าง","อยู่ในผนังด้านข้าง (ส่วนล่าง)"],
+y:["Cavernous sinus อยู่สองข้างของ sella turcica","วิ่ง 'ผ่านกลาง' sinus: internal carotid artery และ abducens nerve (ลอยในเลือด)","อยู่ใน 'ผนังด้านข้าง' จากบนลงล่าง: oculomotor, trochlear, ophthalmic (V1), maxillary (V2)","Abducens ไม่มีผนังกั้น → ถูกกระทบก่อน → ตาเหลือบออกไม่ได้","Clinical: ติดเชื้อที่หน้าส่วน 'danger triangle' → ไหลย้อนผ่าน facial vein → ophthalmic vein (ไม่มีลิ้น) → cavernous sinus"],
+g:[["Cavernous sinus","dural venous sinus สองข้าง sella turcica"],["Sella turcica","แอ่งกระดูกที่ต่อมใต้สมองอยู่"],["Danger triangle of the face","บริเวณจมูกถึงมุมปาก ติดเชื้อแล้วลามเข้า sinus ได้"]],
+h:"กลาง sinus = internal carotid artery + VI; ผนังข้าง = III, IV, V1, V2"},
+
+/* ===== Lec1 อ.สุริยันต์: cranial nerve nuclei (5) ===== */
+{s:"CN",t:"Dr. Suriyan",k:1,
+q:"Which nucleus gives parasympathetic fibers of the facial nerve for submandibular and sublingual gland secretion?",
+o:["Inferior salivatory nucleus","Superior salivatory nucleus","Dorsal motor nucleus of vagus","Edinger-Westphal nucleus","Nucleus ambiguus"],a:1,
+w:["เป็น parasympathetic ของ glossopharyngeal nerve (IX) ไป parotid gland","","เป็น parasympathetic ของ vagus ไปหัวใจ ปอด ทางเดินอาหาร","เป็น parasympathetic ของ oculomotor nerve ไปรูม่านตาและ ciliary muscle","เป็น motor nucleus (branchial) ของ IX, X คุมคอหอยกล่องเสียง ไม่ใช่ parasympathetic"],
+y:["Parasympathetic nuclei ใน brainstem จำบนลงล่าง: Edinger-Westphal (III) → superior salivatory (VII) → inferior salivatory (IX) → dorsal motor nucleus of vagus (X)","Superior salivatory nucleus อยู่ใน pons ส่ง preganglionic fiber ไปกับ facial nerve (ส่วน nervus intermedius)","ทาง 1: chorda tympani → ไปกับ lingual nerve → submandibular ganglion → submandibular + sublingual gland (น้ำลาย)","ทาง 2: greater petrosal nerve → pterygopalatine ganglion → lacrimal gland + ต่อมในจมูกและเพดาน (น้ำตา น้ำมูก)","ระวัง: inferior salivatory nucleus เป็นของ IX → parotid ไม่ใช่ของ VII"],
+g:[["Superior salivatory nucleus","parasympathetic nucleus ของ facial nerve ใน pons"],["Nervus intermedius","ส่วน sensory + parasympathetic ของ facial nerve"],["Chorda tympani","แขนง VII ผ่านหูชั้นกลาง นำรส 2/3 หน้าลิ้น + parasympathetic"],["Submandibular ganglion","ganglion ที่ synapse ก่อนไปต่อมใต้ขากรรไกรและใต้ลิ้น"]],
+h:"VII = superior salivatory → submandibular, sublingual, lacrimal; IX = inferior salivatory → parotid"},
+
+{s:"CN",t:"Dr. Suriyan",k:1,
+q:"A facial nerve lesion proximal to the geniculate ganglion reduces tear secretion. Where do the lacrimal parasympathetic fibers synapse?",
+o:["Geniculate ganglion","Superior cervical ganglion","Otic ganglion","Pterygopalatine ganglion","Submandibular ganglion"],a:3,
+w:["Geniculate ganglion เป็น sensory ganglion (cell body ของใยรับรส) ไม่มี synapse — กับดักที่ชอบออก","เป็น sympathetic ganglion ไม่ใช่ parasympathetic","Otic ganglion รับจาก IX ไป parotid","","Submandibular ganglion ไปต่อมน้ำลายใต้ขากรรไกรและใต้ลิ้น"],
+y:["Superior salivatory (lacrimal) nucleus → facial nerve → ถึง geniculate ganglion แยกเป็น greater petrosal nerve (ผ่านโดยไม่ synapse)","Greater petrosal + deep petrosal (sympathetic) = nerve of pterygoid canal (Vidian nerve) → pterygopalatine ganglion → synapse","Postganglionic เกาะไปกับแขนงของ maxillary nerve (V2) → zygomatic → lacrimal nerve → lacrimal gland","ใช้บอกตำแหน่งรอยโรคของ VII: เสียเหนือ geniculate → ตาแห้ง + รสเสีย + hyperacusis; เสียที่ stylomastoid foramen (Bell palsy ส่วนปลาย) → หน้าอ่อนแรงอย่างเดียว"],
+g:[["Geniculate ganglion","sensory ganglion ของ facial nerve ใน temporal bone"],["Greater petrosal nerve","แขนง parasympathetic ของ VII ไปต่อมน้ำตา"],["Pterygopalatine ganglion","parasympathetic ganglion หลัง maxilla"],["Hyperacusis","ได้ยินเสียงดังผิดปกติ เพราะ stapedius อ่อนแรง"]],
+h:"น้ำตา: VII → greater petrosal → pterygopalatine ganglion; geniculate ganglion ไม่มี synapse"},
+
+{s:"CN",t:"Dr. Suriyan",k:0,
+q:"Which pathway carries parasympathetic secretomotor fibers to the parotid gland?",
+o:["Facial nerve → chorda tympani","Vagus nerve → pharyngeal plexus","Glossopharyngeal → lesser petrosal → otic ganglion","Facial nerve → greater petrosal → pterygopalatine ganglion","Oculomotor → ciliary ganglion"],a:2,
+w:["Chorda tympani ไป submandibular/sublingual","Vagus ไม่เลี้ยงต่อมน้ำลาย","","Greater petrosal ไปต่อมน้ำตา","Ciliary ganglion ไปตา"],
+y:["Inferior salivatory nucleus (medulla) → glossopharyngeal nerve → tympanic nerve (Jacobson) → tympanic plexus → lesser petrosal nerve","→ otic ganglion (synapse) → postganglionic เกาะไปกับ auriculotemporal nerve (แขนงของ V3) → parotid gland","แม้ facial nerve วิ่งทะลุ parotid แต่ไม่ได้คุมการหลั่งของ parotid","Clinical: Frey syndrome หลังผ่าตัด parotid — ใยประสาทงอกผิดทางไปต่อมเหงื่อ → เหงื่อออกที่แก้มตอนกิน"],
+g:[["Inferior salivatory nucleus","parasympathetic nucleus ของ IX ใน medulla"],["Otic ganglion","parasympathetic ganglion ใต้ foramen ovale"],["Auriculotemporal nerve","แขนงของ mandibular nerve (V3)"],["Frey syndrome","เหงื่อออกที่แก้มเมื่อกินอาหาร หลังผ่าตัด parotid"]],
+h:"Parotid = IX → lesser petrosal → otic ganglion → auriculotemporal (V3)"},
+
+{s:"CN",t:"Dr. Suriyan",k:0,
+q:"Taste from the anterior two-thirds of the tongue first synapses in which nucleus?",
+o:["Spinal trigeminal nucleus","Nucleus ambiguus","Nucleus of the solitary tract","Principal sensory trigeminal nucleus","Dorsal motor nucleus of vagus"],a:2,
+w:["รับ pain/temperature ของหน้า ไม่ใช่รส","เป็น motor nucleus","","รับสัมผัสละเอียดของหน้า","เป็น parasympathetic motor"],
+y:["รสจาก 3 cranial nerve: VII (2/3 หน้าลิ้น ผ่าน chorda tympani), IX (1/3 หลังลิ้น), X (epiglottis)","Cell body ของใยรับรส VII อยู่ที่ geniculate ganglion","ทั้งหมดเข้า nucleus of the solitary tract ส่วนบน (gustatory nucleus) ใน medulla","ต่อไป ventral posteromedial nucleus ของ thalamus → gustatory cortex (insula/frontal operculum)","ส่วนล่างของ solitary nucleus รับความรู้สึกอวัยวะภายใน (baroreceptor, chemoreceptor) ผ่าน IX, X"],
+g:[["Nucleus of the solitary tract","nucleus รับรสและความรู้สึกอวัยวะภายใน"],["Gustatory","เกี่ยวกับการรับรส"],["Chorda tympani","แขนงของ VII นำรส 2/3 หน้าลิ้น"]],
+h:"รสทั้งหมด (VII, IX, X) → solitary nucleus → ventral posteromedial nucleus"},
+
+{s:"CN",t:"Dr. Suriyan",k:0,
+q:"Where are the cell bodies of the afferent neurons for the jaw-jerk reflex?",
+o:["Trigeminal ganglion","Mesencephalic trigeminal nucleus","Principal sensory trigeminal nucleus","Motor trigeminal nucleus","Spinal trigeminal nucleus"],a:1,
+w:["Trigeminal ganglion มี cell body ของ touch, pain จากหน้า แต่ไม่ใช่ proprioception ของกล้ามเนื้อเคี้ยว","","รับสัมผัสละเอียด เป็น neuron ลำดับที่สอง","เป็น efferent ของ reflex (สั่ง masseter)","รับ pain/temperature"],
+y:["Trigeminal nuclei 4 อัน: mesencephalic (midbrain: proprioception), principal sensory (pons: touch), spinal (pons–C2: pain/temperature), motor (pons: กล้ามเนื้อเคี้ยว)","Mesencephalic nucleus พิเศษ: เป็น cell body ของ primary sensory neuron ที่อยู่ใน central nervous system (ปกติต้องอยู่ใน ganglion)","Jaw jerk: เคาะคาง → muscle spindle ใน masseter ยืด → afferent (cell body ใน mesencephalic nucleus) → motor trigeminal nucleus → masseter หด","Jaw jerk ไว = Upper Motor Neuron lesion เหนือ pons ทั้งสองข้าง (pseudobulbar palsy)"],
+g:[["Mesencephalic nucleus","nucleus ของ V ใน midbrain รับ proprioception"],["Jaw-jerk reflex","เคาะคางแล้วขากรรไกรหุบ"],["Pseudobulbar palsy","Upper Motor Neuron lesion ทั้งสองข้างต่อ cranial nerve nuclei"]],
+h:"Mesencephalic nucleus = cell body ของ primary sensory neuron ที่อยู่ในสมอง (afferent ของ jaw jerk)"},
+
+/* ===== อ.สรย.: Brodmann function (5) ===== */
+{s:"BA",t:"Dr. Suriyan (สรย.)",k:1,
+q:"Brodmann areas 3, 1 and 2 receive their main input from which thalamic nuclei?",
+o:["Lateral geniculate","Medial geniculate","Ventral anterior / ventral lateral nuclei","Ventral posterolateral / posteromedial","Anterior nucleus"],a:3,
+w:["ส่งไป Brodmann area 17 (ภาพ)","ส่งไป Brodmann area 41, 42 (เสียง)","ส่งไป Brodmann area 4, 6 (motor)","","ส่งไป cingulate gyrus (limbic)"],
+y:["Brodmann area 3, 1, 2 = primary somatosensory cortex อยู่ที่ postcentral gyrus","รับสัญญาณความรู้สึกจากร่างกายผ่าน ventral posterolateral nucleus (medial lemniscus + spinothalamic) และจากหน้าผ่าน ventral posteromedial nucleus","หน้าที่: รู้ตำแหน่ง ลักษณะ ความแรง ของสัมผัส แรงสั่น ตำแหน่งข้อต่อ","Lesion: เสียความรู้สึกละเอียดซีกตรงข้าม เช่น astereognosis (คลำแล้วไม่รู้ว่าเป็นอะไร), two-point discrimination เสีย; ยังรู้สึกเจ็บหยาบๆ ได้ เพราะ thalamus รับรู้ได้เอง"],
+g:[["Primary somatosensory cortex","cortex รับความรู้สึกทางกาย"],["Astereognosis","คลำวัตถุแล้วบอกไม่ได้ว่าเป็นอะไร"],["Two-point discrimination","แยกสองจุดที่แตะใกล้กันได้"]],
+h:"Brodmann area 3, 1, 2 = รับความรู้สึกทางกายจาก ventral posterolateral/posteromedial nucleus"},
+
+{s:"BA",t:"Dr. Suriyan (สรย.)",k:1,
+q:"Brodmann area 17 receives visual input via the optic radiation. What deficit follows a unilateral lesion here?",
+o:["Bitemporal hemianopia","Monocular blindness","Contralateral hemianopia, macula spared","Ipsilateral hemianopia","Bilateral blindness with intact pupil reflex"],a:2,
+w:["เกิดจากรอยโรคที่ optic chiasm (เช่น pituitary adenoma)","เกิดจากรอยโรคที่ optic nerve ก่อน chiasm","","Cortex รับภาพจากลานสายตาด้านตรงข้าม ไม่ใช่ข้างเดียวกัน","ต้องเสีย occipital ทั้งสองข้าง (cortical blindness ซึ่ง pupil reflex ยังดีเพราะไม่ผ่าน cortex)"],
+y:["Brodmann area 17 = primary visual cortex อยู่ริม calcarine sulcus ใน occipital lobe","ทาง: retina → optic nerve → chiasm (ใยจาก nasal retina ไขว้) → optic tract → lateral geniculate nucleus → optic radiation → Brodmann area 17","แต่ละข้างรับภาพจากลานสายตาด้านตรงข้ามของตาทั้งสองข้าง → เสียข้างเดียว = contralateral homonymous hemianopia","Macular sparing: บริเวณ macula ที่ปลาย occipital ได้เลือดจากทั้ง posterior cerebral artery และ middle cerebral artery → stroke ของ posterior cerebral artery มักเหลือการมองตรงกลาง","Brodmann area 18, 19 = visual association: แปลความหมายภาพ"],
+g:[["Calcarine sulcus","ร่องบนผิว medial ของ occipital lobe"],["Homonymous hemianopia","เสียลานสายตาซีกเดียวกันในตาทั้งสองข้าง"],["Macular sparing","การมองตรงกลางยังเหลือ"],["Lateral geniculate nucleus","thalamic nucleus ถ่ายทอดภาพ"]],
+h:"Brodmann area 17 = รับภาพจาก lateral geniculate; เสีย → hemianopia ด้านตรงข้าม เหลือ macula"},
+
+{s:"BA",t:"Dr. Suriyan (สรย.)",k:1,
+q:"Brodmann areas 41 and 42 receive input from the medial geniculate body. Why does a unilateral lesion not cause deafness?",
+o:["Hearing relays only in the brainstem","Each ear projects to both hemispheres","Area 22 takes over at once","The cochlear nerve crosses completely","Hearing bypasses the thalamus"],a:1,
+w:["Brainstem เป็นแค่สถานีระหว่างทาง การรับรู้เสียงต้องถึง cortex","","Brodmann area 22 (Wernicke) แปลความหมาย ไม่ได้รับเสียงแทน","ใยไขว้บางส่วนเท่านั้น จึงมีทั้งสองข้าง","เสียงผ่าน medial geniculate body ของ thalamus"],
+y:["Brodmann area 41, 42 = primary auditory cortex (Heschl gyrus) บน superior temporal gyrus","ทาง: cochlea → cochlear nerve → cochlear nuclei → superior olivary nucleus (ไขว้บางส่วนที่นี่) → lateral lemniscus → inferior colliculus → medial geniculate body → Brodmann area 41, 42","เพราะไขว้บางส่วนหลายจุด หูแต่ละข้างจึงส่งสัญญาณไป cortex ทั้งสองซีก","เสียข้างเดียว → ไม่หูหนวก แต่บอกทิศทางเสียงได้แย่ลง","หูหนวกข้างเดียว = รอยโรคที่ cochlea, cochlear nerve หรือ cochlear nucleus"],
+g:[["Primary auditory cortex","cortex รับเสียง (Heschl gyrus)"],["Medial geniculate body","thalamic nucleus ถ่ายทอดเสียง"],["Superior olivary nucleus","nucleus ใน pons ช่วยบอกทิศทางเสียง"],["Lateral lemniscus","tract ของเสียงใน brainstem"]],
+h:"Brodmann area 41, 42 รับเสียงจาก medial geniculate ทั้งสองหู → เสียข้างเดียวไม่หูหนวก"},
+
+{s:"BA",t:"Dr. Suriyan (สรย.)",k:1,
+q:"What is the main function of Brodmann area 6?",
+o:["Planning and sequencing movement","Executing fine, skilled finger movement","Receiving touch from the body","Comprehending spoken language","Controlling voluntary saccades"],a:0,
+w:["","เป็นหน้าที่ของ Brodmann area 4 (primary motor cortex)","เป็นหน้าที่ของ Brodmann area 3, 1, 2","เป็นหน้าที่ของ Brodmann area 22","เป็นหน้าที่ของ Brodmann area 8 (frontal eye field)"],
+y:["Brodmann area 6 อยู่หน้า Brodmann area 4: ด้านข้าง = premotor cortex, ด้าน medial = supplementary motor area","รับข้อมูลจาก basal ganglia และ cerebellum ผ่าน ventral anterior/ventral lateral nucleus ของ thalamus","หน้าที่: วางแผนและเรียงลำดับการเคลื่อนไหวก่อนสั่ง Brodmann area 4, ปรับท่าทาง, การเคลื่อนไหวสองมือประสานกัน","Lesion: apraxia (ทำท่าที่เคยทำได้ไม่ได้ แม้ไม่อ่อนแรง), supplementary motor area เสีย → เริ่มเคลื่อนไหวหรือพูดลำบาก"],
+g:[["Premotor cortex","ส่วนด้านข้างของ Brodmann area 6"],["Supplementary motor area","ส่วน medial ของ Brodmann area 6"],["Apraxia","ทำการเคลื่อนไหวที่เรียนรู้แล้วไม่ได้ แม้กำลังปกติ"]],
+h:"Brodmann area 6 = วางแผน; area 4 = สั่งทำ"},
+
+{s:"BA",t:"Dr. Suriyan (สรย.)",k:1,
+q:"A right Brodmann area 8 infarct makes both eyes deviate in which direction?",
+o:["To the left","To the right","Upward","Downward","Toward the nose"],a:1,
+w:["เกิดเมื่อ area 8 ขวาถูกกระตุ้น เช่น ชัก (ดันตาไปฝั่งตรงข้าม)","","การมองแนวดิ่งคุมจาก midbrain","ไม่ใช่อาการของ area 8","ไม่ใช่อาการของ area 8"],
+y:["Brodmann area 8 = frontal eye field คุมการกลอกตาอย่างจงใจ (voluntary saccade) ไปด้านตรงข้าม","ทาง: frontal eye field ขวา → paramedian pontine reticular formation ซ้าย → abducens nucleus ซ้าย → ตาทั้งสองมองซ้าย","Infarct ขวา → ขาดแรงดันไปซ้าย → frontal eye field ซ้ายที่ดีดันตาไปขวา → ตาเหลือบไปทางรอยโรค ('looks toward the lesion')","มักร่วมกับอ่อนแรงซีกซ้าย → ตามองหนีข้างที่อ่อนแรง","ชักที่ area 8 → ตาเหลือบหนีรอยโรค"],
+g:[["Frontal eye field","cortex คุมการกลอกตาอย่างจงใจ"],["Saccade","การกลอกตากระโดดเร็วไปยังเป้า"],["Paramedian pontine reticular formation","ศูนย์ horizontal gaze ใน pons"]],
+h:"Brodmann area 8 = frontal eye field; infarct → ตามองไปทางรอยโรค; ชัก → ตามองหนีรอยโรค"},
+
+/* ===== อ.ฟาดีละห์: spinal cord tracts, side, fasciculus by level (6) ===== */
+{s:"SC",t:"Dr. Fadeelah (ละห์)",k:1,
+q:"A spinal cord section at T10 is examined. Which fasciculus is present in the dorsal column?",
+o:["Fasciculus gracilis only","Fasciculus cuneatus only","Both gracilis and cuneatus","Neither fasciculus","Fasciculus proprius only"],a:0,
+w:["","Cuneatus ไม่มีที่ระดับต่ำกว่า T6","มีทั้งสองเฉพาะระดับ T6 ขึ้นไป","Dorsal column มีทุกระดับ","Fasciculus proprius อยู่รอบ grey matter ทุกระดับ เป็นใยสั้นเชื่อม segment ไม่ใช่ dorsal column"],
+y:["Fasciculus gracilis = ใยจากขาและลำตัวส่วนล่าง (ต่ำกว่า T6) อยู่ด้าน medial","Fasciculus cuneatus = ใยจากแขนและลำตัวส่วนบน (T6 ขึ้นไป) เข้ามาเรียงทางด้าน lateral","ดังนั้นต่ำกว่า T6 มีแค่ gracilis; ตั้งแต่ T6 ขึ้นไปมีสองมัด แบ่งด้วย posterior intermediate septum","ใช้บอกระดับในสไลด์: เห็นสองมัด = cervical/upper thoracic; มัดเดียว = lower thoracic/lumbar/sacral","ทั้งคู่ขึ้นข้างเดียวกัน ไป synapse ที่ nucleus gracilis/cuneatus ใน medulla"],
+g:[["Fasciculus gracilis","มัด dorsal column ด้าน medial นำความรู้สึกจากขา"],["Fasciculus cuneatus","มัด dorsal column ด้าน lateral นำความรู้สึกจากแขน"],["Posterior intermediate septum","แผ่นกั้นระหว่าง gracilis กับ cuneatus"]],
+h:"Cuneatus มีเฉพาะ T6 ขึ้นไป; เห็นสองมัด = สูงกว่า T6"},
+
+{s:"SC",t:"Dr. Fadeelah (ละห์)",k:1,
+q:"A section shows two dorsal fasciculi, large ventral horns and no lateral horn. Which level is it?",
+o:["C7","T4","L3","S3","T12"],a:0,
+w:["","มี lateral horn และ ventral horn เล็ก","ไม่มี cuneatus","ไม่มี cuneatus และ white matter น้อยมาก","มี lateral horn และไม่มี cuneatus"],
+y:["บอกระดับจาก 4 อย่าง: ปริมาณ white matter, ขนาด ventral horn, มี lateral horn หรือไม่, มี cuneatus หรือไม่","Cervical: white matter มากที่สุด (tract ขึ้นลงครบ), มี gracilis + cuneatus; C5–T1 ventral horn ใหญ่ (cervical enlargement เลี้ยงแขน)","Thoracic: ventral horn เล็ก, มี lateral horn (T1–L2, sympathetic), มี Clarke nucleus (C8–L3)","Lumbar: ventral horn ใหญ่ (lumbar enlargement เลี้ยงขา), มีแต่ gracilis","Sacral: grey matter มากเมื่อเทียบ white matter เล็กมาก"],
+g:[["Cervical enlargement","ไขสันหลังส่วน C5–T1 ที่โตเพราะเลี้ยงแขน"],["Lateral horn","grey matter ด้านข้างของ T1–L2 มี preganglionic sympathetic"],["Clarke nucleus","nucleus ที่ฐาน dorsal horn C8–L3 ต้นทาง dorsal spinocerebellar tract"]],
+h:"สองมัด + ventral horn ใหญ่ + ไม่มี lateral horn = cervical enlargement"},
+
+{s:"SC",t:"Dr. Fadeelah (ละห์)",k:1,
+q:"A lesion of the right fasciculus gracilis at T8 causes loss of which sensation?",
+o:["Pain in the left leg","Vibration in the right leg","Vibration in the left leg","Pain in the right leg","Vibration in the right arm"],a:1,
+w:["Pain ไปทาง spinothalamic","","ข้างผิด dorsal column ยังไม่ไขว้ในไขสันหลัง","Pain ไปทาง spinothalamic","แขนอยู่ใน cuneatus ซึ่งเข้ามาสูงกว่า T8"],
+y:["Dorsal column นำ vibration, proprioception, fine touch","Neuron ลำดับที่ 1 (cell body ใน dorsal root ganglion) ขึ้นข้างเดียวกันตลอดไขสันหลัง","ไปไขว้ที่ medulla (internal arcuate fiber) หลัง synapse ที่ nucleus gracilis","ดังนั้นรอยโรคในไขสันหลัง → เสียข้างเดียวกัน ใต้ระดับรอยโรค","Gracilis ที่ T8 นำจากขาและลำตัวต่ำกว่า T8 → เสีย vibration ขาขวา; ตรวจพบ Romberg sign บวก"],
+g:[["Internal arcuate fiber","ใยไขว้ข้างใน medulla ของ dorsal column pathway"],["Dorsal root ganglion","ที่อยู่ของ cell body ของ sensory neuron ลำดับที่ 1"],["Fine touch","สัมผัสละเอียด แยกจุดได้"]],
+h:"Dorsal column ในไขสันหลัง = ข้างเดียวกัน (ไขว้ที่ medulla)"},
+
+{s:"SC",t:"Dr. Fadeelah (ละห์)",k:1,
+q:"A lesion of the left lateral spinothalamic tract at C5 causes loss of what?",
+o:["Pain and temperature, left side","Vibration, right side","Pain and temperature, right side","Vibration, left side","Light touch and vibration, left arm only"],a:2,
+w:["ข้างผิด spinothalamic ไขว้แล้ว","Vibration อยู่ dorsal column","","Vibration อยู่ dorsal column","ไม่ใช่หน้าที่หลักของ lateral spinothalamic"],
+y:["Lateral spinothalamic tract นำ pain และ temperature","Neuron ลำดับที่ 1 เข้า dorsal horn (ผ่าน Lissauer tract ขึ้นลง 1–2 segment) → synapse ที่ dorsal horn","Neuron ลำดับที่ 2 ไขว้ทันทีผ่าน anterior white commissure → ขึ้นด้านตรงข้าม","ดังนั้น tract ซ้ายนำความรู้สึกจากซีกขวา → เสีย pain/temperature ซีกขวา เริ่มต่ำกว่ารอยโรค 1–2 segment (ประมาณ C6–C7 ลงไป)","Somatotopy: ใยจากด้านล่าง (sacral) อยู่ด้านนอก ใยจากแขนอยู่ด้านใน"],
+g:[["Lateral spinothalamic tract","tract นำ pain และ temperature"],["Lissauer tract","ใยสั้นที่ขึ้นลง 1–2 segment ก่อนเข้า dorsal horn"],["Somatotopy","การเรียงตำแหน่งร่างกายใน tract"]],
+h:"Spinothalamic ในไขสันหลัง = ข้างตรงข้าม เริ่มต่ำกว่ารอยโรค 1–2 segment"},
+
+{s:"SC",t:"Dr. Fadeelah (ละห์)",k:1,
+q:"A lesion of the right lateral corticospinal tract at C4 causes which finding?",
+o:["Right arm and leg spastic weakness","Left arm and leg spastic weakness","Right arm flaccid weakness with fasciculation","Left leg weakness only","Bilateral leg weakness"],a:0,
+w:["","ข้างผิด tract ไขว้ไปแล้วที่ medulla","Tract เสียให้ Upper Motor Neuron (spastic) และเป็นทั้งแขนและขาที่ต่ำกว่า C4","ข้างผิด และแขนต้องเสียด้วย","ต้องเสียทั้งสองข้าง"],
+y:["Corticospinal tract เริ่มจาก Brodmann area 4 → internal capsule → cerebral peduncle → basis pontis → pyramid","ประมาณ 85–90% ไขว้ที่ pyramidal decussation ใน medulla ส่วนล่าง (textbook consensus) → lateral corticospinal tract ด้านตรงข้าม","ในไขสันหลัง tract จึงคุมข้างเดียวกัน → รอยโรคขวา = อ่อนแรงขวา","C4 อยู่เหนือ motor neuron ของแขน (C5–T1) และขา → แขนและขาขวาอ่อนแรงแบบ Upper Motor Neuron: เกร็ง reflex ไว Babinski บวก","ที่ระดับ C4 เองอาจมี Lower Motor Neuron sign ถ้า anterior horn เสียด้วย"],
+g:[["Pyramidal decussation","จุดไขว้ของ corticospinal tract ใน medulla"],["Lateral corticospinal tract","ส่วนที่ไขว้แล้ว วิ่งใน lateral funiculus"],["Anterior corticospinal tract","ส่วนที่ไม่ไขว้ (10–15%) คุมกล้ามเนื้อแกนกลาง"]],
+h:"Corticospinal ในไขสันหลัง = ข้างเดียวกัน (ไขว้ที่ medulla)"},
+
+{s:"SC",t:"Dr. Fadeelah (ละห์)",k:0,
+q:"Clarke nucleus (nucleus dorsalis) is found at which levels, and what does it give rise to?",
+o:["C1–C4; spinothalamic tract","C8–L3; dorsal spinocerebellar tract","T1–L2; sympathetic outflow","S2–S4; pelvic splanchnics","L4–S2; ventral spinocerebellar tract"],a:1,
+w:["Spinothalamic มาจาก dorsal horn ทุกระดับ","","T1–L2 คือ lateral horn (intermediolateral cell column)","S2–S4 คือ parasympathetic","Ventral spinocerebellar มาจากเซลล์ใน lumbar อื่น ไม่ใช่ Clarke nucleus"],
+y:["Clarke nucleus อยู่ฐาน dorsal horn ด้าน medial ระดับ C8–L3","รับ proprioception จากขาและลำตัวล่าง → ส่ง dorsal spinocerebellar tract ขึ้นข้างเดียวกัน → inferior cerebellar peduncle → cerebellum ข้างเดียวกัน","ใยจากขาที่เข้าต่ำกว่า L3 ต้องขึ้นใน gracilis มาก่อนจนถึง Clarke nucleus","แขนไม่ใช้ Clarke nucleus: ใช้ accessory cuneate nucleus ใน medulla → cuneocerebellar tract","ใช้บอกระดับในสไลด์ thoracic ร่วมกับ lateral horn"],
+g:[["Clarke nucleus","nucleus dorsalis ต้นทาง dorsal spinocerebellar tract"],["Accessory cuneate nucleus","เทียบเท่า Clarke nucleus ของแขน อยู่ใน medulla"],["Unconscious proprioception","ข้อมูลตำแหน่งที่ส่งไป cerebellum ไม่ได้รับรู้"]],
+h:"Clarke nucleus C8–L3 → dorsal spinocerebellar tract ข้างเดียวกัน"},
+
+/* ===== TBL1 (2) ===== */
+{s:"TBL1",t:"Dr. Suriyan",k:0,
+q:"Second-order neurons of the dorsal column–medial lemniscus pathway decussate where?",
+o:["Anterior white commissure of the cord","Internal arcuate fibers of the medulla","Pyramidal decussation","Ventral tegmental decussation of the midbrain","Internal capsule"],a:1,
+w:["เป็นจุดไขว้ของ spinothalamic tract","","เป็นจุดไขว้ของ corticospinal tract (motor)","เป็นจุดไขว้ของ rubrospinal tract","Internal capsule ไม่มีการไขว้"],
+y:["Neuron ลำดับที่ 1: dorsal root ganglion → ขึ้น gracilis/cuneatus ข้างเดียวกัน → synapse ที่ nucleus gracilis/cuneatus ใน medulla ส่วนล่าง","Neuron ลำดับที่ 2: ออกเป็น internal arcuate fibers โค้งไปด้านหน้าและไขว้ → ขึ้นเป็น medial lemniscus ฝั่งตรงข้าม","Neuron ลำดับที่ 3: ventral posterolateral nucleus ของ thalamus → posterior limb of internal capsule → Brodmann area 3, 1, 2","ทุก sensory pathway ที่ไปถึง cortex ไขว้ครั้งเดียว ที่ไหนขึ้นกับ tract"],
+g:[["Internal arcuate fibers","ใยไขว้ข้างของ dorsal column pathway ใน medulla"],["Medial lemniscus","ทางต่อหลังไขว้ ขึ้นไป thalamus"],["Second-order neuron","neuron ลำดับที่สองในทางรับความรู้สึก"]],
+h:"จุดไขว้: dorsal column = medulla (internal arcuate); spinothalamic = ไขสันหลัง; corticospinal = pyramid"},
+
+{s:"TBL1",t:"Dr. Suriyan",k:0,
+q:"A patient has right lower facial weakness with normal forehead movement and right arm weakness. Where is the lesion?",
+o:["Right facial nerve","Left corticobulbar fibers","Right facial nucleus","Left facial nerve","Right posterior limb of internal capsule"],a:1,
+w:["Facial nerve เสียแบบ Lower Motor Neuron → หน้าผากเสียด้วย","","Nucleus เสียก็เป็น Lower Motor Neuron → หน้าผากเสียด้วย","ข้างผิด และเป็น Lower Motor Neuron","ทำให้อ่อนแรงซีกซ้าย"],
+y:["Facial motor nucleus แบ่งสองส่วน: ส่วนคุมหน้าผากรับ corticobulbar fiber จาก cortex ทั้งสองข้าง; ส่วนคุมหน้าส่วนล่างรับจาก cortex ฝั่งตรงข้ามเป็นหลัก","รอยโรค Upper Motor Neuron (cortex, internal capsule ซ้าย) → หน้าส่วนล่างขวาอ่อน หน้าผากยังย่นได้ = central facial palsy","มักร่วมกับแขนขาซีกเดียวกันอ่อนแรง (ขวา) เพราะ corticospinal เสียด้วย","รอยโรค Lower Motor Neuron (nucleus/nerve) → หน้าทั้งซีกข้างเดียวกับรอยโรคอ่อนแรง (peripheral facial palsy)"],
+g:[["Central facial palsy","หน้าส่วนล่างอ่อนแรง หน้าผากปกติ"],["Peripheral facial palsy","หน้าทั้งซีกอ่อนแรง จาก nucleus หรือ nerve"],["Corticobulbar fibers","ใยจาก cortex ไป cranial nerve nuclei"]],
+h:"หน้าผากรอด = Upper Motor Neuron (ซีกตรงข้าม); หน้าผากเสีย = Lower Motor Neuron (ข้างเดียวกัน)"},
+
+/* ===== TBL2 อ.สมฤดี (4) ===== */
+{s:"TBL2",t:"Dr. Somruedee (Lom)",k:0,
+q:"Which brain region lacks a blood–brain barrier and triggers vomiting in response to blood-borne toxins?",
+o:["Area postrema","Hippocampus","Caudate nucleus","Cerebellar vermis","Choroid plexus stroma"],a:0,
+w:["","มี blood–brain barrier ปกติ","มี blood–brain barrier ปกติ","มี blood–brain barrier ปกติ","Capillary ของ choroid plexus รั่วจริง แต่ barrier อยู่ที่ epithelium และไม่ใช่ศูนย์อาเจียน"],
+y:["Circumventricular organs = บริเวณรอบ ventricle ที่ไม่มี blood–brain barrier เพื่อ 'ชิม' เลือดหรือหลั่งฮอร์โมนเข้าเลือด","ตัวอย่าง: area postrema, organum vasculosum of the lamina terminalis, subfornical organ, median eminence, posterior pituitary, pineal gland","Area postrema อยู่ที่พื้น 4th ventricle ส่วนล่าง = chemoreceptor trigger zone รับยาเคมีบำบัด opioid สารพิษ → ส่งไป nucleus of the solitary tract → อาเจียน","ยาต้านอาเจียนหลายตัวออกฤทธิ์ที่นี่ เช่น ต้าน dopamine D2 และ serotonin 5-HT3"],
+g:[["Circumventricular organs","บริเวณรอบ ventricle ที่ไม่มี blood–brain barrier"],["Chemoreceptor trigger zone","ศูนย์รับสารเคมีในเลือดแล้วกระตุ้นอาเจียน"],["Organum vasculosum of the lamina terminalis","รับรู้ osmolality กระตุ้นการกระหายน้ำ"]],
+h:"Area postrema = chemoreceptor trigger zone ไม่มี blood–brain barrier"},
+
+{s:"TBL2",t:"Dr. Somruedee (Lom)",k:0,
+q:"Which normal adult Cerebrospinal Fluid value is correct?",
+o:["Glucose about 60% of plasma","Protein about 200 mg/dL","Neutrophils up to 50 cells/µL","Red cells up to 100 cells/µL","Glucose higher than plasma"],a:0,
+w:["","สูงเกินไป ปกติประมาณ 15–45 mg/dL","ปกติแทบไม่มี neutrophil (เซลล์รวมไม่เกินประมาณ 5 ตัว ส่วนใหญ่เป็น lymphocyte)","ปกติไม่มี red blood cell","Glucose ใน Cerebrospinal Fluid ต่ำกว่าในเลือดเสมอ"],
+y:["ค่าปกติ (textbook consensus): ใสไม่มีสี, opening pressure ผู้ใหญ่ประมาณ 10–20 cmH₂O, protein 15–45 mg/dL, glucose ประมาณ 60% ของ plasma (50–80 mg/dL), white blood cell 0–5 ตัว/µL (lymphocyte)","Glucose เข้า Cerebrospinal Fluid ด้วย GLUT1 transporter ที่ barrier จึงต่ำกว่า plasma ต้องเจาะเลือดคู่กันเพื่อเทียบ","Protein ต่ำมากเพราะ barrier กันโปรตีนใหญ่","Bacterial meningitis: neutrophil สูง, glucose ต่ำ (bacteria และ neutrophil ใช้), protein สูง (barrier รั่ว)","Viral: lymphocyte สูง, glucose ปกติ"],
+g:[["Opening pressure","ความดัน Cerebrospinal Fluid ตอนเริ่มเจาะหลัง"],["GLUT1","transporter ขน glucose ผ่าน blood–brain barrier"],["Pleocytosis","จำนวนเซลล์ใน Cerebrospinal Fluid สูงผิดปกติ"]],
+h:"Cerebrospinal Fluid ปกติ: glucose ≈ 60% ของ plasma, protein 15–45 mg/dL, เซลล์ ≤ 5"},
+
+{s:"TBL2",t:"Dr. Somruedee (Lom)",k:0,
+q:"Tonsillar herniation is most dangerous because it compresses which structure?",
+o:["Oculomotor nerve","Medulla oblongata","Anterior cerebral artery","Optic chiasm","Cerebral aqueduct"],a:1,
+w:["ถูกกดใน uncal herniation","","ถูกกดใน subfalcine herniation","ไม่ได้อยู่ใกล้ foramen magnum","อาจถูกกดใน herniation อื่น แต่ไม่ใช่อันตรายหลักของ tonsillar"],
+y:["Cerebellar tonsil ถูกดันลงผ่าน foramen magnum (เช่น mass ใน posterior fossa หรือเจาะหลังขณะ intracranial pressure สูง)","กด medulla ซึ่งมีศูนย์หายใจและศูนย์หัวใจหลอดเลือด → หยุดหายใจ ความดันตก เสียชีวิตเร็ว","อาการเตือน: คอแข็ง ปวดท้ายทอย ศีรษะเอียง","ประเภท herniation อื่น: subfalcine (cingulate gyrus ลอดใต้ falx กด anterior cerebral artery), uncal (กด III), central (diencephalon ลงตรงๆ)"],
+g:[["Cerebellar tonsil","ส่วนล่างสุดของ cerebellum ใกล้ foramen magnum"],["Foramen magnum","รูใหญ่ที่ฐานกะโหลก"],["Respiratory center","ศูนย์ควบคุมการหายใจใน medulla"]],
+h:"Tonsillar herniation → กด medulla → หยุดหายใจ"},
+
+{s:"TBL2",t:"Dr. Somruedee (Lom)",k:0,
+q:"Through which openings does Cerebrospinal Fluid leave the ventricular system?",
+o:["Interventricular foramina","Cerebral aqueduct","Foramina of Luschka and Magendie","Arachnoid granulations","Central canal of the closed medulla"],a:2,
+w:["ต่อ lateral ventricle กับ 3rd ventricle ยังอยู่ในระบบ ventricle","ต่อ 3rd กับ 4th ventricle","","เป็นทางดูดซึมจาก subarachnoid space เข้าเลือด ไม่ใช่ทางออกจาก ventricle","Central canal ปลายตัน ไม่ใช่ทางออกหลัก"],
+y:["4th ventricle มี 3 ทางออก: foramen of Magendie (median, 1 รู) และ foramina of Luschka (lateral, 2 รู)","Cerebrospinal Fluid ออกไป subarachnoid space ที่ cisterna magna และ pontine cistern แล้วไหลรอบสมองและไขสันหลัง","Mnemonic: Magendie = Medial, Luschka = Lateral","อุดที่ทางออกเหล่านี้ (Dandy-Walker, Chiari) → ventricle ทั้ง 4 อันขยาย"],
+g:[["Foramen of Magendie","รูกลางของ 4th ventricle"],["Foramina of Luschka","รูด้านข้างสองรูของ 4th ventricle"],["Cisterna magna","ช่อง subarachnoid ใหญ่ระหว่าง cerebellum กับ medulla"]],
+h:"ทางออกจาก ventricle = Magendie (กลาง) + Luschka (ข้าง)"},
+
+/* ===== PBL อ.สมฤดี (4) ===== */
+{s:"PBL",t:"Dr. Somruedee (Lom)",k:0,
+q:"Which receptor detects muscle tension and causes autogenic inhibition?",
+o:["Muscle spindle","Golgi tendon organ","Pacinian corpuscle","Free nerve ending","Meissner corpuscle"],a:1,
+w:["รับความยาวและความเร็วที่ยืด (Ia, II) ทำให้หด ไม่ใช่ยับยั้ง","","รับแรงสั่นความถี่สูง","รับความปวดและอุณหภูมิ","รับสัมผัสเบาที่ผิวหนัง"],
+y:["Golgi tendon organ อยู่รอยต่อกล้ามเนื้อกับเอ็น เรียงต่อกัน (in series) จึงรับแรงตึง","ส่งสัญญาณผ่าน Ib afferent → inhibitory interneuron → ยับยั้ง alpha motor neuron ของกล้ามเนื้อตัวเอง = autogenic inhibition","ป้องกันเอ็นขาดเมื่อแรงตึงสูงเกิน; อธิบาย clasp-knife ใน spasticity","เทียบ muscle spindle: เรียงขนาน (in parallel) รับการยืด → Ia → กระตุ้นกล้ามเนื้อตัวเอง (stretch reflex)"],
+g:[["Autogenic inhibition","การยับยั้งกล้ามเนื้อตัวเองเมื่อตึงมาก"],["In series / in parallel","เรียงต่อกัน / เรียงขนานกับเส้นใยกล้ามเนื้อ"],["Ib afferent","ใยประสาทจาก Golgi tendon organ"]],
+h:"Muscle spindle = ความยาว → หด; Golgi tendon organ = แรงตึง → คลาย"},
+
+{s:"PBL",t:"Dr. Somruedee (Lom)",k:0,
+q:"Why are gamma motor neurons activated together with alpha motor neurons during contraction?",
+o:["To increase muscle force","To keep spindles sensitive","To inhibit antagonist muscles","To activate Golgi tendon organs","To relax the tendon"],a:1,
+w:["แรงมาจาก alpha motor neuron ที่เลี้ยง extrafusal fiber","","เป็นหน้าที่ของ inhibitory interneuron (reciprocal inhibition)","ไม่เกี่ยว","ไม่เกี่ยว"],
+y:["Muscle spindle มี intrafusal fiber อยู่ข้างใน ขนานกับ extrafusal fiber","เมื่อ alpha ทำให้กล้ามเนื้อหดสั้น spindle จะหย่อน → หยุดส่งสัญญาณ","Gamma motor neuron ทำให้ปลาย intrafusal fiber หดตาม → spindle ตึงพอดี → ยังส่งข้อมูลความยาวได้ตลอด = alpha–gamma coactivation","ใน Upper Motor Neuron lesion gamma ถูกกระตุ้นเกิน → spindle ไวเกิน → reflex ไว spasticity"],
+g:[["Intrafusal fiber","เส้นใยกล้ามเนื้อพิเศษใน muscle spindle"],["Extrafusal fiber","เส้นใยกล้ามเนื้อทั่วไปที่สร้างแรง"],["Alpha–gamma coactivation","การสั่ง alpha และ gamma พร้อมกัน"]],
+h:"Gamma motor neuron = ตั้งความไวของ muscle spindle"},
+
+{s:"PBL",t:"Dr. Somruedee (Lom)",k:0,
+q:"Subfalcine herniation compresses which artery, causing what?",
+o:["Middle cerebral; arm weakness","Anterior cerebral; leg weakness","Posterior cerebral; homonymous hemianopia","Basilar; coma","Vertebral; ataxia"],a:1,
+w:["Middle cerebral artery ไม่ได้อยู่ใต้ falx","","Posterior cerebral artery ถูกกดใน uncal herniation","Basilar ถูกยืดใน central herniation (Duret hemorrhage)","ไม่เกี่ยวกับ subfalcine"],
+y:["Mass ข้างเดียว (เช่น hematoma frontal) ดัน cingulate gyrus ลอดใต้ขอบ falx cerebri ไปด้านตรงข้าม","Anterior cerebral artery (แขนง pericallosal, callosomarginal) วิ่งชิด falx → ถูกกด","Anterior cerebral artery เลี้ยง paracentral lobule (motor/sensory ขา) → ขาซีกตรงข้ามอ่อนแรง","เป็น herniation ที่พบบ่อยที่สุด เห็นบน Computed Tomography เป็น midline shift"],
+g:[["Falx cerebri","แผ่น dura แนวกลางกั้นสองซีก"],["Cingulate gyrus","gyrus เหนือ corpus callosum"],["Midline shift","โครงสร้างกลางสมองถูกดันเบี้ยว"]],
+h:"Subfalcine → anterior cerebral artery → ขาอ่อนแรง; uncal → III + posterior cerebral artery"},
+
+{s:"PBL",t:"Dr. Somruedee (Lom)",k:0,
+q:"After nerve injury, light touch becomes painful. What is this called?",
+o:["Hyperalgesia","Allodynia","Analgesia","Paresthesia","Hypoesthesia"],a:1,
+w:["Hyperalgesia = สิ่งเร้าที่ปกติเจ็บ กลับเจ็บมากขึ้น","","ไม่รู้สึกเจ็บเลย","ชาเป็นเหน็บ ซ่าๆ ไม่ใช่ปวดจากสัมผัส","ความรู้สึกลดลง"],
+y:["Allodynia = สิ่งเร้าที่ปกติไม่เจ็บ (สัมผัสเบา) กลับทำให้ปวด","กลไกหลัก: central sensitization ที่ dorsal horn — C fiber ยิงซ้ำๆ → glutamate กระตุ้น NMDA receptor → projection neuron ไวเกิน (wind-up)","ผลคือสัญญาณ A-beta (สัมผัส) เข้าถึงทางความปวดได้","Peripheral sensitization: prostaglandin, bradykinin ทำให้ nociceptor ไวขึ้น → hyperalgesia","พบใน neuropathic pain เช่น หลัง herpes zoster, complex regional pain syndrome"],
+g:[["Allodynia","ปวดจากสิ่งเร้าที่ปกติไม่เจ็บ"],["Hyperalgesia","ปวดมากเกินกว่าปกติจากสิ่งเร้าที่เจ็บ"],["Central sensitization","dorsal horn ไวเกินหลังได้รับสัญญาณปวดซ้ำ"],["NMDA receptor","glutamate receptor ที่เกี่ยวกับ wind-up"]],
+h:"Allodynia = สัมผัสเบาแล้วปวด (central sensitization)"},
+
+/* ===== CBD อ.อาบู (3) ===== */
+{s:"CBD",t:"Dr. Bakhoree (Abu)",k:0,
+q:"Climbing fibers from the inferior olive enter the cerebellum through which peduncle?",
+o:["Superior cerebellar peduncle","Middle cerebellar peduncle","Inferior cerebellar peduncle","Cerebral peduncle","Superior medullary velum"],a:2,
+w:["เป็นทางออกหลักของ cerebellum (dentate → red nucleus, thalamus)","รับ pontocerebellar fiber จาก pons ฝั่งตรงข้าม","","อยู่ที่ midbrain เป็น motor tract ไม่เกี่ยวกับ cerebellum","เป็นหลังคา 4th ventricle ส่วนบน"],
+y:["Inferior cerebellar peduncle (เชื่อม medulla): olivocerebellar (climbing fiber ฝั่งตรงข้าม), dorsal spinocerebellar, cuneocerebellar, vestibulocerebellar — เข้าเป็นหลัก","Middle cerebellar peduncle (เชื่อม pons): pontocerebellar fiber จาก cortex → pontine nuclei → ไขว้ → cerebellum = ใหญ่ที่สุด เข้าอย่างเดียว","Superior cerebellar peduncle (เชื่อม midbrain): ออกเป็นหลัก (dentate, interposed) + ventral spinocerebellar เข้า","Climbing fiber จาก inferior olive พันรอบ Purkinje cell เกี่ยวกับการเรียนรู้การเคลื่อนไหว"],
+g:[["Climbing fiber","ใยจาก inferior olive ไป Purkinje cell"],["Inferior olive","nucleus ใน medulla ส่ง climbing fiber"],["Purkinje cell","neuron output ของ cerebellar cortex ใช้ Gamma-Aminobutyric Acid"]],
+h:"Inferior = เข้า (จาก medulla, ไขสันหลัง); middle = เข้า (จาก pons); superior = ออก"},
+
+{s:"CBD",t:"Dr. Bakhoree (Abu)",k:0,
+q:"A lesion of the ventromedial hypothalamic nucleus causes what?",
+o:["Loss of appetite","Overeating and obesity","Diabetes insipidus","Loss of circadian rhythm","High fever"],a:1,
+w:["เกิดจาก lateral hypothalamus เสีย (ศูนย์หิว)","","เกิดจาก supraoptic/paraventricular nucleus เสีย (ขาด antidiuretic hormone)","เกิดจาก suprachiasmatic nucleus เสีย","มักเกิดจาก anterior hypothalamus เสีย (เสียการระบายความร้อน)"],
+y:["Ventromedial nucleus = ศูนย์อิ่ม (satiety) รับ leptin → เสียแล้วกินไม่หยุด อ้วน","Lateral hypothalamus = ศูนย์หิว → เสียแล้วไม่กิน ผอม","Supraoptic + paraventricular = สร้าง antidiuretic hormone และ oxytocin ส่งไป posterior pituitary","Suprachiasmatic = นาฬิกาชีวิต รับแสงจาก retina โดยตรง","Anterior = ระบายความร้อน (เสีย → ไข้สูง); posterior = เก็บความร้อน (เสีย → ตัวเย็น)","Arcuate = หลั่ง dopamine ยับยั้ง prolactin"],
+g:[["Satiety center","ศูนย์อิ่ม"],["Leptin","ฮอร์โมนจากเซลล์ไขมัน บอกว่าอิ่ม"],["Suprachiasmatic nucleus","nucleus เหนือ optic chiasm คุม circadian rhythm"]],
+h:"Ventromedial เสีย → อ้วน; lateral เสีย → ผอม"},
+
+{s:"CBD",t:"Dr. Bakhoree (Abu)",k:0,
+q:"In Huntington disease, atrophy of which structure enlarges the frontal horns on imaging?",
+o:["Putamen","Globus pallidus externus","Head of caudate nucleus","Thalamus","Subthalamic nucleus"],a:2,
+w:["Putamen ฝ่อได้ในระยะหลัง แต่ไม่ใช่ผนัง ventricle","อยู่ลึก ไม่ติด ventricle","","อยู่ใต้ body ของ lateral ventricle ไม่ใช่ผนัง frontal horn","เสียแล้วเป็น hemiballismus"],
+y:["Head of caudate nucleus เป็นผนังด้านข้างของ anterior (frontal) horn → ฝ่อแล้ว horn บานเป็นรูปกล่อง (boxcar ventricles)","Huntington disease: CAG repeat ในยีน huntingtin บน chromosome 4, autosomal dominant, มี anticipation (รุ่นลูกเป็นเร็วขึ้น)","Neuron ใน striatum ที่ตายก่อนคือของ indirect pathway (D2) → ยับยั้งการเคลื่อนไหวน้อยลง → chorea","อาการอื่น: dementia, ซึมเศร้า, อารมณ์แปรปรวน"],
+g:[["Boxcar ventricles","frontal horn บานเป็นเหลี่ยมจาก caudate ฝ่อ"],["Anticipation","อาการเริ่มเร็วขึ้นในรุ่นถัดไป"],["CAG repeat","ลำดับเบสซ้ำที่ยาวผิดปกติ"]],
+h:"Huntington = caudate ฝ่อ → frontal horn บาน + chorea"},
+
+/* ===== LEC2 (2) ===== */
+{s:"LEC2",t:"Dr. Somruedee (Lom)",k:0,
+q:"Preganglionic sympathetic neurons are located in which part of the spinal cord?",
+o:["Ventral horn, C1–C8","Lateral horn, T1–L2","Dorsal horn, all levels","Lateral horn, S2–S4","Clarke nucleus, C8–L3"],a:1,
+w:["เป็น motor neuron ของกล้ามเนื้อลาย","","เป็น sensory","S2–S4 เป็น parasympathetic (ไม่มี lateral horn ชัด)","เป็น proprioception ไป cerebellum"],
+y:["Sympathetic = thoracolumbar outflow: intermediolateral cell column (lateral horn) T1–L2","Axon ออก ventral root → white ramus communicans → sympathetic chain ganglion (synapse หรือผ่านไป)","Postganglionic กลับเข้า spinal nerve ทาง gray ramus communicans ไปหลอดเลือด ต่อมเหงื่อ ขนลุก","Parasympathetic = craniosacral: cranial nerve III, VII, IX, X และ S2–S4","White ramus มีเฉพาะ T1–L2 เพราะใยมี myelin; gray ramus มีทุกระดับ"],
+g:[["Intermediolateral cell column","lateral horn ที่มี preganglionic sympathetic"],["White ramus communicans","ทางเข้า chain ของใย preganglionic (มี myelin)"],["Gray ramus communicans","ทางออกของ postganglionic (ไม่มี myelin)"]],
+h:"Sympathetic = T1–L2 lateral horn; parasympathetic = III, VII, IX, X + S2–S4"},
+
+{s:"LEC2",t:"Dr. Somruedee (Lom)",k:0,
+q:"Atropine increases heart rate by blocking which receptor at the sinoatrial node?",
+o:["Beta-1 adrenergic","M2 muscarinic","Nicotinic","Alpha-1 adrenergic","M3 muscarinic"],a:1,
+w:["Beta-1 เพิ่มชีพจรเมื่อถูกกระตุ้น ยาที่ block จะทำให้ช้าลง (beta-blocker)","","Nicotinic อยู่ที่ ganglion และ neuromuscular junction","Alpha-1 อยู่ที่หลอดเลือด","M3 อยู่ที่ต่อมและกล้ามเนื้อเรียบ ไม่ใช่หัวใจ"],
+y:["Vagus (parasympathetic) ปล่อย acetylcholine ที่ M2 receptor ของ sinoatrial node → เปิด K⁺ channel, ลด cyclic adenosine monophosphate → ชีพจรช้า","Sympathetic ปล่อย norepinephrine ที่ beta-1 → ชีพจรเร็ว แรงบีบเพิ่ม","ขณะพัก vagal tone เด่น → block M2 ด้วย atropine → ชีพจรเร็วขึ้น","ใช้รักษา bradycardia และพิษ organophosphate"],
+g:[["Sinoatrial node","ตัวกำหนดจังหวะการเต้นของหัวใจ"],["Vagal tone","การทำงานของ vagus ขณะพัก"],["M2 receptor","muscarinic receptor ที่หัวใจ"]],
+h:"หัวใจ: M2 (vagus) ทำให้ช้า; beta-1 (sympathetic) ทำให้เร็ว"},
+
+/* ===== LEC3 (1) ===== */
+{s:"LEC3",t:"Dr. Sunisa",k:0,
+q:"On which Magnetic Resonance Imaging sequence does Cerebrospinal Fluid appear bright?",
+o:["T1-weighted","T2-weighted","Fluid-attenuated inversion recovery","T1 with gadolinium","Susceptibility-weighted"],a:1,
+w:["Cerebrospinal Fluid ดำ, ไขมันขาว ใช้ดู anatomy","","เป็น T2 ที่กดสัญญาณน้ำอิสระ Cerebrospinal Fluid จึงดำ","Cerebrospinal Fluid ยังดำ; gadolinium ทำให้บริเวณที่ barrier รั่วสว่าง","ใช้ดูเลือดเก่าและ calcium ไม่ใช่ Cerebrospinal Fluid"],
+y:["จำง่าย 'T2 = H₂O ขาว': T2 น้ำสว่าง → Cerebrospinal Fluid ขาว, edema ขาว","T1: น้ำดำ ไขมันขาว white matter ขาวกว่า grey matter → ดู anatomy","Fluid-attenuated inversion recovery: เหมือน T2 แต่ Cerebrospinal Fluid ถูกกดเป็นดำ → รอยโรคข้าง ventricle เด่นขึ้น (Multiple Sclerosis)","T1 + gadolinium: ดูบริเวณที่ blood–brain barrier รั่ว เช่น tumor, abscess"],
+g:[["T1-weighted","sequence ที่ไขมันขาว น้ำดำ"],["T2-weighted","sequence ที่น้ำขาว"],["Fluid-attenuated inversion recovery","T2 ที่กด Cerebrospinal Fluid ให้ดำ"]],
+h:"T2 = น้ำขาว; T1 = น้ำดำ; FLAIR = T2 แต่ Cerebrospinal Fluid ดำ"},
+
+/* ===== LEC4 อ.ฟาดีละห์ (2) ===== */
+{s:"LEC4",t:"Dr. Fadeelah",k:0,
+q:"In the developing neural tube, what does the alar plate become?",
+o:["Motor neurons","Sensory neurons","Neural crest","Ependymal cells","Meninges"],a:1,
+w:["มาจาก basal plate","","แยกจากขอบ neural fold ไม่ใช่ alar plate","มาจากชั้นในสุดของ neural tube (ventricular zone)","มาจาก neural crest และ mesoderm"],
+y:["ผนัง neural tube แบ่งด้วยร่อง sulcus limitans เป็น alar plate (หลัง) และ basal plate (หน้า)","Alar plate → dorsal horn (sensory); basal plate → ventral horn และ lateral horn (motor)","ใน brainstem: 4th ventricle เปิดออก alar plate จึงพับไปอยู่ด้านข้าง → sensory nuclei อยู่ lateral, motor nuclei อยู่ medial โดยมี sulcus limitans คั่น","ใช้จำตำแหน่ง nucleus บนพื้น 4th ventricle: hypoglossal (motor) ชิดเส้นกลาง, vestibular (sensory) ด้านข้าง"],
+g:[["Alar plate","ส่วนหลังของ neural tube → sensory"],["Basal plate","ส่วนหน้าของ neural tube → motor"],["Sulcus limitans","ร่องแบ่ง alar กับ basal plate"]],
+h:"Alar = sensory (dorsal/lateral); basal = motor (ventral/medial)"},
+
+{s:"LEC4",t:"Dr. Fadeelah",k:0,
+q:"The cerebellum develops from which brain vesicle?",
+o:["Telencephalon","Diencephalon","Mesencephalon","Metencephalon","Myelencephalon"],a:3,
+w:["→ cerebral hemisphere","→ thalamus, hypothalamus","→ midbrain","","→ medulla"],
+y:["3 ถุงแรก: prosencephalon, mesencephalon, rhombencephalon","5 ถุง: telencephalon, diencephalon (จาก prosencephalon); mesencephalon; metencephalon, myelencephalon (จาก rhombencephalon)","Metencephalon → pons + cerebellum (cerebellum เจริญจาก rhombic lip ด้านหลัง)","ช่องภายใน: telencephalon → lateral ventricle; diencephalon → 3rd ventricle; mesencephalon → cerebral aqueduct; rhombencephalon → 4th ventricle"],
+g:[["Metencephalon","ถุงสมองที่เจริญเป็น pons และ cerebellum"],["Rhombic lip","ขอบด้านหลังของ metencephalon ที่สร้าง cerebellum"],["Rhombencephalon","hindbrain"]],
+h:"Metencephalon = pons + cerebellum; myelencephalon = medulla"}
+];
+
+const SEC=typeof SECS!=="undefined"?SECS:{TBL1:"Team-Based Learning 1",TBL2:"Team-Based Learning 2",PBL:"Problem-Based Learning",CBD:"Case-Based Discussion",LEC1:"Lecture 1 Cranial nerve",LEC2:"Lecture 2 Autonomic",LEC3:"Lecture 3 Radiology",LEC4:"Lecture 4 Development"};
+const L="ABCDE",KEY="neuro-mcq1-set2-v1",$=id=>document.getElementById(id);
+let S={ans:{},sec:{},el:0};try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=Q.map((q,i)=>{let a=[0,1,2,3,4],r=i*7919+640;for(let k=4;k>0;k--){r=(r*1103515245+12345)%2147483648;const j=r%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a});
+let cur=0,qStart=Date.now(),list=Q.map((_,i)=>i);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+setInterval(()=>{S.el++;$("tm").textContent=fmt(S.el);if(S.el%10==0)save()},1000);
+$("flt").innerHTML=`<option value="all">All topics (${Q.length})</option>`+Object.keys(SEC).map(k=>`<option value="${k}">${SEC[k]} (${Q.filter(q=>q.s==k).length})</option>`).join("")+'<option value="wrong">Wrong answers only</option><option value="todo">Unanswered only</option>';
+$("flt").onchange=e=>{const v=e.target.value;list=Q.map((_,i)=>i).filter(i=>v=="all"||Q[i].s==v||(v=="wrong"&&S.ans[i]!=null&&S.ans[i]!=Q[i].a)||(v=="todo"&&S.ans[i]==null));cur=0;show()};
+function stats(){let c=0,x=0;for(const i in S.ans)S.ans[i]==Q[i].a?c++:x++;$("nc").textContent=c;$("nx").textContent=x;$("left").textContent="Left "+(Q.length-c-x)}
+function show(){
+ if(!list.length){$("qv").innerHTML='<div class="card">No questions match this filter</div>';$("pos").textContent="";grid();return}
+ const i=list[cur],q=Q[i],done=S.ans[i]!=null;qStart=Date.now();
+ $("pos").textContent=`Q ${i+1}/${Q.length}`;
+ let h=`<div class="card"><span class="tag">${SEC[q.s]}</span><span class="tag">${q.t}</span><span class="tag">${q.k?"⭐ Exam guide":"🔧 Review"}</span>`;
+ h+=`<div class="q"><b>${i+1}.</b> ${q.q}</div>`;
+ P[i].forEach((j,p)=>{const o=q.o[j];let c="";if(done){if(j==q.a)c="c";else if(j==S.ans[i])c="x"}
+  h+=`<button class="opt ${c}" ${done?"disabled":""} data-j="${j}"><b>${L[p]}.</b> ${o}${done&&q.w[j]?`<div class="why">↳ ${q.w[j]}</div>`:""}</button>`});
+ if(done){const r=S.ans[i]==q.a;
+  h+=`<div class="hy" style="border-color:${r?"var(--ok)":"var(--no)"}">${r?"✓ ถูก":"✗ ผิด — คำตอบคือ "+L[P[i].indexOf(q.a)]}${S.sec[i]?` · ใช้เวลา ${fmt(S.sec[i])}`:""}</div>`;
+  h+=`<h3>🔗 ไล่กลไกทีละขั้น</h3><ol>${q.y.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  h+=`<h3>📖 ศัพท์ในข้อนี้</h3><table>${q.g.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td></tr>`).join("")}</table>`;
+  h+=`<div class="hy">⚡ ${q.h}</div>`}
+ $("qv").innerHTML=h+"</div>";
+ $("qv").querySelectorAll(".opt:not(:disabled)").forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.j;S.sec[i]=Math.round((Date.now()-qStart)/1000);save();stats();show()});
+ grid();scrollTo(0,0)}
+function grid(){$("grid").innerHTML=Q.map((q,i)=>`<button class="${S.ans[i]==null?"":S.ans[i]==q.a?"g1":"g0"} ${list[cur]==i?"cur":""}" data-i="${i}">${i+1}</button>`).join("");
+ $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!list.includes(i)){$("flt").value="all";list=Q.map((_,k)=>k)}cur=list.indexOf(i);show()})}
+$("bPrev").onclick=()=>{if(cur>0){cur--;show()}};$("bNext").onclick=()=>{if(cur<list.length-1){cur++;show()}};
+$("bSum").onclick=()=>{const el=$("sum");el.classList.toggle("hide");let n=0,tt=0,rows="";
+ for(const k in SEC){const ix=Q.map((_,i)=>i).filter(i=>Q[i].s==k),d=ix.filter(i=>S.ans[i]!=null),c=d.filter(i=>S.ans[i]==Q[i].a).length;rows+=`<tr><td>${SEC[k]}</td><td>${c}/${ix.length} correct · ${d.length} answered</td></tr>`}
+ for(const i in S.ans){n++;tt+=S.sec[i]||0}
+ const c=Object.keys(S.ans).filter(i=>S.ans[i]==Q[i].a).length;
+ el.innerHTML=`<h3>📊 Summary</h3><table>${rows}<tr><td>Total</td><td><b>${c}/${Q.length}</b> (${n?Math.round(c/n*100):0}% of answered)</td></tr><tr><td>Total time</td><td>${fmt(S.el)} · average ${n?fmt(Math.round(tt/n)):"-"} per question (real exam ≈ 2:21 per question)</td></tr></table>`};
+$("bGl").onclick=()=>{const el=$("gl");el.classList.toggle("hide");const m=new Map();Q.forEach((q,i)=>q.g.forEach(g=>{if(!m.has(g[0]))m.set(g[0],[g[1],[]]);m.get(g[0])[1].push(i+1)}));
+ el.innerHTML=`<h3>📖 อภิธานศัพท์ทั้งชุด (${m.size} คำ)</h3><table>${[...m].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,[v,n]])=>`<tr><td>${k}</td><td>${v} <span class="why">· Q ${n.join(", ")}</span></td></tr>`).join("")}</table>`};
+$("bReset").onclick=()=>{if(confirm("Clear all answers and time?")){S={ans:{},sec:{},el:0};save();stats();show()}};
+stats();show();
+</script><!--auto-home-btn-->
+<a href="index.html" class="auto-home-btn" aria-label="กลับไปหน้าเมนู">&#8592; เมนู</a>
+<style>
+.auto-home-btn{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;background:#ffffff;color:#1f2937;border:1px solid rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.18);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.auto-home-btn:hover,.auto-home-btn:focus-visible{background:#f3f4f6;outline:none}
+@media (prefers-color-scheme:dark){.auto-home-btn{background:#1f2937;color:#f3f4f6;border-color:rgba(255,255,255,.2)}.auto-home-btn:hover,.auto-home-btn:focus-visible{background:#374151}}
+@media print{.auto-home-btn{display:none!important}}
+</style>
+</body></html>
