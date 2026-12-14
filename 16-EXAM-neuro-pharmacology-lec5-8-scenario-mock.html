@@ -2,129 +2,389 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pharmacology Lec 5–8 · Scenario Mock Exam</title>
 <style>
-:root{--bg:#eef1e9;--paper:#fffdf8;--ink:#182420;--sub:#5c6b62;--line:#dde3d5;--teal:#1f6f54;--deep:#12503b;--ok:#d9f3e2;--okb:#2f9e60;--bad:#fde2e2;--badb:#d04a4a;--tint:#f3f6ee}
-@media(prefers-color-scheme:dark){:root{--bg:#121a16;--paper:#1b2621;--ink:#e8efe9;--sub:#9db0a5;--line:#2f3d36;--teal:#5cc59a;--deep:#8fe0bd;--ok:#173b29;--okb:#4fbf83;--bad:#432122;--badb:#e06a6a;--tint:#222f29}}
+:root{--bg:#f2f4ef;--paper:#ffffff;--ink:#17211d;--sub:#5f6e66;--line:#e1e6dc;--soft:#f6f8f3;--brand:#1f7a5c;--brand2:#0f5a42;--ok:#1f9d5c;--okbg:#e3f6ea;--bad:#d14343;--badbg:#fde8e8;--warn:#d98e04;--shadow:0 1px 2px rgba(20,40,30,.05),0 8px 24px -14px rgba(20,40,30,.25)}
+[data-theme=dark]{--bg:#0f1512;--paper:#18211d;--ink:#e7eee9;--sub:#97a89f;--line:#2a3731;--soft:#1f2a25;--brand:#4cc79a;--brand2:#8fe3c2;--ok:#4cc58a;--okbg:#163828;--bad:#ef6b6b;--badbg:#3e1f21;--warn:#f0b13a;--shadow:0 1px 2px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Leelawadee UI","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding:20px 14px 90px}
-.wrap{max-width:760px;margin:0 auto}
-h1{font-family:Georgia,"Noto Serif Thai",serif;font-size:22px;color:var(--deep);margin:0 0 4px}
-.sub{color:var(--sub);font-size:13px;margin:0 0 18px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(23,45,35,.05)}
-button{font:inherit;color:inherit;cursor:pointer}
-.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700}
-.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
-.menu button.lec{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 16px;margin:10px 0}
-.menu button.lec:hover{transform:translateY(-1px)}
-.menu .n{font-weight:700}.menu .d{font-size:12.5px;color:var(--sub)}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--tint);border:1px solid var(--line);color:var(--sub)}
-.tag.hard{color:var(--badb);border-color:var(--badb)}
-.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--teal)}
-.stem{font-size:16px;margin:10px 0 14px}
-.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;margin:8px 0}
-.opt:hover:not(:disabled){border-color:var(--teal)}
-.opt b{display:inline-block;width:22px;color:var(--teal)}
-.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.bad{background:var(--bad);border-color:var(--badb)}
-.why{font-size:13.5px;color:var(--sub);margin:5px 0 0 22px}
-.why.ok{color:var(--ink)}
-.me{font-weight:700;color:var(--ink)}
-.box{border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px;background:var(--tint);border:1px solid var(--line)}
-.box h4{margin:0 0 3px;font-size:13px;color:var(--deep)}
-.note{font-size:12.5px;color:var(--sub)}
-.score{font-size:34px;font-weight:800;color:var(--deep)}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
-label{font-size:14px}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Leelawadee UI","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 110px}
+a{color:var(--brand)}
+.hero{background:linear-gradient(135deg,#145c45,#1f7a5c 55%,#2b9a76);color:#fff;border-radius:20px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h1{margin:4px 0 4px;font-size:1.45rem;line-height:1.3}
+.hero p{margin:0;opacity:.9;font-size:.86rem}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.hero a{color:#fff;opacity:.9;font-size:.85rem;text-decoration:none}
+.tools{display:flex;gap:6px}
+.ib{min-width:36px;padding:0 8px;font-size:.8rem;height:36px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;display:grid;place-items:center}
+.ib:hover{background:rgba(255,255,255,.28)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-size:1.2rem}.stat span{font-size:.72rem;opacity:.9}
+h2{font-size:1rem;margin:22px 2px 10px;color:var(--sub);font-weight:700;letter-spacing:.02em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.set{display:grid;gap:12px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.setrow .l{font-weight:600;font-size:.92rem}.setrow .l small{display:block;color:var(--sub);font-weight:400;font-size:.76rem}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{padding:6px 12px;border-radius:8px;font-size:.85rem;color:var(--sub)}
+.seg button.on{background:var(--paper);color:var(--brand2);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.deck{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);border-top:5px solid var(--c,var(--brand));transition:transform .12s}
+.deck:hover{transform:translateY(-2px)}
+.deck .k{font-size:.74rem;font-weight:700;color:var(--c,var(--brand));letter-spacing:.04em}
+[data-theme=dark] .deck .k{filter:brightness(1.6)}
+.deck .t{font-weight:700;margin:2px 0 4px;line-height:1.35}
+.deck .d{font-size:.78rem;color:var(--sub)}
+.deck:disabled{opacity:.45;cursor:default;transform:none}
+.meter{height:6px;background:var(--soft);border-radius:9px;margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--c,var(--brand));border-radius:9px}
+.resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--okbg);border:1px solid var(--ok);border-radius:14px;padding:12px 14px;margin-top:14px}
+.resume div{flex:1;font-size:.88rem;min-width:180px}
+.btn{background:var(--brand);color:#fff;border-radius:11px;padding:10px 16px;font-weight:700;font-size:.92rem}
+[data-theme=dark] .btn:not(.ghost){color:#0f1512}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--paper);color:var(--brand2);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.hist{font-size:.85rem}.hist div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}.hist div:last-child{border:0}
+.qbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:10px 0 8px;margin:-16px 0 8px}
+.qtop{display:flex;align-items:center;gap:8px}
+.qtop .name{flex:1;font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.pill.low{color:var(--bad);border-color:var(--bad)}
+.prog{height:5px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.nav{display:none;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px;box-shadow:var(--shadow)}
+.nav.open{display:grid}
+.nav button{height:36px;border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:.82rem;font-weight:600;position:relative}
+.nav button.ans{background:color-mix(in srgb,var(--brand) 22%,var(--paper));border-color:var(--brand)}
+.nav button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.nav button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.nav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav button.fl:after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.navleg{grid-column:1/-1;font-size:.72rem;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tag{font-size:.72rem;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--sub);font-weight:600;white-space:nowrap}
+.tag.lec{color:#fff;border:0;background:var(--c)}
+.tag.hard{color:var(--bad);border-color:var(--bad)}
+.stem{font-size:1.06rem;margin:0 0 14px;font-weight:500}
+.opt{display:flex;gap:11px;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;margin:9px 0;transition:border-color .1s,background .1s}
+button.opt:hover:not(:disabled){border-color:var(--brand);background:var(--soft)}
+.opt .let{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:var(--soft);color:var(--brand2);border:1px solid var(--line)}
+.opt .body{flex:1}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--paper))}
+.opt.sel .let{background:var(--brand);color:#fff;border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .let{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .let{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{font-size:.86rem;color:var(--sub);margin-top:5px;line-height:1.55}
+.opt.ok .why{color:var(--ink)}
+.me{display:inline-block;font-size:.7rem;font-weight:700;padding:0 7px;border-radius:99px;background:var(--ink);color:var(--paper);margin-left:6px;vertical-align:2px}
+.verdict{font-weight:800;font-size:1rem;margin:14px 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.box{border-radius:12px;padding:11px 13px;margin:8px 0;font-size:.9rem;background:var(--soft);border:1px solid var(--line)}
+.box h4{margin:0 0 3px;font-size:.78rem;color:var(--brand2);letter-spacing:.03em}
+.box.pearl{border-left:4px solid var(--warn)}
+.note{font-size:.78rem;color:var(--sub);margin-top:6px}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.actions .in{max-width:820px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.actions .sp{flex:1}
+.flag.on{color:var(--warn);border-color:var(--warn)}
+.kbd{font-size:.72rem;color:var(--sub);text-align:center;margin-top:10px}
+.ring{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring .big{font-size:2rem;font-weight:800;line-height:1}
+.lecbar{display:grid;grid-template-columns:60px 1fr 52px;gap:10px;align-items:center;font-size:.86rem;margin:7px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:.83rem;font-weight:600}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.rv{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:9px 0;overflow:hidden;border-left:5px solid var(--line)}
+.rv.ok{border-left-color:var(--ok)}.rv.bad{border-left-color:var(--bad)}
+.rv summary{list-style:none;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary .s{flex:1;font-size:.9rem}
+.rv .inner{padding:0 14px 14px}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);margin-bottom:4px}
+.star{font-size:1.2rem;line-height:1;color:var(--sub)}.star.on{color:var(--warn)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.modal .card{max-width:380px;width:100%}
+.empty{color:var(--sub);text-align:center;padding:24px;font-size:.9rem}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.25rem}.kbd{display:none}}
+@media print{.actions,.qbar,.tools{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div id="modal"></div>
 <script>
 const DATA = [{"lec":5,"title":"Lec 5 · Skeletal muscle relaxant + Myasthenia gravis","questions":[{"id":"L5-01","topic":"Myasthenia gravis · Edrophonium test","level":"ยาก","stem":"หญิงอายุ 34 ปี เป็น Myasthenia gravis กิน Neostigmine มา 2 ปี เมื่อ 1 สัปดาห์ก่อนแพทย์เพิ่ม dose เพราะรู้สึกอ่อนแรง ตอนนี้หนังตาตกและแขนอ่อนแรงมากขึ้น ตรวจร่างกายแยกไม่ได้ว่าอ่อนแรงจากโรคหรือจากยา แพทย์ฉีด Edrophonium แล้วกำลังกล้ามเนื้อไม่ดีขึ้น ควรทำอะไรต่อ","opts":[{"t":"ลด dose ของ Neostigmine","why":"ถูก — Edrophonium แล้วไม่ดีขึ้น = ยาเกิน (Cholinergic weakness) Acetylcholine ค้างใน synapse มากเกิน → nicotinic receptor ถูกกระตุ้นต่อเนื่อง → desensitization → อ่อนแรงซ้ำ กราฟ dose–response เป็นระฆังคว่ำ: dose น้อยอ่อนแรง กลางๆ ดีที่สุด มากไปก็อ่อนแรงอีก จึงต้องลด dose กลับลงมา"},{"t":"เพิ่ม dose ของ Neostigmine","why":"ผิด — จะถูกก็ต่อเมื่อ Edrophonium ทำให้ดีขึ้น (ยาไม่พอ = Myasthenic weakness) คนไข้รายนี้ไม่ดีขึ้น แปลว่าอยู่เลยจุดที่ดีที่สุดมาแล้ว การเพิ่มยาอีกจะ desensitize receptor มากขึ้นและอ่อนแรงแย่ลง"},{"t":"ให้ Succinylcholine กระตุ้น receptor","why":"ผิด — Succinylcholine เป็น nicotinic agonist ใน Myasthenia gravis receptor เหลือน้อยอยู่แล้ว การใส่ agonist ตรงๆ ทำให้ depolarization ค้างและ desensitization อ่อนแรงยิ่งกว่าเดิม และไม่ใช่ยารักษาโรคนี้"},{"t":"ให้ Edrophonium รักษาต่อเนื่อง","why":"ผิด — Edrophonium เป็น acetylcholinesterase inhibitor ที่ออกฤทธิ์สั้น 5–10 นาที ใช้วินิจฉัยแยกเท่านั้น ไม่ใช่ยารักษาระยะยาว (และในไทยจัดเป็น orphan drug หาไม่ได้ในหลายที่ → ใช้ Neostigmine ทดสอบแทน)"}],"principle":"ควร: เมื่อตรวจร่างกายแยก Myasthenic กับ Cholinergic weakness ไม่ได้ ให้ทำ Edrophonium test แล้วปรับ dose ตามผล ไม่ควร: เพิ่มยาเพียงเพราะผู้ป่วยบอกว่ายังอ่อนแรง เพราะ “อ่อนแรงเพราะยาน้อย” กับ “อ่อนแรงเพราะยาเกิน” ดูเหมือนกันทุกประการ","pearl":"ไม่ดีขึ้นหลัง Edrophonium = ยาเกิน → ลด · ดีขึ้น = ยาน้อย → เพิ่ม","src":"ตามอาจารย์ (ข้อที่อาจารย์ระบุว่าออกทุกครั้ง)"},{"id":"L5-02","topic":"Succinylcholine · Pseudocholinesterase deficiency","level":"ยาก","stem":"ชายอายุ 28 ปี ผ่าตัดไส้ติ่งอักเสบฉุกเฉิน ได้ยาคลายกล้ามเนื้อเพื่อใส่ท่อช่วยหายใจ ปกติควรหายใจเองได้ภายในประมาณ 10 นาทีหลังหยุดยา แต่ผ่านไป 30 นาทียังไม่หายใจเอง ก่อนหมดแรงทีมเห็นกล้ามเนื้อหน้าอกกระตุกเป็นหย่อมๆ ญาติเล่าว่าน้องชายเคยตื่นช้าผิดปกติหลังผ่าตัดเหมือนกัน ข้อใดเป็นการจัดการที่ถูกต้อง","opts":[{"t":"ช่วยหายใจต่อจนยาสลายเอง","why":"ถูก — อาการกระตุกก่อนอัมพาต (fasciculation) + ฤทธิ์ยาวผิดปกติ + ประวัติครอบครัว = Succinylcholine + pseudocholinesterase ผิดปกติ ยาถูกย่อยช้า ฤทธิ์ยืดจาก ~10 เป็น 20–30 นาทีขึ้นไป Succinylcholine ไม่มี antidote จึงต้องคุม airway และ mechanical ventilation จนยาถูกกำจัดเอง"},{"t":"ให้ Neostigmine เพื่อ reverse","why":"ผิด — Neostigmine reverse ได้เฉพาะกลุ่ม antagonist ที่แย่ง receptor กับ Acetylcholine ส่วน Succinylcholine เป็น agonist อยู่แล้ว การเพิ่ม Acetylcholine ไม่ช่วย และ (ต) Neostigmine ยับยั้ง cholinesterase ทุกชนิดรวม pseudocholinesterase ทำให้ Succinylcholine ถูกย่อยช้าลงอีก"},{"t":"ให้ Sugammadex เพื่อ reverse","why":"ผิด — Sugammadex ทำงานโดยห่อโมเลกุลที่มีโครงสร้าง steroid ของกลุ่ม -curonium (เช่น Rocuronium) เท่านั้น Succinylcholine ไม่ใช่โครงสร้างนี้ จึงห่อไม่ได้"},{"t":"ให้ Atropine ต้านฤทธิ์ Acetylcholine","why":"ผิด — Atropine บล็อก muscarinic receptor ไม่แตะ nicotinic receptor ที่ Neuromuscular Junction จึงไม่ช่วยอัมพาตของกล้ามเนื้อลาย"}],"principle":"ควร: ถามประวัติครอบครัวตื่นช้า/แพ้ยาสลบก่อนใช้ Succinylcholine เตรียมเครื่องช่วยหายใจและ airway ไว้เสมอ ไม่ควร: พยายาม reverse Succinylcholine ด้วย Neostigmine (ต) และผู้ป่วยที่ยังถูกช่วยหายใจต้องได้ยานอนหลับร่วม เพราะยาคลายกล้ามเนื้อไม่ได้ทำให้หลับหรือหายปวด","pearl":"Keyword pseudocholinesterase deficiency → Succinylcholine · ไม่มี antidote → ช่วยหายใจ","src":"ตามอาจารย์ + (ต) เรื่อง Neostigmine ยับยั้ง pseudocholinesterase และเรื่องต้องให้ยานอนหลับ"},{"id":"L5-03","topic":"Malignant hyperthermia","level":"ยาก","stem":"หญิงอายุ 22 ปี ผ่าตัดกระดูกหัก ได้ยาดมสลบกลุ่มฮาโลเจนร่วมกับ Succinylcholine ผ่านไป 40 นาที อุณหภูมิกายเพิ่มเป็น 40.5 องศาเซลเซียส กล้ามเนื้อทั่วตัวแข็งเกร็ง ผล blood gas พบ metabolic acidosis ผลตรวจเลือดก่อนผ่าตัดทุกรายการปกติ ข้อใดอธิบายเหตุการณ์นี้ได้ถูกต้อง","opts":[{"t":"Ca²⁺ ในกล้ามเนื้อเพิ่ม จาก ryanodine receptor ผิดปกติ","why":"ถูก — Malignant hyperthermia: ยาที่กระตุ้น (Succinylcholine + ยาดมสลบฮาโลเจน) ในผู้ที่มียีน ryanodine receptor ผิดปกติ → Ca²⁺ ในกล้ามเนื้อพุ่ง → เกร็งรุนแรง → metabolic acidosis + hyperthermia ตรวจเลือดทั่วไปไม่พบ ต้องตรวจยีน antidote คือ Dantrolene (ออกฤทธิ์ที่ ryanodine receptor)"},{"t":"Pseudocholinesterase ผิดปกติ ทำให้ยาคลายกล้ามเนื้อตกค้าง","why":"ผิด — กรณีนั้นผู้ป่วยจะ “อัมพาตนานกว่าปกติ” (กล้ามเนื้ออ่อนปวกเปียก) ไม่ใช่เกร็งแข็งและไข้สูง"},{"t":"Histamine หลั่งจากยา ทำให้หลอดเลือดขยายจนมีไข้","why":"ผิด — Histamine release (เช่น Atracurium, Morphine) ทำให้ผื่น ความดันตก หลอดเลือดขยาย ไม่ทำให้กล้ามเนื้อเกร็งแข็งและไข้ 40 องศา"},{"t":"Autoantibody ต่อ nicotinic receptor บล็อกถาวร","why":"ผิด — นั่นคือ Myasthenia gravis ซึ่งแสดงเป็นอ่อนแรง ไม่ใช่เกร็งแข็งและไข้สูงขณะดมยาสลบ"}],"principle":"ควร: ซักประวัติครอบครัวที่เสียชีวิต/ไข้สูงขณะผ่าตัดก่อนใช้ยาที่เป็นตัวกระตุ้น (Succinylcholine + ยาดมสลบฮาโลเจน) ไม่ควร: ตีความว่าผลเลือดปกติ = ไม่เสี่ยง เพราะภาวะนี้ตรวจเลือดทั่วไปไม่เจอ","pearl":"อาจารย์: Malignant hyperthermia คือเรื่องที่ “จะถามมากที่สุด” ในหมวดยาสลบ","src":"ตามอาจารย์"},{"id":"L5-04","topic":"การเลือกยา reverse neuromuscular blocker","level":"กลาง","stem":"ผู้ป่วย 2 รายหลังผ่าตัดต้องการ reverse ฤทธิ์ยาคลายกล้ามเนื้อ รายที่ 1 ได้ Rocuronium รายที่ 2 ได้ Atracurium ข้อใดจับคู่ยา reverse ได้ถูกต้อง","opts":[{"t":"ราย 1 Sugammadex/Neostigmine · ราย 2 Neostigmine","why":"ถูก — Neostigmine ยับยั้ง acetylcholinesterase ให้ Acetylcholine ไปแย่ง receptor จาก antagonist ใช้ได้กับทั้ง -curonium และ -curium ส่วน Sugammadex ห่อโมเลกุล steroid จึงใช้ได้เฉพาะ Rocuronium"},{"t":"ทั้งสองรายใช้ Sugammadex ได้ผลเท่ากันทุกกรณี","why":"ผิด — Atracurium ไม่มีโครงสร้าง steroid (เป็นกลุ่ม -curium) Sugammadex ห่อไม่ได้"},{"t":"รายที่ 1 Neostigmine เท่านั้น · รายที่ 2 Sugammadex","why":"ผิด — สลับกัน Rocuronium ใช้ Sugammadex ได้ (และเร็วกว่า) ส่วน Atracurium ใช้ Sugammadex ไม่ได้"},{"t":"ไม่มี antidote ทั้งสองราย ต้องช่วยหายใจ","why":"ผิด — ที่ไม่มี antidote คือ Succinylcholine (agonist) ส่วน antagonist ทั้งสองตัวนี้ reverse ได้"}],"principle":"ควร: ดูโครงสร้างยา — -curonium (steroid) → Sugammadex หรือ Neostigmine · -curium → Neostigmine ไม่ควร: ใช้ Sugammadex นอกกลุ่ม steroid และไม่ควรคิดว่ายา reverse ใช้ได้กับ Succinylcholine","pearl":"Sugammadex = เฉพาะ steroid (Rocuronium) · Neostigmine = ทุก antagonist · Succinylcholine = ไม่มี","src":"ตามอาจารย์"},{"id":"L5-05","topic":"ลำดับอัมพาต + ยาคลายกล้ามเนื้อไม่ทำให้หลับ","level":"กลาง","stem":"ผู้ป่วยได้ Rocuronium ฉีดเข้าหลอดเลือดดำเพื่อผ่าตัด แพทย์ใหม่เห็นผู้ป่วยนอนนิ่งไม่ขยับ จึงสรุปว่าไม่ต้องให้ยานอนหลับหรือยาแก้ปวดเพิ่ม อาจารย์ท้วงและอธิบายหลักของยากลุ่ม non-depolarizing neuromuscular blocking agent ข้อใดถูกต้อง","opts":[{"t":"Diaphragm อัมพาตทีหลังสุด และยาไม่ทำให้หลับ","why":"ถูก — กล้ามเนื้อเล็กที่ปลายแขนขา/หนังตาอัมพาตก่อน แล้วค่อยคอและลำตัว Diaphragm เป็นกลุ่มสุดท้าย ถ้า dose มากพอจะหายใจเองไม่ได้ ส่วนยากลุ่มนี้เป็นประจุบวก ไม่ผ่าน blood–brain barrier (ต) จึงไม่มีฤทธิ์ทำให้หลับหรือแก้ปวด ผู้ป่วยอาจรู้ตัวแต่ขยับไม่ได้ จึงต้องให้ยาสลบ/แก้ปวดร่วมเสมอ"},{"t":"Diaphragm อัมพาตก่อน และยานี้ทำให้หลับด้วย","why":"ผิด — ลำดับตรงข้าม กล้ามเนื้อเล็กและละเอียดไวก่อน Diaphragm ทนที่สุดและเป็นสุดท้ายที่หยุดทำงาน และยากลุ่มนี้ไม่ทำให้หลับ"},{"t":"ยากดศูนย์หายใจที่ brainstem และทำให้หลับด้วย","why":"ผิด — หยุดหายใจเกิดจาก Diaphragm และกล้ามเนื้อหายใจอัมพาตที่ Neuromuscular Junction ไม่ใช่ที่ศูนย์หายใจ และยากลุ่มนี้ไม่ทำให้หลับ"},{"t":"อัมพาตเริ่มที่ลำตัว แล้วลามไปปลายแขนขา","why":"ผิด — ทิศทางกลับกัน ปลายแขนขาและกล้ามเนื้อเล็กก่อน แล้วจึงเข้าสู่ลำตัวและ Diaphragm"}],"principle":"ควร: ให้ยานอนหลับและยาแก้ปวดร่วมทุกครั้งที่ใช้ยาคลายกล้ามเนื้อ และเตรียมช่วยหายใจเพราะ overdose = respiratory depression ไม่ควร: ประเมินระดับความรู้สึกตัวจากการขยับของผู้ป่วยที่ถูกทำให้อัมพาต","pearl":"ผู้ป่วยนิ่ง ≠ ผู้ป่วยหลับ · Diaphragm สุดท้ายที่อัมพาต แต่ overdose ก็หยุดหายใจ","src":"ตามอาจารย์ (ลำดับอัมพาต) + (ต) เรื่องไม่ผ่าน blood–brain barrier"},{"id":"L5-06","topic":"Atracurium · Laudanosine · Histamine","level":"ยาก","stem":"ผู้ป่วยในหอผู้ป่วยวิกฤตได้ Atracurium หยดต่อเนื่องหลายวัน ช่วงเริ่มยามีผื่นแดงและความดันโลหิตตกชั่วคราว ต่อมาเกิดชักทั้งที่ไม่มีประวัติลมชักและไม่มีรอยโรคในสมอง ข้อใดอธิบายได้ถูกที่สุด และควรเปลี่ยนไปใช้ยาใด","opts":[{"t":"Histamine และ laudanosine · เปลี่ยนเป็น Cisatracurium","why":"ถูก — Atracurium หลั่ง histamine (ผื่น ความดันตก) และ metabolite ชื่อ laudanosine ผ่าน blood–brain barrier ได้ → กระตุ้นสมอง → ชัก Cisatracurium เป็นยาญาติที่ให้ laudanosine น้อยกว่า จึงเลือกใช้แทน"},{"t":"Histamine และ hyperkalemia · เปลี่ยนเป็น Succinylcholine","why":"ผิด — Succinylcholine ไม่เหมาะกับการใช้หยดต่อเนื่องหลายวัน และ hyperkalemia ไม่ใช่สาเหตุชักในเรื่องนี้ (ต) ทั้งยังมีข้อเสียเรื่อง Malignant hyperthermia"},{"t":"Autoantibody ต่อ receptor · เปลี่ยนเป็น Neostigmine","why":"ผิด — Autoantibody เป็นกลไกของ Myasthenia gravis ไม่เกี่ยวกับ Atracurium ทั้ง Neostigmine เป็นยา reverse ไม่ใช่ยาคลายกล้ามเนื้อที่จะนำมาใช้ทดแทน"},{"t":"Pseudocholinesterase ผิดปกติ · เปลี่ยนเป็น Sugammadex","why":"ผิด — ภาวะนี้เกี่ยวกับ Succinylcholine และทำให้อัมพาตยาว ไม่ใช่ชัก และ Sugammadex เป็นยา reverse ไม่ใช่ยาที่ใช้หยดทดแทน"}],"principle":"ควร: เลือก Cisatracurium เมื่อต้องใช้หยดนานหรือมีโอกาสหลั่ง histamine มากไม่ได้ ไม่ควร: ใช้ Atracurium/Tubocurarine/Mivacurium ต่อเมื่อผู้ป่วยมีผื่น ความดันตก หรือหลอดลมหดเกร็ง","pearl":"TAM (Tubocurarine, Atracurium, Mivacurium) = histamine release · Atracurium + laudanosine = ชัก","src":"ตามอาจารย์ (อาจารย์: mnemonic TAM ไม่ลงลึก)"},{"id":"L5-07","topic":"Spasmolytic · กลไกแต่ละตัว","level":"กลาง","stem":"ชายอายุ 40 ปี กล้ามเนื้อขาเกร็งหลังไขสันหลังบาดเจ็บ ใช้ Diazepam ควบคุมได้แต่ง่วงมาก แพทย์ต้องการยาที่ออกฤทธิ์ที่ไขสันหลังผ่านการกระตุ้น Gamma-Aminobutyric Acid receptor อีกชนิดหนึ่ง และง่วงน้อยกว่า ควรเลือกยาใด","opts":[{"t":"Baclofen","why":"ถูก — Baclofen เป็น Gamma-Aminobutyric Acid type B receptor agonist ที่ไขสันหลัง ง่วงน้อยกว่า Diazepam (ซึ่งทำงานผ่านชนิด A → Cl⁻ เข้าเซลล์) ข้อควรระวัง: ใช้นานอาจทำให้กล้ามเนื้ออ่อนแรง"},{"t":"Tizanidine","why":"ผิด — เป็น spasmolytic ที่ไขสันหลังเหมือนกัน แต่ทำงานผ่าน Alpha-2 agonist ที่ presynaptic ลดการหลั่ง glutamate ไม่ใช่ Gamma-Aminobutyric Acid"},{"t":"Botulinum toxin","why":"ผิด — ตัดโปรตีน SNARE ทำให้ vesicle ปล่อย Acetylcholine ไม่ได้ (ออกฤทธิ์ presynaptic ที่ Neuromuscular Junction) ใช้ฉีดเฉพาะที่ เช่น cervical dystonia ไม่ใช่ยากินและไม่ผ่าน Gamma-Aminobutyric Acid"},{"t":"Rocuronium","why":"ผิด — เป็น neuromuscular blocking agent ที่ใช้ในห้องผ่าตัด ทำให้อัมพาตทั้งตัวรวม Diaphragm ไม่ใช่ spasmolytic ที่กินเพื่อลดเกร็ง"}],"principle":"ควร: แยกกลุ่ม — Neuromuscular blocking agent (ห้องผ่าตัด, Neuromuscular Junction) กับ Spasmolytic (ยากิน, ไขสันหลัง) ไม่ควร: ใช้ neuromuscular blocking agent เพื่อลดเกร็งทั่วไป","pearl":"Diazepam = Gamma-Aminobutyric Acid A · Baclofen = Gamma-Aminobutyric Acid B · Tizanidine = Alpha-2","src":"ตามอาจารย์ (อาจารย์เรียก Diazepam ว่า agonist; ตำราระบุว่าเป็น positive allosteric modulator (ต))"},{"id":"L5-08","topic":"ทำไม Myasthenia gravis ไม่ใช้ agonist ตรงๆ","level":"ยาก","stem":"นักศึกษาแพทย์เสนอว่า Myasthenia gravis มี nicotinic acetylcholine receptor น้อยลง จึงควรให้ยากลุ่ม agonist ตรงๆ เพื่อกระตุ้น receptor ที่เหลือให้แรงขึ้น เหตุผลใดที่ทำให้แนวคิดนี้ใช้ไม่ได้","opts":[{"t":"Agonist ทำ depolarization ค้างแล้ว desensitize","why":"ถูก — receptor เหลือน้อยอยู่แล้ว ถ้าถูก agonist กระตุ้นต่อเนื่องจะ desensitize และกล้ามเนื้ออ่อนแรงยิ่งขึ้น จึงใช้วิธี “เพิ่ม Acetylcholine ตามธรรมชาติ” ด้วยการยับยั้ง acetylcholinesterase (Neostigmine, Pyridostigmine) ซึ่งยังคงจังหวะการปล่อยเป็นพัลส์ตามสัญญาณประสาท"},{"t":"Agonist ผ่าน blood–brain barrier ไม่ได้ จึงไม่ถึงกล้ามเนื้อ","why":"ผิด — กล้ามเนื้อลายที่ Neuromuscular Junction อยู่นอกสมอง ไม่เกี่ยวกับ blood–brain barrier (ที่ Neostigmine ไม่ผ่าน blood–brain barrier เป็นข้อดี แต่ไม่ใช่เหตุผลของข้อนี้)"},{"t":"Autoantibody ทำลาย Acetylcholine ก่อนถึง receptor","why":"ผิด — Autoantibody จับกับตัว receptor เอง ทำให้จำนวน receptor ลดลง ไม่ได้ย่อย Acetylcholine"},{"t":"Agonist เร่งการทำงานของ acetylcholinesterase","why":"ผิด — agonist ไม่มีผลเปลี่ยนความเร็วของ acetylcholinesterase และกลไกนี้ไม่ใช่เหตุผลที่ไม่ใช้ agonist"}],"principle":"ควร: รักษา Myasthenia gravis ด้วย acetylcholinesterase inhibitor (Neostigmine, Pyridostigmine) ไม่ควร: ให้ nicotinic agonist ตรงๆ เพราะจะเกิด over-activation แล้ว desensitization","pearl":"Receptor น้อย + agonist แรง = desensitize → อ่อนแรงซ้ำ · ต้องเพิ่ม Acetylcholine ตามธรรมชาติแทน","src":"ตามอาจารย์"},{"id":"L5-09","topic":"Neostigmine · antagonist เทียบกับ agonist","level":"ยาก","stem":"ผู้ป่วย 2 รายได้ยาคลายกล้ามเนื้อต่างชนิดกัน รายแรกกล้ามเนื้อไม่ตอบสนองเพราะ receptor ถูกยาแย่งจับไว้ รายที่สองไม่ตอบสนองเพราะ receptor ถูกยากระตุ้นจนเกิด desensitization ทีมให้ Neostigmine ทั้งสองราย ผลที่เกิดขึ้นคือข้อใด","opts":[{"t":"รายแรกดีขึ้น รายสองไม่ดีขึ้นหรือยิ่งนาน","why":"ถูก — รายแรกคือกลุ่ม antagonist: Acetylcholine ที่เพิ่มขึ้นจาก Neostigmine แย่งจับ receptor ชนะยาได้ รายที่สองคือกลุ่ม agonist (Succinylcholine): receptor ถูกกระตุ้นค้างอยู่แล้ว การเพิ่ม Acetylcholine ไม่ช่วย และ (ต) การยับยั้ง pseudocholinesterase ยังทำให้ Succinylcholine ถูกย่อยช้าลง"},{"t":"ทั้งสองรายดีขึ้นเท่ากัน เพราะ Acetylcholine เพิ่ม","why":"ผิด — Neostigmine ได้ผลเฉพาะกรณีที่ยาแย่งจับแบบแข่งขันกับ Acetylcholine ซึ่ง agonist ไม่ใช่กลไกนั้น"},{"t":"รายแรกไม่ดีขึ้น แต่รายที่สองดีขึ้นเร็วมาก","why":"ผิด — สลับกัน Neostigmine เป็นยา reverse ของ antagonist ไม่ใช่ของ agonist"},{"t":"ทั้งสองรายไม่ดีขึ้น เพราะ receptor ถูกใช้ไปแล้ว","why":"ผิด — รายแรก (antagonist เช่น -curonium, -curium) ได้ผลชัดเจน นี่คือข้อบ่งใช้หลักของ Neostigmine ในห้องผ่าตัด"}],"principle":"ควร: ใช้หลัก “แข่งขันที่ receptor” — เพิ่ม Acetylcholine แย่ง antagonist ได้ ไม่ควร: คาดหวังให้ Neostigmine แก้ฤทธิ์ agonist ที่กระตุ้น receptor ค้างอยู่","pearl":"ที่ nicotinic receptor ตัวเดียวกัน agonist และ antagonist ให้ผลสุดท้ายเป็นอัมพาตเหมือนกัน แต่ผลระหว่างทางและ antidote ต่างกัน","src":"ตามอาจารย์ + (ต) เรื่อง pseudocholinesterase"},{"id":"L5-10","topic":"การวางแผนก่อนผ่าตัด · Malignant hyperthermia","level":"ยาก","stem":"ชายอายุ 35 ปี นัดผ่าตัดเลือกกระดูกขา วิสัญญีแพทย์ซักประวัติพบว่าพี่ชายเสียชีวิตขณะผ่าตัดด้วยไข้สูงและกล้ามเนื้อแข็งเกร็ง ผลตรวจเลือดทั่วไปปกติทั้งหมด แผนเดิมคือยาดมสลบกลุ่มฮาโลเจนร่วมกับ Succinylcholine การปฏิบัติใดเหมาะสมที่สุด","opts":[{"t":"เลี่ยงยาดมสลบและ Succinylcholine ใช้ยาทางหลอดเลือดดำ","why":"ถูก — ประวัติครอบครัวชี้ Malignant hyperthermia ตัวกระตุ้นคือยาดมสลบฮาโลเจน + Succinylcholine จึงเปลี่ยนไปใช้ยาสลบทางหลอดเลือดดำ (เช่น Propofol) ร่วมกับยาคลายกล้ามเนื้อกลุ่ม antagonist (เช่น Rocuronium) และแจ้งทีมให้เตรียมพร้อม"},{"t":"ใช้แผนเดิม เพราะผลเลือดทั่วไปปกติจึงไม่มีความเสี่ยง","why":"ผิด — ความเสี่ยงนี้เป็นความผิดปกติของยีน ryanodine receptor ตรวจเลือดทั่วไปไม่เจอ การปกติของผลเลือดไม่ได้ตัดความเสี่ยง"},{"t":"ตรวจ pseudocholinesterase แล้วใช้แผนเดิมถ้าผลปกติ","why":"ผิด — pseudocholinesterase เป็นเรื่องของ Succinylcholine ที่ออกฤทธิ์ยาว ไม่ใช่ Malignant hyperthermia ผลปกติไม่ได้ตัดความเสี่ยงของภาวะนี้"},{"t":"ให้ Atropine ก่อนผ่าตัดเพื่อป้องกันไข้สูงจากยาสลบ","why":"ผิด — Atropine ใช้ลดสารคัดหลั่งก่อนดมยาสลบ ไม่มีผลป้องกันการหลั่ง Ca²⁺ ผิดปกติของกล้ามเนื้อ"}],"principle":"ควร: ซักประวัติครอบครัวก่อนผ่าตัดทุกราย พบวิสัญญีแพทย์ก่อน และเก็บข้อมูลพันธุกรรมของผู้ป่วยเป็นความลับ (Personal Data Protection Act) ไม่ควร: เผยแพร่ข้อมูลพันธุกรรมจนผู้ป่วยถูกปฏิเสธการผ่าตัดโดยไม่จำเป็น","pearl":"Malignant hyperthermia = เรื่องยีน ตรวจเลือดปกติไม่ได้แปลว่าปลอดภัย → ซักประวัติครอบครัว","src":"ตามอาจารย์ (Dantrolene อาจารย์บอกน่าจะไม่ออกสอบ)"}]},{"lec":6,"title":"Lec 6 · Opioid","questions":[{"id":"L6-01","topic":"Opioid overdose · Naloxone","level":"ยาก","stem":"ชายอายุ 26 ปี ถูกนำส่งห้องฉุกเฉิน ซึมมาก หายใจ 6 ครั้งต่อนาที รูม่านตาเล็กมาก มีรอยเข็มที่แขน ได้รับ Naloxone แล้วตื่นรู้ตัวดี แต่ 40 นาทีต่อมากลับซึมและหายใจช้าอีกครั้ง เกิดจากอะไรและควรทำอย่างไร","opts":[{"t":"Naloxone ออกฤทธิ์สั้นกว่า opioid · เฝ้าระวังและให้ซ้ำ","why":"ถูก — Naloxone เป็น antagonist ต่อ receptor ทั้ง 3 ชนิด แต่ออกฤทธิ์สั้นกว่า opioid หลายตัว เมื่อ Naloxone หมดฤทธิ์ opioid ที่ยังค้างในร่างกายกลับมากด respiratory ได้อีก จึงต้องเฝ้าระวังและให้ซ้ำ รวมถึงเตรียมรับ withdrawal ในผู้ที่ใช้ยาเรื้อรัง"},{"t":"Naloxone เกิด tolerance · เปลี่ยนเป็น opioid ชนิดอื่น","why":"ผิด — Tolerance เกิดจากการใช้ยาซ้ำหลายครั้งเป็นวันถึงเดือน ไม่เกิดภายใน 40 นาที และ opioid เพิ่มจะยิ่งกดการหายใจมากขึ้น"},{"t":"Naloxone เป็น partial agonist · เพิ่ม dose ครั้งเดียวให้สูงขึ้น","why":"ผิด — Naloxone เป็น antagonist ล้วน ไม่ใช่ partial agonist การให้ dose สูงในครั้งเดียวไม่แก้ปัญหา “ฤทธิ์สั้นกว่า” และเพิ่มความเสี่ยง withdrawal รุนแรงในผู้ใช้เรื้อรัง"},{"t":"ฟื้นตัวสมบูรณ์แล้ว · ไม่ต้องเฝ้าระวังต่อ","why":"ผิด — การตื่นหลังให้ยาเป็นเพียงผลชั่วคราว การจำหน่ายผู้ป่วยทันทีหลัง Naloxone เป็นความผิดพลาดที่อันตราย"}],"principle":"ควร: หลังให้ Naloxone ต้องสังเกตอาการต่อเนื่องและให้ซ้ำเมื่อกลับซึม เตรียมรับ withdrawal และอาเจียน/aspiration ในผู้ที่ติดยา ไม่ควร: จำหน่ายผู้ป่วยทันทีที่ตื่น หรือให้ Naloxone ทางกิน (ถูกทำลายที่ first-pass)","pearl":"Pinpoint pupil + หายใจช้า + ซึม = opioid → Naloxone · ฤทธิ์สั้นกว่า opioid → ต้องให้ซ้ำ","src":"ตามอาจารย์"},{"id":"L6-02","topic":"Tolerance ของ opioid","level":"กลาง","stem":"ผู้ป่วยมะเร็งตับอ่อนได้ Morphine ต่อเนื่องเป็นเดือน ต้องเพิ่ม dose หลายครั้งเพื่อคุมปวด ทีมแพทย์ต้องการวางแผนป้องกันผลข้างเคียงที่จะไม่ลดลงตามเวลาแม้เกิด tolerance ต่อยาแล้ว ควรเตรียมการป้องกันเรื่องใดตั้งแต่เริ่มยา","opts":[{"t":"ท้องผูก (constipation) ด้วยการให้ยาระบาย","why":"ถูก — ผลต่อลำไส้ผ่าน opioid receptor ที่ enteric plexus ไม่เกิด tolerance จึงต้องให้ยาระบายร่วมไปตลอด (ผลที่ไม่เกิด tolerance อื่นๆ: miosis, urinary retention, ชัก)"},{"t":"คลื่นไส้อาเจียน ด้วยการเตรียมยาแก้อาเจียนระยะยาว","why":"ผิด — คลื่นไส้อาเจียนเกิด tolerance ได้ ผู้ป่วยมักคลื่นไส้ช่วงเริ่มยาแล้วค่อยๆ ดีขึ้น"},{"t":"การกดการหายใจ ด้วยการเฝ้าสังเกตที่ระดับเดิมตลอด","why":"ผิด — Respiratory depression เกิด tolerance (ผู้ติดบางรายหายใจ ~8–9 ครั้งต่อนาทีได้) ซึ่งก็เป็นเหตุผลที่ผู้ใช้เรื้อรังเสี่ยง overdose เมื่อเพิ่ม dose เร็วเกินไป"},{"t":"ความรู้สึกสุขล้น (euphoria) ด้วยการให้ยาคุมอารมณ์","why":"ผิด — Euphoria เกิด tolerance ผู้ป่วยยิ่งใช้นานยิ่งรู้สึกสุขล้นน้อยลง จึงเป็นสาเหตุหนึ่งที่ผู้ติดต้องเพิ่ม dose"}],"principle":"ควร: เริ่ม opioid พร้อมยาระบายเสมอ และเข้าใจ cross-tolerance (opioid rotation ต้องลด dose เริ่มต้นของยาตัวใหม่) ไม่ควร: รอให้เกิดท้องผูกก่อนค่อยให้ยาระบาย","pearl":"Tolerance เกิด: euphoria, คลื่นไส้, กดการหายใจ · ไม่เกิด: miosis, constipation, urinary retention, ชัก","src":"ตามอาจารย์"},{"id":"L6-03","topic":"Pethidine · Serotonin syndrome","level":"ยาก","stem":"หญิงอายุ 58 ปี กิน Selective Serotonin Reuptake Inhibitor เพื่อรักษาซึมเศร้า มาผ่าตัดไส้เลื่อนและได้ Pethidine ฉีดแก้ปวด 2 ชั่วโมงต่อมากระสับกระส่าย เหงื่อออก ไข้ 39 องศาเซลเซียส กล้ามเนื้อกระตุกเป็นจังหวะ รูม่านตาขยาย ข้อใดอธิบายได้ถูกต้อง","opts":[{"t":"Pethidine ยับยั้ง serotonin reuptake เกิด serotonin syndrome","why":"ถูก — Pethidine ไม่ได้ทำงานแค่ที่ opioid receptor แต่ยับยั้ง serotonin reuptake ด้วย เมื่อรวมกับ Selective Serotonin Reuptake Inhibitor ได้ serotonin ล้น: กระสับกระส่าย ไข้ เหงื่อ กล้ามเนื้อกระตุก และรูม่านตาขยายซึ่งต่างจาก opioid ทั่วไปที่ทำให้ miosis (Pethidine มี anti-muscarinic effect ทำ miosis น้อย)"},{"t":"Pethidine กระตุ้น kappa receptor จึงเกิด dysphoria และไข้","why":"ผิด — Kappa receptor ทำให้ dysphoria ได้ แต่ไม่ทำให้ไข้สูง เหงื่อออก กล้ามเนื้อกระตุกเป็นจังหวะ ซึ่งเป็นชุดอาการของ serotonin ล้น"},{"t":"Pethidine ทำให้ histamine release จนความดันตกและไข้","why":"ผิด — Histamine release ให้ผื่น คัน ความดันตกเมื่อลุกนั่ง หลอดลมหด ไม่ทำให้ไข้สูงและกล้ามเนื้อกระตุก"},{"t":"Malignant hyperthermia จาก ryanodine receptor","why":"ผิด — Malignant hyperthermia ถูกกระตุ้นด้วย Succinylcholine + ยาดมสลบฮาโลเจน ไม่ใช่ Pethidine และกล้ามเนื้อจะแข็งเกร็งไม่ใช่กระตุกเป็นจังหวะ"}],"principle":"ควร: ซักประวัติยาที่กินอยู่ก่อนสั่ง opioid โดยเฉพาะยาซึมเศร้าและยากลุ่ม serotonergic ไม่ควร: ให้ Pethidine (และ Tramadol) ร่วมกับยาที่เพิ่ม serotonin","pearl":"Pethidine = opioid + ยับยั้ง serotonin reuptake → serotonin syndrome, ชักมากที่สุดในกลุ่ม","src":"ตามอาจารย์"},{"id":"L6-04","topic":"การเลือก opioid ในปวดท่อน้ำดี","level":"ยาก","stem":"ชายอายุ 45 ปี ปวดบีบใต้ชายโครงขวาร้าวไปหลัง ตรวจพบนิ่วในถุงน้ำดีร่วมกับ cholecystitis ต้องใช้ opioid แก้ปวดช่วงสั้นก่อนผ่าตัด ตามหลักที่อาจารย์สอน ยาใดเหมาะที่สุด","opts":[{"t":"Pethidine ช่วงสั้น เพราะ sphincter of Oddi หดน้อย","why":"ถูก (ตามอาจารย์) — Morphine ทำให้ sphincter of Oddi หดเกร็ง ท่อน้ำดีดันแรงขึ้นและอาจปวดมากขึ้น ส่วน Pethidine มีผลน้อยสุดในกลุ่ม จึงเหมาะกับปวดจากนิ่วหรือ cholecystitis แต่ต้องใช้ช่วงสั้นและไม่ให้ dose สูง เพราะชักและ serotonin syndrome"},{"t":"Morphine เพราะแก้ปวดแรงสุด และไม่มีผลต่อท่อน้ำดี","why":"ผิด — Morphine ทำให้ sphincter of Oddi หดเกร็ง (biliary spasm) ต้องระวังในนิ่วและ cholecystitis"},{"t":"Methadone เพราะออกฤทธิ์ยาวต่อเนื่องหลายวัน","why":"ผิด — Methadone half-life ยาวและ onset ช้า เหมาะกับยับยั้ง withdrawal ในผู้ติด opioid ไม่เหมาะกับปวดเฉียบพลันที่ต้องปรับยาเร็ว"},{"t":"Codeine เพราะ partial agonist จึงไม่ทำท่อน้ำดีหดเลย","why":"ผิด — Codeine เป็น weak opioid มี ceiling effect ปวดแรงจากนิ่วมักไม่พอ และเหตุผลที่ว่า “partial agonist จึงไม่ทำท่อน้ำดีหด” ไม่ใช่หลักที่อาจารย์สอน"}],"principle":"ควร: ในปวดท่อน้ำดีตามที่อาจารย์สอน ใช้ Pethidine ช่วงสั้น และเฝ้าระวังชัก/serotonin syndrome ไม่ควร: ใช้ Morphine ขนาดสูงในนิ่ว/cholecystitis","pearl":"Morphine → biliary spasm · Pethidine → sphincter of Oddi น้อยสุด แต่ชักมากสุด","src":"ตามอาจารย์","note":"ข้อสอบตามอาจารย์ ส่วนในทางปฏิบัติ ตำราระบุว่า opioid ทุกตัวทำ sphincter of Oddi หดได้ และ Non-steroidal anti-inflammatory drug มักเป็นตัวเลือกแรกของปวดท่อน้ำดี (ต) — ไม่ได้ค้นยืนยันเป็น primary research ในรอบนี้"},{"id":"L6-05","topic":"Codeine · CYP2D6","level":"ยาก","stem":"ผู้ป่วย 2 ราย ได้ Codeine ขนาดมาตรฐานเท่ากัน รายแรกกิน Fluoxetine ประจำ ปวดไม่ทุเลาเลย รายที่สองซึมมาก หายใจช้า รูม่านตาเล็ก ข้อใดอธิบายทั้งสองรายได้ถูกต้อง","opts":[{"t":"รายแรก CYP2D6 ถูกยับยั้ง · รายที่สอง CYP2D6 เร็วผิดปกติ","why":"ถูก — Codeine เป็น prodrug ต้องถูกเปลี่ยนเป็น Morphine ด้วยเอนไซม์ Cytochrome P450 2D6 (CYP2D6) Fluoxetine ซึ่งเป็น Selective Serotonin Reuptake Inhibitor ยับยั้งเอนไซม์นี้ → ได้ Morphine น้อย → ไม่หายปวด ส่วนผู้ที่ CYP2D6 เร็วผิดปกติ (ultra-rapid metabolizer) ได้ Morphine มากเกิน → ซึมและกดการหายใจ"},{"t":"รายแรก CYP2D6 เร็วผิดปกติ · รายที่สอง CYP2D6 ถูกยับยั้ง","why":"ผิด — สลับกัน ตัวเร็วผิดปกติจะเกิดพิษ (ซึม กดหายใจ) ไม่ใช่ไม่หายปวด"},{"t":"ทั้งสองรายเกิด tolerance ต่อ Codeine","why":"ผิด — Tolerance เกิดหลังใช้ซ้ำนานพอสมควร ไม่ใช่ตอบสนองต่างกันตั้งแต่ dose แรก และ tolerance ไม่ทำให้ซึม รูม่านตาเล็ก หายใจช้า"},{"t":"ไม่เกี่ยวกับเอนไซม์ เกิดจาก dose ที่ต่างกัน","why":"ผิด — โจทย์ให้ dose เท่ากัน ความต่างอยู่ที่การเปลี่ยน prodrug เป็นยาออกฤทธิ์ (pharmacogenomics และ drug interaction)"}],"principle":"ควร: ทบทวนยาที่กินร่วมที่ยับยั้ง CYP2D6 ก่อนสั่ง Codeine/Tramadol และนึกถึงความแตกต่างทางพันธุกรรมเมื่อผลของยาไม่ตรงตามที่คาด ไม่ควร: เพิ่ม Codeine ซ้ำๆ เมื่อไม่หายปวดโดยไม่ทบทวนสาเหตุ","pearl":"Codeine (prodrug) → CYP2D6 → Morphine · ถูกยับยั้ง = ไม่หายปวด · เร็วเกิน = พิษ","src":"ตามอาจารย์"},{"id":"L6-06","topic":"Methadone · การรักษาในผู้ติด opioid ที่ตั้งครรภ์","level":"กลาง","stem":"หญิงตั้งครรภ์ 20 สัปดาห์ ติดเฮโรอีนมานาน ขอหยุดยาทันทีเพราะกลัวเป็นอันตรายต่อทารก แพทย์ควรทำอย่างไร","opts":[{"t":"ให้ Methadone แล้วค่อยๆ ลดขนาด","why":"ถูก — Methadone เป็น full agonist ที่ half-life ยาว กินได้ onset ช้าจึงไม่ทำให้ euphoria ชัดและติดน้อย ใช้ยับยั้ง withdrawal symptom ได้ (ข้อสอบเน้น) การหักดิบเสี่ยงชักในแม่"},{"t":"หยุดทันที ปล่อยให้ถอนยาเอง","why":"ผิด — การหักดิบทำให้ withdrawal รุนแรง อาจชักและเป็นอันตรายต่อทั้งแม่และทารก"},{"t":"ให้ Naloxone เพื่อล้างยาให้หมดเร็ว","why":"ผิด — Naloxone จะแย่ง receptor ทันทีและเกิด acute precipitated withdrawal รุนแรงในผู้ที่ติดอยู่ ตรงข้ามกับเป้าหมาย"},{"t":"ให้ Pethidine ทดแทนระยะสั้น","why":"ผิด — Pethidine ออกฤทธิ์สั้นทำให้ถอนยาเป็นช่วงๆ ซ้ำ และมีความเสี่ยงชักสูงสุดในกลุ่ม ไม่เหมาะเป็นยาทดแทน"}],"principle":"ควร: ใช้ยาทดแทนที่ออกฤทธิ์ยาวและกินได้ (Methadone) แล้วลดขนาดอย่างช้าๆ ไม่ควร: หักดิบ หรือใช้ antagonist ในผู้ที่ยังติดอยู่","pearl":"Methadone = ยับยั้ง withdrawal · Naloxone = กระตุ้น withdrawal","src":"ตามอาจารย์"},{"id":"L6-07","topic":"Tramadol · ปวดเส้นประสาท + โรคปอด","level":"กลาง","stem":"ชายอายุ 68 ปี เป็นโรคปอดอุดกั้นเรื้อรังรุนแรง มีปวดแสบร้อนตามเส้นประสาทหลังงูสวัดร่วมกับปวดระดับปานกลาง Paracetamol ไม่ได้ผล ต้องการ opioid ขั้นที่ 2 ที่ช่วยปวดเส้นประสาทได้ และกดการหายใจน้อยตามที่อาจารย์สอน ควรเลือกยาใด","opts":[{"t":"Tramadol","why":"ถูก — Partial mu agonist + บล็อก reuptake ของ serotonin/norepinephrine จึงช่วย neuropathic pain และอาจารย์ระบุว่าไม่กดหายใจ ข้อควรระวัง: dizziness, สะสมแล้วชัก, เป็นยาควบคุมพิเศษเพราะถูกนำไปเสพ (ต) ที่ dose สูงยังกดหายใจได้"},{"t":"Morphine","why":"ผิด — Full mu agonist กดการหายใจแรง เสี่ยงมากในโรคปอดอุดกั้นเรื้อรัง และมี histamine release และไม่ใช่ขั้นที่ 2"},{"t":"Pethidine","why":"ผิด — มีฤทธิ์ยับยั้ง serotonin reuptake เหมือนกัน แต่เป็น full agonist ที่กดการหายใจและเสี่ยงชักมากสุด ไม่เหมาะกับใช้นานในผู้สูงอายุ"},{"t":"Codeine","why":"ผิด — เป็น weak opioid ขั้นที่ 2 เหมือนกัน แต่ไม่มีกลไกยับยั้ง reuptake ที่ช่วย neuropathic pain และผลขึ้นกับ CYP2D6"}],"principle":"ควร: ใช้ World Health Organization analgesic ladder ทีละขั้น (Paracetamol/Non-steroidal anti-inflammatory drug → weak opioid → Morphine) และเลือกตัวที่ตรงกลไกของอาการ ไม่ควร: กระโดดไป Morphine ทันที","pearl":"Tramadol = partial mu + ยับยั้ง serotonin/norepinephrine reuptake → ดีกับ neuropathic pain","src":"ตามอาจารย์ + (ต) เรื่องกดหายใจที่ dose สูง"},{"id":"L6-08","topic":"Morphine · First-pass และ bioavailability","level":"กลาง","stem":"ผู้ป่วยมะเร็งได้ Morphine ฉีดเข้าหลอดเลือดดำ ควบคุมปวดได้ดี เมื่อจะจำหน่ายกลับบ้านต้องเปลี่ยนเป็นชนิดกิน ข้อใดถูกต้อง","opts":[{"t":"Dose กินสูงกว่าฉีด เพราะ first-pass เหลือ ~25%","why":"ถูก — Morphine ถูกทำลายที่ตับตอน first-pass มาก ยาที่ถึงกระแสเลือดจึงเหลือราวหนึ่งในสี่ (ตัวเลขจากอาจารย์ ควรตรวจกับ slide) ชนิดกินแรงน้อยกว่าฉีด ต้องใช้ dose สูงกว่าเพื่อให้ได้ระดับยาเท่ากัน"},{"t":"Dose กินเท่ากับฉีด เพราะ Morphine ดูดซึมสมบูรณ์","why":"ผิด — ดูดซึมจากลำไส้ได้ แต่ถูกทำลายที่ตับก่อนเข้ากระแสเลือดส่วนใหญ่"},{"t":"Dose กินต่ำกว่าฉีด เพราะ first-pass ไม่ทำลายยา","why":"ผิด — ตรงข้ามกับความจริง first-pass ทำลาย Morphine มาก"},{"t":"ห้ามใช้ชนิดกิน เพราะถูกทำลายหมดในลำไส้","why":"ผิด — ใช้ชนิดกินได้ และใช้อยู่ทั่วไป เพียงแต่ต้องปรับ dose ให้สูงกว่าชนิดฉีด"}],"principle":"ควร: ปรับ dose เมื่อเปลี่ยนทางให้ยา (ฉีด ↔ กิน) ตาม bioavailability ไม่ควร: ใช้ dose ตัวเลขเดิมข้ามทางให้ยา","pearl":"First-pass สูง → กินแรงน้อยกว่าฉีด · เช่นเดียวกับ Naloxone ที่ต้องฉีด","src":"ตามอาจารย์ (ตัวเลข ~25% ให้ตรวจ slide)"},{"id":"L6-09","topic":"Opioid ใน head injury","level":"ยาก","stem":"ชายอายุ 32 ปี ตกจากจักรยานยนต์ ศีรษะกระแทก Glasgow Coma Scale 13 แขนหักปวดมาก ขอยาแก้ปวด Morphine ฉีด ข้อใดคือเหตุผลหลักที่ต้องระวังและประเมินก่อนให้","opts":[{"t":"ง่วงและกดหายใจ ทำให้ CO₂ คั่ง intracranial pressure เพิ่ม","why":"ถูก — Opioid กด respiratory และทำให้ง่วง บดบังการประเมินระดับความรู้สึกตัว CO₂ คั่งทำให้หลอดเลือดสมองขยาย (ต) intracranial pressure เพิ่มขึ้น จึงต้องประเมิน Glasgow Coma Scale ก่อนให้และเฝ้าติดตามหลังให้"},{"t":"Morphine ทำให้ amnesia บดบังประวัติเหตุการณ์","why":"ผิด — อาจารย์ระบุว่า opioid ทำให้ง่วงแต่ไม่ทำให้ amnesia"},{"t":"Morphine ทำให้ความดันโลหิตสูงจนเลือดในสมองออกเพิ่ม","why":"ผิด — Morphine มักทำให้ความดันตก (histamine release ขยายหลอดเลือด) ไม่ใช่ทำให้ความดันสูง"},{"t":"Morphine ทำให้รูม่านตาขยายจนประเมินสมองไม่ได้ชัด","why":"ผิด — Morphine ทำให้ miosis (รูม่านตาเล็ก) ผ่านนิวเคลียสของเส้นประสาทสมองคู่ที่ 3 ไม่ใช่ขยาย (ต) และ miosis อาจบดบังการใช้รูม่านตาประเมิน herniation ด้วย"}],"principle":"ควร: ประเมิน Glasgow Coma Scale ก่อนให้ opioid ในผู้ป่วยบาดเจ็บที่ศีรษะ ใช้ขนาดน้อยที่สุดและติดตามการหายใจ ไม่ควร: ให้ opioid ขนาดสูงโดยไม่เฝ้าสังเกต เพราะจะแยกไม่ออกว่าซึมจากยาหรือจากสมองแย่ลง","pearl":"Opioid + head injury → ง่วง + กดหายใจ → CO₂ คั่ง → intracranial pressure เพิ่ม","src":"ตามอาจารย์ + (ต) เรื่องกลไก CO₂ และ miosis กับ herniation"},{"id":"L6-10","topic":"Fentanyl · Histamine ต่ำ","level":"กลาง","stem":"ผู้ป่วยหอบหืดรุนแรง ผ่าตัดเปิดช่องท้อง ปวดหลังผ่าตัดมาก ต้องการ opioid ที่ histamine release น้อย และมีรูปแบบแผ่นแปะผิวหนังสำหรับปวดต่อเนื่อง ควรเลือกยาใด","opts":[{"t":"Fentanyl","why":"ถูก — Fentanyl แรงกว่า Morphine ~100 เท่า lipid soluble จึงทำเป็นแผ่นแปะได้ หลั่ง histamine น้อยจึงปลอดภัยกว่าในหอบหืด และกดกล้ามเนื้อหัวใจน้อยจึงใช้ในผ่าตัดหัวใจ (อาจารย์ไม่ออกผลข้างเคียง)"},{"t":"Morphine","why":"ผิด — หลั่ง histamine ที่ dose รักษา ทำให้หลอดลมหดเกร็ง ความดันตกเมื่อลุก และคัน ไม่เหมาะกับหอบหืดรุนแรง และไม่มีแผ่นแปะ"},{"t":"Pethidine","why":"ผิด — เสี่ยงชัก/serotonin syndrome และ metabolite สะสมเมื่อใช้ต่อเนื่อง ไม่เหมาะกับปวดต่อเนื่องหลายวัน"},{"t":"Methadone","why":"ผิด — onset ช้า half-life ยาว เหมาะกับยับยั้ง withdrawal ไม่เหมาะปรับยาแก้ปวดเฉียบพลันหลังผ่าตัด"}],"principle":"ควร: เลือก opioid ตามโรคร่วม — หอบหืดเลี่ยง histamine release (Morphine) ไม่ควร: ให้ Morphine ในผู้ป่วยหอบหืดรุนแรงโดยไม่จำเป็น","pearl":"Fentanyl = lipid soluble, histamine น้อย, แผ่นแปะได้ · Morphine = histamine release","src":"ตามอาจารย์"}]},{"lec":7,"title":"Lec 7 · Non-steroidal anti-inflammatory drug + Paracetamol + Neuropathic pain","questions":[{"id":"L7-01","topic":"ยาแก้ปวดในหญิงตั้งครรภ์","level":"กลาง","stem":"หญิงตั้งครรภ์ 28 สัปดาห์ ปวดกล้ามเนื้อหลังเรื้อรัง ต้องกินยาแก้ปวดต่อเนื่องประมาณ 2 สัปดาห์ ยาใดปลอดภัยที่สุดต่อทารก","opts":[{"t":"Paracetamol","why":"ถูก — ยับยั้ง Cyclooxygenase เฉพาะใน Central Nervous System จึงไม่ลด Prostaglandin ที่ไตทารกและ ductus arteriosus เป็นตัวเลือกแก้ปวดในหญิงตั้งครรภ์ (ข้อจำกัด: ไม่ต้านอักเสบ และอย่าใช้เกิน dose เพราะเป็นพิษต่อตับ)"},{"t":"Ibuprofen","why":"ผิด — Non-steroidal anti-inflammatory drug หลัง 20 สัปดาห์ทำให้ไตทารกเสียหาย → น้ำคร่ำน้อย และ ductus arteriosus ปิดเร็ว (มีคำเตือนจาก Food and Drug Administration)"},{"t":"Naproxen","why":"ผิด — เหตุผลเดียวกับ Ibuprofen เป็น non-selective Cyclooxygenase inhibitor ลด Prostaglandin E2 ที่ไตทารก"},{"t":"Aspirin ขนาดแก้ปวด","why":"ผิด — Aspirin เป็น Non-steroidal anti-inflammatory drug ที่ยับยั้ง Cyclooxygenase แบบ irreversible มีความเสี่ยงเรื่องไตทารกและเลือดออกเช่นกัน"}],"principle":"ควร: ตั้งครรภ์เกิน 20 สัปดาห์ เลือก Paracetamol ในขนาดที่กำหนด ไม่ควร: ใช้ Non-steroidal anti-inflammatory drug ต่อเนื่องในไตรมาสหลัง","pearl":"ท้อง > 20 สัปดาห์: Non-steroidal anti-inflammatory drug → ไตทารก + น้ำคร่ำน้อย + ductus arteriosus ปิดเร็ว → ใช้ Paracetamol","src":"ตามอาจารย์"},{"id":"L7-02","topic":"Aspirin-induced asthma · Leukotriene","level":"ยาก","stem":"ชายอายุ 30 ปี เป็นหอบหืด ได้ Non-steroidal anti-inflammatory drug ฉีดเพราะปวดหลัง 10 นาทีต่อมายังไม่มีอาการ พยาบาลถามว่าให้กลับบ้านได้หรือไม่ ข้อใดถูกต้อง","opts":[{"t":"ยังไม่ควร สังเกต 30 นาที เพราะ Leukotriene เพิ่ม","why":"ถูก — เมื่อ Cyclooxygenase ถูกบล็อก Arachidonic acid ถูกส่งไปทาง Lipoxygenase มากขึ้น → Leukotriene เพิ่ม → หลอดลมหดเกร็ง อาจารย์ยกเคสจริงที่สังเกต 10 นาทีแล้วกลับบ้านก่อนจะหอบรุนแรงจนเสียชีวิต จึงให้สังเกต 30 นาที"},{"t":"กลับได้ เพราะอาการจากยากลุ่มนี้เกิดภายใน 5 นาที","why":"ผิด — ไม่มีกฎเวลา 5 นาที ปฏิกิริยาในผู้ป่วยหอบหืดอาจเกิดช้ากว่านั้นและรุนแรง"},{"t":"ยังไม่ควร สังเกต 30 นาที เพราะ Histamine ถูกหลั่ง","why":"ผิด — ตัวการของอาการหอบจากกลุ่มนี้คือ Leukotriene (ทางเดินที่ถูกส่งต่อ) ไม่ใช่ Histamine จากเซลล์ mast"},{"t":"กลับได้ เพราะยาฉีดไม่ทำให้เกิดอาการหอบ","why":"ผิด — กลไกเกิดจากการบล็อก Cyclooxygenase ไม่ขึ้นกับทางให้ยา"}],"principle":"ควร: ซักประวัติหอบหืดก่อนสั่ง Non-steroidal anti-inflammatory drug และสังเกตหลังให้ยาอย่างน้อย 30 นาที ไม่ควร: ปล่อยผู้ป่วยกลับทันทีเมื่อยังไม่มีอาการ","pearl":"บล็อก Cyclooxygenase → Arachidonic acid ไปทาง Lipoxygenase → Leukotriene ↑ → หอบ","src":"ตามอาจารย์"},{"id":"L7-03","topic":"Cyclooxygenase-2 selective inhibitor · Thrombosis","level":"ยาก","stem":"ชายอายุ 62 ปี มีโรคหลอดเลือดหัวใจและเคยเป็นแผลกระเพาะ ปวดข้อเข่า แพทย์ฝึกหัดเลือก Cyclooxygenase-2 selective inhibitor เพราะเสี่ยงกระเพาะน้อยกว่า อาจารย์ท้วงว่าเสี่ยงหลอดเลือดอุดตัน เหตุผลใดถูกต้อง","opts":[{"t":"Prostaglandin I2 ลด แต่ Thromboxane A2 ยังอยู่","why":"ถูก — Cyclooxygenase-2 ที่หลอดเลือดสร้าง Prostaglandin I2 (ขยายหลอดเลือด ต้านเกล็ดเลือด) ซึ่งถูกลด ส่วนเกล็ดเลือดใช้ Cyclooxygenase-1 สร้าง Thromboxane A2 (ชักนำการจับตัว) ซึ่งไม่ถูกบล็อก สมดุลเอียงไปทาง prothrombotic นี่คือเหตุผลที่ rofecoxib ถูกถอนจากตลาด"},{"t":"Thromboxane A2 ลดมากจนเกล็ดเลือดไม่ทำงาน","why":"ผิด — นั่นคือผลของ non-selective inhibitor (โดยเฉพาะ Aspirin) ที่ทำให้เลือดออกง่าย ไม่ใช่ลักษณะของ selective Cyclooxygenase-2 inhibitor"},{"t":"Leukotriene เพิ่มจนหลอดเลือดหดตัวและตีบ","why":"ผิด — Leukotriene เกี่ยวกับ aspirin-induced asthma ในผู้ป่วยหอบหืดมากกว่า และ selective Cyclooxygenase-2 inhibitor ก็เกิดน้อยมาก"},{"t":"Prostaglandin E2 ที่กระเพาะลด จึงมีเลือดออกง่าย","why":"ผิด — เป็นปัญหาของ Cyclooxygenase-1 ซึ่งเป็นเหตุผลที่แพทย์ฝึกหัดเลือก selective ในตอนแรก ไม่ใช่เหตุผลของความเสี่ยงหลอดเลือดอุดตัน"}],"principle":"ควร: ชั่งน้ำหนักระหว่างความเสี่ยงกระเพาะกับหลอดเลือดอุดตันในผู้ที่มีโรคหัวใจ ไม่ควร: ใช้ Cyclooxygenase-2 selective inhibitor เพียงเพราะ “เสี่ยงกระเพาะน้อยกว่า” ในผู้ที่มีโรคหลอดเลือด","pearl":"Selective Cyclooxygenase-2 → ลด Prostaglandin I2 แต่ Thromboxane A2 ยังอยู่ → thrombosis/stroke","src":"ตามอาจารย์"},{"id":"L7-04","topic":"ไตกับ Cyclooxygenase-2","level":"ยาก","stem":"ชายอายุ 55 ปี เป็นโรคไตเรื้อรังระยะต้น กิน Diclofenac แล้วเท้าบวม ความดันโลหิตสูงขึ้น แพทย์เปลี่ยนเป็น Cyclooxygenase-2 selective inhibitor โดยคิดว่าปลอดภัยต่อไตกว่า ข้อใดถูกต้อง","opts":[{"t":"ยังเสี่ยงต่อไตเหมือนเดิม เพราะไตมี Cyclooxygenase-2 ทำงานปกติ","why":"ถูก — Cyclooxygenase-2 เป็น constitutive ในสมองและไต (ข้อยกเว้นของกฎที่ว่า Cyclooxygenase-2 inducible) การยับยั้งลด Prostaglandin E2 ที่ไต → Glomerular Filtration Rate ลดลง คั่ง Na⁺ และน้ำ → บวมและความดันสูง ดังนั้นพิษต่อไตเกิดทั้ง non-selective และ selective"},{"t":"ปลอดภัยต่อไต เพราะไตมีแต่ Cyclooxygenase-1","why":"ผิด — ไตมี Cyclooxygenase-2 แบบ constitutive เช่นกัน"},{"t":"ปลอดภัยต่อไต เพราะ selective ไม่ลด Prostaglandin E2 ทุกอวัยวะ","why":"ผิด — ที่ไต Prostaglandin E2 ส่วนสำคัญสร้างผ่าน Cyclooxygenase-2 จึงถูกลดด้วย"},{"t":"เสี่ยงมากขึ้น เพราะ selective ทำให้ Prostaglandin E2 ที่ไตเพิ่ม","why":"ผิด — ยากลุ่มนี้ลด ไม่ใช่เพิ่ม Prostaglandin E2 และอาการบวม/ความดันสูงมาจากการลดลงของมัน"}],"principle":"ควร: ตรวจ creatinine และเลี่ยง Non-steroidal anti-inflammatory drug หลายตัวพร้อมกันหรือยาชุด โดยเฉพาะในผู้ป่วยโรคไต ไม่ควร: เปลี่ยนเป็น selective เพียงเพื่อหวังป้องกันไต","pearl":"ไตมี Cyclooxygenase-2 แบบ constitutive → พิษไตเกิดได้กับทุกตัว","src":"ตามอาจารย์"},{"id":"L7-05","topic":"ยาลดไข้ในไข้เลือดออกเดงกี","level":"กลาง","stem":"ชายอายุ 24 ปี ไข้สูง 3 วัน ปวดเมื่อยตัว มีผื่น ตรวจเลือดพบเกล็ดเลือดเริ่มลดลง สงสัยไข้เลือดออกเดงกี ขอยาลดไข้และแก้ปวด ยาใดเหมาะสมที่สุด","opts":[{"t":"Paracetamol","why":"ถูก — ลดไข้และแก้ปวดโดยไม่ลด Thromboxane A2 ของเกล็ดเลือด จึงไม่เพิ่มความเสี่ยงเลือดออก (ใช้ในขนาดที่กำหนดเพราะพิษต่อตับ)"},{"t":"Ibuprofen","why":"ผิด — ยับยั้ง Cyclooxygenase-1 ของเกล็ดเลือด → Thromboxane A2 ลด → เลือดออกง่ายในผู้ที่เกล็ดเลือดต่ำอยู่แล้ว"},{"t":"Aspirin ขนาดแก้ปวด","why":"ผิด — ยับยั้งเกล็ดเลือดแบบ irreversible ทำให้เลือดออกง่าย (เด็กหลังติดเชื้อไวรัสยังเสี่ยง Reye syndrome แต่อาจารย์ไม่ออกสอบ)"},{"t":"Naproxen","why":"ผิด — เหตุผลเดียวกับ Ibuprofen ลด Thromboxane A2 และระคายกระเพาะ เสี่ยงเลือดออกทางเดินอาหาร"}],"principle":"ควร: ใช้ Paracetamol ในโรคที่มีความเสี่ยงเลือดออก (ไข้เลือดออกเดงกี, hemophilia) ไม่ควร: ใช้ Non-steroidal anti-inflammatory drug หรือ Aspirin","pearl":"ไข้เลือดออกเดงกี/hemophilia: ห้าม Non-steroidal anti-inflammatory drug · ใช้ Paracetamol","src":"ตามอาจารย์"},{"id":"L7-06","topic":"พิษตับจาก Paracetamol","level":"ยาก","stem":"ชายอายุ 48 ปี ดื่มสุราหนักมา 10 ปี ปวดฟัน กิน Paracetamol เกินขนาดที่แนะนำเล็กน้อยติดต่อกัน 3 วัน มาด้วยคลื่นไส้ ตัวเหลือง ผล transaminase สูงมาก กลไกที่ทำให้ตับเสียหายและ antidote คือข้อใด","opts":[{"t":"สารพิษเกิดมาก glutathione หมด · N-acetylcysteine","why":"ถูก — Paracetamol ปกติไปทาง Phase 2 (glucuronidation/sulfation) ถ้า Phase 2 อิ่มตัวหรือ CYP2E1 ถูกกระตุ้นด้วยสุรา ยาจะไปทาง Phase 1 สร้าง N-acetyl-p-benzoquinone imine เป็นพิษ ซึ่งปกติถูก glutathione จับ เมื่อ glutathione หมดตับจึงพัง antidote คือ N-acetylcysteine (precursor ของ glutathione)"},{"t":"Glucuronide สะสมในตับจนเป็นพิษ · Activated charcoal","why":"ผิด — Glucuronide เป็นสารที่ปลอดพิษและขับออก ไม่ใช่ตัวทำลายตับ"},{"t":"CYP2E1 ถูกยับยั้งจนยาคั่ง · N-acetylcysteine","why":"ผิดที่กลไก — สุราตรงข้ามคือกระตุ้น CYP2E1 ให้ผลิตพิษเพิ่ม (antidote ถูก แต่กลไกที่ให้มาผิด)"},{"t":"Prostaglandin E2 ลดที่ตับ จนตับขาดเลือด · Naloxone","why":"ผิด — Paracetamol ไม่ใช่ยากลุ่ม Non-steroidal anti-inflammatory drug ที่ทำงานผ่านการลด Prostaglandin ที่อวัยวะรอบนอก และ Naloxone เป็น antidote ของ opioid"}],"principle":"ควร: จำกัดขนาด Paracetamol ในผู้ดื่มสุราและตรวจสอบยาซ้ำซ้อน ไม่ควร: คิดว่าเกินขนาดเล็กน้อยปลอดภัยเสมอ","pearl":"Paracetamol พิษ = N-acetyl-p-benzoquinone imine + glutathione หมด → N-acetylcysteine","src":"ตามอาจารย์"},{"id":"L7-07","topic":"Neuropathic pain","level":"ยาก","stem":"หญิงอายุ 50 ปี ปวดขาขวาแบบแสบร้อนและเหมือนเข็มตำ เป็นๆ หายๆ ตามแนวผิวหนังด้านนอกของขา ภาพ magnetic resonance imaging พบหมอนรองกระดูกสันหลังกดทับรากประสาท กิน Etoricoxib ขนาดสูงสุดมา 2 สัปดาห์ไม่ดีขึ้น ควรเปลี่ยนเป็นยาใด","opts":[{"t":"Gabapentin","why":"ถูก — ลักษณะแสบร้อน/เข็มตำเป็นๆ หายๆ ตามแนวเส้นประสาท = neuropathic pain ปัญหาอยู่ที่ neuron ที่บาดเจ็บ ยากลุ่ม antiepileptic (Gabapentin, Pregabalin, Carbamazepine) บล็อกการส่งสัญญาณปวด ทางเลือกอื่น: Amitriptyline (Tricyclic antidepressant)"},{"t":"Diclofenac ฉีด","why":"ผิด — Non-steroidal anti-inflammatory drug ออกฤทธิ์ที่เนื้อเยื่ออักเสบด้วยการลด Prostaglandin ไม่แก้ neuron ที่บาดเจ็บ จึงใช้ Etoricoxib แล้วไม่ได้ผล เปลี่ยนตัวในกลุ่มเดียวกันก็ไม่ได้ผล"},{"t":"Paracetamol เสริม","why":"ผิด — Paracetamol แก้ปวดผ่าน Cyclooxygenase ใน Central Nervous System ไม่มีผลต่อ neuropathic pain"},{"t":"Naproxen เพิ่มร่วมกับ Etoricoxib","why":"ผิด — ไม่ได้แก้กลไกที่ผิด และใช้ Non-steroidal anti-inflammatory drug สองตัวพร้อมกันเพิ่มความเสี่ยงกระเพาะและไตโดยไม่เพิ่มประโยชน์"}],"principle":"ควร: ถามลักษณะการปวด (แสบร้อน เข็มตำ วูบ ตามแนวเส้นประสาท) ไม่ใช่ถามแค่ว่า “ปวดตรงไหน” แล้วเปลี่ยนไปใช้ยากลุ่ม antiepileptic หรือ Tricyclic antidepressant ไม่ควร: สั่ง Non-steroidal anti-inflammatory drug เพิ่มเรื่อยๆ ในอาการเส้นประสาท","pearl":"Neuropathic pain → antiepileptic drug / Tricyclic antidepressant · Non-steroidal anti-inflammatory drug และ Paracetamol ไม่ได้ผล","src":"ตามอาจารย์ (เคสแม่ของอาจารย์: ปวดขาไม่หายแม้กิน Etoricoxib เพราะกระดูกสันหลังกดทับเส้นประสาท)"},{"id":"L7-08","topic":"Aspirin dose + ปฏิกิริยากับ Ibuprofen","level":"ยาก","stem":"ชายอายุ 66 ปี กิน Aspirin 81 mg ทุกเช้าเพื่อป้องกันหลอดเลือดหัวใจ ปวดเข่าจึงกิน Ibuprofen ทุกวันร่วมด้วย ข้อใดคือปัญหาที่เภสัชกรควรเตือน","opts":[{"t":"Ibuprofen แย่งจับ ทำให้ Aspirin ต้านเกล็ดเลือดลดลง","why":"ถูก — Aspirin จับ Cyclooxygenase-1 ของเกล็ดเลือดแบบ irreversible (acetylation) ที่ dose ต่ำจึงต้านเกล็ดเลือด ส่วน Ibuprofen จับแบบ reversible และแย่งตำแหน่งจับ ทำให้ Aspirin เข้าไปจับไม่ได้ จึงไม่ควรใช้คู่กัน"},{"t":"Ibuprofen ทำให้ Aspirin ออกฤทธิ์แรงขึ้นเป็นสองเท่า","why":"ผิด — ตรงข้าม เกิดการแย่งจับ ทำให้ฤทธิ์ต้านเกล็ดเลือดของ Aspirin ลดลง"},{"t":"Aspirin 81 mg ก็แก้ปวดข้อเข่าได้เพียงพออยู่แล้ว","why":"ผิด — Dose ต่ำ 75–81 ถึง ~100 mg ออกฤทธิ์ต่อ Cyclooxygenase-1 มากกว่า-2 จึงต้านเกล็ดเลือด ส่วน dose แก้ปวด/ลดไข้ใช้ ~325 mg"},{"t":"Ibuprofen กระตุ้น Cyclooxygenase-2 ให้ทำงานมากขึ้นอีก","why":"ผิด — Ibuprofen ยับยั้ง Cyclooxygenase ทั้งสองชนิด ไม่ใช่กระตุ้น"}],"principle":"ควร: แจ้งผู้ที่กิน Aspirin dose ต่ำเพื่อป้องกันหัวใจว่า Ibuprofen ลดประโยชน์ได้ ปรึกษาแพทย์เลือกยาแก้ปวดตัวอื่น ไม่ควร: ใช้ Aspirin ร่วมกับ Ibuprofen เป็นประจำ","pearl":"Aspirin = irreversible · dose ต่ำ → Cyclooxygenase-1 > 2 → ต้านเกล็ดเลือด · Ibuprofen แย่งตำแหน่งจับ","src":"ตามอาจารย์"},{"id":"L7-09","topic":"Paracetamol ไม่ต้านอักเสบ","level":"กลาง","stem":"หญิงอายุ 55 ปี ข้อนิ้วมือบวม แดง ร้อน เจ็บมากช่วงเช้าจากโรคข้ออักเสบ แพทย์สั่ง Paracetamol ขนาดเต็มที่ แต่ข้อบวมและปวดไม่ลดลง ข้อใดอธิบายได้ถูกต้องที่สุด","opts":[{"t":"ออกฤทธิ์เฉพาะที่ Central Nervous System จึงไม่ต้านอักเสบ","why":"ถูก — Paracetamol ลดไข้และแก้ปวดผ่านสมอง ไม่ลด Prostaglandin ที่ข้อซึ่งเป็นตัวการอักเสบ จึงไม่ใช้ใน rheumatoid arthritis/osteoarthritis ที่ต้องการต้านอักเสบ"},{"t":"Paracetamol ถูกตับทำลายก่อนไปถึงข้ออักเสบ","why":"ผิด — Paracetamol ถึงเนื้อเยื่อทั่วร่างกายได้ ปัญหาอยู่ที่กลไก ไม่ใช่การกระจายตัว"},{"t":"Paracetamol ยับยั้ง Lipoxygenase ไม่ใช่ Cyclooxygenase","why":"ผิด — Paracetamol ทำงานผ่าน Cyclooxygenase แต่ในสมอง ไม่ใช่ทางเดิน Lipoxygenase"},{"t":"Paracetamol ออกฤทธิ์ต่อ Cyclooxygenase-2 ที่ข้อ แต่ dose ไม่พอ","why":"ผิด — ไม่ว่า dose เท่าใดก็ไม่ต้านอักเสบ เพราะไม่ได้ออกฤทธิ์ที่เนื้อเยื่อรอบนอก และ dose สูงขึ้นมีแต่เพิ่มพิษต่อตับ"}],"principle":"ควร: ใช้ Non-steroidal anti-inflammatory drug เมื่อมีอาการอักเสบ (บวม แดง ร้อน) และชั่งน้ำหนักความเสี่ยงกระเพาะ/ไต ไม่ควร: เพิ่ม Paracetamol เกินขนาดเพื่อหวังต้านอักเสบ","pearl":"Paracetamol = แก้ปวด + ลดไข้ ไม่ต้านอักเสบ · Non-steroidal anti-inflammatory drug = ทั้งสามอย่าง","src":"ตามอาจารย์"},{"id":"L7-10","topic":"Prostaglandin E2 หลายอวัยวะ","level":"ยาก","stem":"หญิงอายุ 45 ปี กิน Naproxen ต่อเนื่อง 3 สัปดาห์เพราะปวดข้อ มาด้วยถ่ายอุจจาระดำ ขาบวมสองข้าง ความดันโลหิตสูงกว่าเดิม ข้อใดอธิบายสองระบบนี้ได้ด้วยหลักการเดียวกัน","opts":[{"t":"Prostaglandin E2 ลด: กระเพาะเสีย mucus/bicarbonate · ไตกรองลดและคั่ง Na⁺","why":"ถูก — Prostaglandin E2 ที่กระเพาะสร้าง mucus และ bicarbonate (ลดลง → แผลและเลือดออก) ที่ไตทำให้หลอดเลือดขยายและคุมการขับ Na⁺/น้ำ (ลดลง → Glomerular Filtration Rate ลด บวม ความดันสูง)"},{"t":"Prostaglandin I2 เพิ่ม: หลอดเลือดขยายจนเลือดออก · บวมจากรั่ว","why":"ผิด — Non-steroidal anti-inflammatory drug ลดการสร้าง Prostaglandin ไม่ใช่เพิ่ม"},{"t":"Leukotriene เพิ่ม: กระเพาะอักเสบ · ไตหดเกร็ง","why":"ผิด — Leukotriene เกี่ยวกับหอบหืดจากยามากกว่า และไม่ใช่กลไกหลักของแผลกระเพาะหรือบวมความดันสูง"},{"t":"Histamine เพิ่ม: กรดกระเพาะมาก · หลอดเลือดไตหด","why":"ผิด — Non-steroidal anti-inflammatory drug ไม่ได้ทำงานผ่าน Histamine และไม่ใช่กลไกหลักของอาการเหล่านี้"}],"principle":"ควร: สั่ง Non-steroidal anti-inflammatory drug หลังอาหารทันที เลี่ยงหลายตัว/ยาชุด ตรวจ creatinine เมื่อใช้นาน ไม่ควร: ละเลยอาการอุจจาระดำหรือบวมขณะกินยากลุ่มนี้","pearl":"Non-steroidal anti-inflammatory drug ↓ Prostaglandin E2 → แผลกระเพาะ + ไตคั่ง Na⁺/น้ำ","src":"ตามอาจารย์"}]},{"lec":8,"title":"Lec 8 · Local anesthetic + General anesthetic","questions":[{"id":"L8-01","topic":"Epinephrine ในยาชาเฉพาะที่ · ตำแหน่งห้ามใช้","level":"กลาง","stem":"ชายอายุ 28 ปี นิ้วชี้ขวาถูกมีดบาด ต้องเย็บแผลที่ห้องฉุกเฉิน พยาบาลหยิบขวด Lidocaine ที่ฉลากระบุว่าผสม epinephrine เพราะอยากให้ชานานและเลือดออกน้อย ข้อใดคือการปฏิบัติที่ถูกต้อง","opts":[{"t":"เปลี่ยนเป็น Lidocaine ไม่ผสม epinephrine เสี่ยงนิ้วขาดเลือด","why":"ถูก (ตามอาจารย์) — Epinephrine กระตุ้น alpha-1 หลอดเลือดหด นิ้วมือ นิ้วเท้า หู จมูก มีหลอดเลือดเล็ก การหดตัวของหลอดเลือดจึงเสี่ยงขาดเลือดและเนื้อตาย ต้องมี Lidocaine ชนิดไม่ผสมไว้ใช้ในตำแหน่งเหล่านี้ และอ่านฉลากทุกครั้ง เพราะขวดที่ความเข้มข้น epinephrine ต่างกันเคยเกิด medical error"},{"t":"ใช้ได้ เพราะ epinephrine ทำให้ยาชาอยู่นานขึ้น","why":"ผิดตามหลักที่อาจารย์สอน — แม้ epinephrine ทำให้ยาชาอยู่นานขึ้นจริง (ลดการดูดซึมออกจากตำแหน่ง) แต่ตำแหน่งเหล่านี้เป็นข้อห้าม"},{"t":"ใช้ได้ ถ้าเติม Sodium bicarbonate ร่วมด้วยเพื่อลดความเสี่ยง","why":"ผิด — Sodium bicarbonate เพิ่มสัดส่วน non-ionized ทำให้ออกฤทธิ์เร็วขึ้นและฉีดเจ็บน้อยลง ไม่ได้แก้ความเสี่ยงหลอดเลือดหดตัว"},{"t":"เปลี่ยนเป็น Bupivacaine ผสม epinephrine เพราะชานานกว่า","why":"ผิด — ยังคงมี epinephrine อยู่ ความเสี่ยงต่อนิ้วเท่าเดิม และ Bupivacaine เสี่ยง cardiotoxicity สูง"}],"principle":"ควร: เลี่ยง epinephrine ที่นิ้ว หู จมูก และอ่านฉลากความเข้มข้นทุกครั้ง ไม่ควร: เลือกขวดจากสีหรือความเคยชิน","pearl":"ห้ามผสม epinephrine: นิ้ว · หู · จมูก (หลอดเลือดเล็ก → ขาดเลือด)","src":"ตามอาจารย์","note":"ข้อสอบตามอาจารย์ ตำราเก่าเขียนข้อห้ามนี้ และมีงานวิจัยใหม่บางชิ้นท้าทายว่าอาจใช้ได้ในนิ้วที่ขนาดความเข้มข้นเหมาะสม (ต) — ไม่ได้ค้นยืนยันในรอบนี้ ให้ตอบตามอาจารย์ในข้อสอบ"},{"id":"L8-02","topic":"เนื้อเยื่ออักเสบเป็นกรด · Ionization","level":"ยาก","stem":"ผู้ป่วยมีฝีหนองบริเวณก้น ต้องกรีดระบาย แพทย์ฉีด Lidocaine รอบฝี รอ 5 นาทียังเจ็บมาก เหตุผลและวิธีแก้ที่ถูกต้องคือข้อใด","opts":[{"t":"เนื้อเยื่อกรด ยา ionized มาก · เติม Sodium bicarbonate","why":"ถูก — ยาชาเป็น weak base ในเนื้อเยื่อกรด (pH ต่ำ) ยารับ H⁺ เป็น ionized มากขึ้น เข้าเซลล์ไม่ได้ และจับ Na⁺ channel ไม่ได้ เพราะ binding site อยู่ด้านในเซลล์ การเติม Sodium bicarbonate เพิ่ม non-ionized ทำให้ออกฤทธิ์เร็วขึ้นและฉีดเจ็บน้อยลง"},{"t":"เนื้อเยื่ออักเสบเป็นด่าง ยา non-ionized มาก · เติม epinephrine","why":"ผิด — เนื้อเยื่ออักเสบเป็นกรด ไม่ใช่ด่าง และ epinephrine ช่วยให้ยาชาอยู่นานและลดการดูดซึม ไม่ได้แก้ปัญหา ionization"},{"t":"หนองจับ Lidocaine ด้วย protein binding · เพิ่มความเข้มข้นยา","why":"ผิด — การเพิ่มความเข้มข้นไม่แก้ปัญหา ionization และเพิ่มความเสี่ยงพิษต่อระบบไหลเวียนและโดยรวม"},{"t":"Na⁺ channel ใน resting state จับยาไม่ได้ · ฉีดช้าลง","why":"ผิด — ยาชาจับ channel ที่เปิดหรือ inactivated ได้ดีกว่า resting state จริง แต่นี่ไม่ใช่สาเหตุที่ไม่ชาในเนื้อเยื่ออักเสบ และการฉีดช้าไม่แก้ปัญหา"}],"principle":"ควร: ในเนื้อเยื่ออักเสบ/ติดเชื้อ คาดไว้ว่ายาชาได้ผลน้อยลง และปรับด้วย bicarbonate หรือวิธีอื่น (ต) ไม่ควร: เพิ่ม dose ยาจนเกินขีดจำกัดความปลอดภัย","pearl":"Local anesthetic = weak base · เนื้อเยื่อกรด → ionized มาก → ไม่เข้าเซลล์ · bicarbonate = เร็วขึ้น + เจ็บน้อยลง","src":"ตามอาจารย์ + (ต) เรื่องทางเลือกอื่น"},{"id":"L8-03","topic":"กลไก Local anesthetic · Use-dependent","level":"ยาก","stem":"นักศึกษาสงสัยว่าทำไม Lidocaine จึงยับยั้ง neuron ที่กำลังยิงสัญญาณปวดถี่ๆ ได้ดีกว่า neuron ที่อยู่เฉยๆ และทำไมต้องรอให้ยาซึมเข้าเซลล์ก่อนยาจะเริ่มชา ข้อใดอธิบายได้ถูกต้อง","opts":[{"t":"จับ Na⁺ channel ที่เปิดอยู่จากด้านใน แบบ use-dependent","why":"ถูก — Na⁺ channel มี 3 สถานะ: resting → open → inactivated ยาชาจับ state ที่เปิด/inactivated ได้ดี ล็อกไม่ให้กลับ resting จึงเรียก use-dependent (ยิ่ง neuron ทำงานถี่ ยิ่งถูกยับยั้งมาก) binding site อยู่ด้านในเซลล์ ยาต้องเข้าเซลล์ในรูป non-ionized ก่อน แล้วรับ H⁺ เป็น ionized จึงจับ channel ได้"},{"t":"ยาจับ resting state จากด้านนอก ยิ่งเฉยยิ่งจับดี","why":"ผิด — ตรงข้ามกับ use-dependent ยาจับ channel ที่ resting ได้น้อยกว่า และ binding site อยู่ด้านใน ไม่ใช่ด้านนอกเซลล์"},{"t":"ยาเปิด K⁺ channel จนเกิด hyperpolarization","why":"ผิด — นั่นเป็นกลไกหนึ่งของ opioid และยาสลบบางตัว ไม่ใช่ของ Local anesthetic ซึ่งบล็อก Na⁺ channel"},{"t":"ยาจับ Ca²⁺ channel ที่ presynaptic ลดการหลั่งสารสื่อประสาท","why":"ผิด — กลไกนี้คล้าย opioid (ยับยั้ง voltage-gated Ca²⁺ channel) ไม่ใช่ Local anesthetic"}],"principle":"ควร: รอเวลาให้ยาชาซึมเข้าเซลล์ก่อนเริ่มหัตถการ ไม่ควร: เริ่มทันทีหลังฉีดแล้วคิดว่ายาไม่ได้ผล","pearl":"Local anesthetic = บล็อก Na⁺ channel · inactivated state · use-dependent · binding site ด้านใน","src":"ตามอาจารย์"},{"id":"L8-04","topic":"Ester เทียบกับ Amide","level":"กลาง","stem":"ผู้ป่วยเคยผื่นขึ้นหลังใช้ยาชาแบบอมแก้เจ็บคอที่มี Benzocaine ครั้งนี้ต้องเย็บแผลที่คิ้ว ควรเลือกยาชาฉีดใด","opts":[{"t":"Lidocaine","why":"ถูก — Benzocaine เป็น ester ซึ่งแพ้ง่ายจาก para-aminobenzoic acid ที่เกิดจากการย่อย Lidocaine เป็น amide แพ้ยาก ถูกเมตาบอไลต์ที่ตับ จึงเป็นทางเลือกที่ปลอดภัยกว่า"},{"t":"Procaine","why":"ผิด — Procaine เป็น ester เช่นเดียวกับ Benzocaine ให้ para-aminobenzoic acid เมื่อถูกย่อย เสี่ยงแพ้ซ้ำ"},{"t":"Benzocaine ฉีดใต้ผิวหนัง","why":"ผิด — Benzocaine เป็น ester ใช้ทาเฉพาะที่เท่านั้น ไม่ฉีด และเป็นตัวที่เคยก่อให้เกิดการแพ้ของผู้ป่วยแล้ว"},{"t":"Cocaine ทาเฉพาะที่","why":"ผิด — Cocaine เป็น ester ที่เสี่ยงแพ้เช่นกัน และเป็นยาเสพติด ใช้ในผ่าตัดหู คอ จมูกที่ต้องการยาชาร่วมกับ vasoconstrictor เท่านั้น"}],"principle":"ควร: ผู้ที่แพ้ ester ให้เปลี่ยนเป็น amide ไม่ควร: ฉีด ester local anesthetic (ใช้ topical เท่านั้น)","pearl":"Ester (-C=O-O-): benzocaine, procaine, cocaine → แพ้ง่าย · Amide (-C=O-N-): lidocaine, bupivacaine → แพ้ยาก","src":"ตามอาจารย์"},{"id":"L8-05","topic":"Epinephrine · ความปลอดภัยและระยะเวลา","level":"กลาง","stem":"ศัลยแพทย์จะตัดก้อนไขมันที่หลัง ต้องฉีดยาชาปริมาณมากในบริเวณกว้าง ต้องการให้ชานานขึ้นและลดพิษจากการดูดซึมเข้ากระแสเลือด ควรเติมอะไรและกลไกคือข้อใด","opts":[{"t":"Epinephrine · alpha-1 หดหลอดเลือด ลดการดูดซึมยา","why":"ถูก — ยาชาหลายตัวมี intrinsic vasodilator activity (เช่น Lidocaine) ทำให้ยาถูกดูดซึมไปทั่วตัว ฤทธิ์สั้นลงและพิษต่อระบบไหลเวียนเพิ่ม Epinephrine ผ่าน alpha-1 หดหลอดเลือด ยาอยู่ที่ตำแหน่งนานขึ้น (Lidocaine ~2 เท่า) และ systemic side effect ลดลง"},{"t":"Sodium bicarbonate · เพิ่ม non-ionized ทำให้ออกฤทธิ์เร็ว","why":"ผิด — Bicarbonate ทำให้เร็วขึ้นและเจ็บน้อยลง ไม่ได้ทำให้ชานานขึ้นหรือลดการดูดซึมเข้ากระแสเลือด (สถานการณ์นี้ต้องการนานและปลอดภัย)"},{"t":"Epinephrine · beta-2 ขยายหลอดเลือด เพิ่มการกระจายยา","why":"ผิดที่กลไก — ตัวที่ทำให้ได้ผลคือ alpha-1 (หดหลอดเลือด) ไม่ใช่ beta-2 (ขยาย) การขยายหลอดเลือดจะเพิ่มการดูดซึมและพิษ"},{"t":"Norepinephrine · หดหลอดเลือดแรงกว่าและปลอดภัยกว่า","why":"ผิด — อาจารย์ระบุว่า epinephrine มีผลข้างเคียงต่อระบบไหลเวียนน้อยกว่า norepinephrine จึงเลือกใช้ epinephrine ผสมในยาชา"}],"principle":"ควร: ผสม epinephrine เมื่อต้องการนานและลดพิษ ยกเว้นนิ้ว หู จมูก ไม่ควร: ฉีดยาชาปริมาณมากโดยไม่คำนึง dose สูงสุดและความเสี่ยงพิษต่อหัวใจ","pearl":"Epinephrine + ยาชา: นานขึ้น · potency ↑ · ดูดซึมเข้าระบบ ↓ · ยกเว้นนิ้ว/หู/จมูก","src":"ตามอาจารย์"},{"id":"L8-06","topic":"เลือกยาชาจากคุณสมบัติ","level":"ยาก","stem":"ทีมต้องเลือกยาชาสมมติ 4 ตัวสำหรับหัตถการสั้น 10 นาทีที่ต้องการ onset เร็วและ duration ไม่ยาว ข้อมูลของยาแต่ละตัว: ยา A pKa สูง lipophilic สูง protein binding สูง · ยา B pKa ต่ำ lipophilic ต่ำ protein binding ต่ำ · ยา C pKa ต่ำ lipophilic สูง protein binding สูง · ยา D pKa สูง lipophilic ต่ำ protein binding ต่ำ ควรเลือกยาใด","opts":[{"t":"ยา B","why":"ถูก — pKa ต่ำ (ใกล้ pH เนื้อเยื่อ) → non-ionized มาก → เข้าเซลล์ได้เร็ว = onset เร็ว · lipophilic และ protein binding ต่ำ → ฤทธิ์ไม่ยาว ตรงกับโจทย์ทั้งสองข้อ"},{"t":"ยา A","why":"ผิด — pKa สูง ionized มาก onset ช้า และ lipophilic + protein binding สูง ทำให้ฤทธิ์นาน เกินความต้องการในทั้งสองด้าน"},{"t":"ยา C","why":"ผิด — pKa ต่ำจึง onset เร็ว (ถูกครึ่งหนึ่ง) แต่ lipophilic และ protein binding สูง ทำให้ฤทธิ์ยาว เกินที่หัตถการ 10 นาทีต้องการ"},{"t":"ยา D","why":"ผิด — lipophilic และ protein binding ต่ำ ฤทธิ์ไม่ยาว (ถูกครึ่งหนึ่ง) แต่ pKa สูง ionized มาก onset ช้า"}],"principle":"ควร: อยากเร็ว → pKa ต่ำ · อยากนาน → lipophilicity สูง และ protein binding สูง · ลดดูดซึม → เติม epinephrine ไม่ควร: เลือกยาที่ไม่ตรงทั้งความเร็วและระยะเวลาของหัตถการ","pearl":"เร็ว = pKa ต่ำ · นาน = lipophilic สูง + protein binding สูง","src":"ตามอาจารย์ (ข้อมูลยาในโจทย์เป็นสมมติ เพื่อทดสอบหลักการ)"},{"id":"L8-07","topic":"Induction ในผู้ป่วยความดันต่ำ","level":"ยาก","stem":"ชายอายุ 35 ปี อุบัติเหตุรถยนต์ เสียเลือดมาก ความดันโลหิต 80/50 มิลลิเมตรปรอท ชีพจร 130 ครั้งต่อนาที ต้องใส่ท่อช่วยหายใจฉุกเฉิน ยานำสลบใดเหมาะสมที่สุด","opts":[{"t":"Etomidate","why":"ถูก — ไม่กระทบ hemodynamic จึงเหมาะกับ rapid sequence intubation ในผู้ป่วยเสียเลือดหรือความดันต่ำ ข้อควรระวัง: คลื่นไส้อาเจียน และยับยั้ง cortisol จาก adrenal"},{"t":"Ketamine","why":"ผิดในสถานการณ์นี้ (ตามอาจารย์) — ปกติ Ketamine ทำให้ความดันและ heart rate เพิ่มเพราะบล็อก catecholamine reuptake แต่ในภาวะ shock/เสียเลือดมาก catecholamine หมดแล้ว ความดันจึงไม่ขึ้นและอาจตก"},{"t":"Propofol","why":"ผิด — ทำให้ความดันตกชัดเจน อาจารย์ระบุให้เลี่ยงในผู้ป่วยความดันต่ำ"},{"t":"Thiopental","why":"ผิด — barbiturate กดหัวใจและทำให้ความดันตก (ต) และตื่นช้า มี hangover ไม่เหมาะกับผู้ป่วยวิกฤตเสียเลือด"}],"principle":"ควร: ความดันต่ำ → เลือก Etomidate หรือ Ketamine (ในภาวะ catecholamine ยังมี) ถ้าใช้ Propofol เตรียม Phenylephrine ไม่ควร: ใช้ Propofol ในผู้ป่วยเสียเลือดโดยไม่เตรียมยกความดัน","pearl":"ความดันต่ำ: Etomidate/Ketamine · ยกเว้น shock เสียเลือดมาก Ketamine อาจไม่ขึ้น","src":"ตามอาจารย์","note":"ข้อสอบตามอาจารย์ ในทางปฏิบัติบางศูนย์ใช้ Ketamine ขนาดลดในผู้ป่วยบาดเจ็บ (ต) — ไม่ได้ค้นยืนยันในรอบนี้"},{"id":"L8-08","topic":"Propofol เทียบกับ Thiopental","level":"กลาง","stem":"ผู้ป่วยส่องกล้องกระเพาะอาหารแบบวันเดียวกลับ ต้องการยานำสลบที่เริ่มเร็ว ตื่นเร็ว ไม่มี hangover และลดคลื่นไส้อาเจียน หลังตื่นผู้ป่วยปัสสาวะสีเขียว ญาติตกใจ ข้อใดถูกต้อง","opts":[{"t":"Propofol · ปัสสาวะเขียวหายเอง ไม่อันตราย","why":"ถูก — Propofol เร็ว ตื่นเร็ว ไม่ hangover เป็น antiemetic ปัสสาวะสีเขียวเป็นผลที่หายเองและไม่อันตราย ข้อจำกัด: ความดันตก เจ็บตอนฉีด (lipid emulsion ขาวขุ่น) และไม่แก้ปวด"},{"t":"Thiopental · ปัสสาวะเขียวเกิดจากพิษต่อไต ต้องหยุดยา","why":"ผิด — Thiopental ตื่นช้าและมี hangover เพราะละลายในไขมันแล้วค่อยๆ ย้อนกลับสมอง และปัสสาวะเขียวไม่ได้เกิดจากพิษต่อไต"},{"t":"Propofol · ปัสสาวะเขียวแสดงว่าตับถูกทำลาย","why":"ผิด — ยาถูกต้องแต่ข้อสรุปผิด ปัสสาวะสีเขียวไม่ใช่ตัวบ่งชี้พิษตับ"},{"t":"Etomidate · ปัสสาวะเขียวจาก cortisol ต่ำ","why":"ผิด — Etomidate ไม่ใช่ยาที่ทำให้ปัสสาวะเขียว (Propofol เป็นตัวนั้น) และ Etomidate ยับยั้ง cortisol จริง แต่ไม่เกี่ยวกับสีปัสสาวะ"}],"principle":"ควร: บอกผู้ป่วยและญาติล่วงหน้าเรื่องปัสสาวะเขียวหลัง Propofol และเตรียมยาแก้ปวดแยกต่างหาก ไม่ควร: คาดหวังว่า Propofol แก้ปวดได้","pearl":"Propofol = เร็ว/ตื่นเร็ว/ไม่ hangover/antiemetic · เจ็บฉีด · ปัสสาวะเขียว · ไม่แก้ปวด · ความดันตก","src":"ตามอาจารย์"},{"id":"L8-09","topic":"Ketamine · Dissociative anesthesia","level":"กลาง","stem":"ผู้ป่วยได้ยานำสลบ ตาเปิดค้างและกลอกไปมา (nystagmus) ไม่ตอบสนองต่อการกระตุ้น ความดันโลหิตและ heart rate เพิ่มขึ้น หายใจเองได้ ตื่นมาเล่าว่าเห็นภาพหลอนและรู้สึกลอยออกจากตัว ยานี้ออกฤทธิ์ผ่านกลไกใด","opts":[{"t":"N-methyl-D-aspartate receptor antagonist","why":"ถูก — Ketamine ยับยั้ง N-methyl-D-aspartate receptor ทำให้ dissociative anesthesia (ตาเปิด nystagmus ไม่ตอบสนอง) แก้ปวด ไม่กดการหายใจ ขยายหลอดลม ความดัน/heart rate ขึ้นจากการบล็อก catecholamine reuptake ผลข้างเคียงคือภาพหลอนและ out-of-body experience และถูกนำไปเสพ"},{"t":"Gamma-Aminobutyric Acid type A receptor positive modulator","why":"ผิด — เป็นกลไกของ Propofol, Thiopental และ Etomidate ซึ่งทำให้หลับแต่ไม่ใช่ dissociative และไม่ทำให้ความดันขึ้น"},{"t":"Alpha-2 receptor agonist","why":"ผิด — Alpha-2 agonist ทำให้ง่วงและความดันตก ไม่ทำให้ความดันและ heart rate เพิ่มหรือภาพหลอน"},{"t":"Mu opioid receptor agonist","why":"ผิด — Opioid ทำให้ miosis และกดการหายใจ ไม่ทำให้ตาเปิดค้างกลอกไปมาและไม่ทำให้ความดันขึ้น"}],"principle":"ควร: ใช้ Ketamine ในผู้ที่ต้องการยาไม่กดหายใจและขยายหลอดลม ระวังภาพหลอนช่วงฟื้น ไม่ควร: ใช้ในผู้ป่วยความดันสูงมากหรือเสี่ยงถูกนำไปเสพโดยไม่ควบคุม","pearl":"Ketamine = N-methyl-D-aspartate antagonist · dissociative · ไม่กดหายใจ · ความดันขึ้น · ภาพหลอน","src":"ตามอาจารย์"},{"id":"L8-10","topic":"ยาดมสลบ · Uterine relaxation","level":"ยาก","stem":"หญิงอายุ 30 ปี ผ่าตัดคลอดทางหน้าท้องด้วยการดมสลบ ได้ยาดมสลบกลุ่ม -flurane ขนาดสูงนาน หลังคลอดเลือดออกทางช่องคลอดมาก มดลูกนิ่มหย่อน ข้อใดอธิบายได้","opts":[{"t":"ยาดมสลบทำให้มดลูกคลายตัว จนเลือดออกหลังคลอด","why":"ถูก — ยาดมสลบกลุ่ม halogenated ทำให้ uterine relaxation มดลูกไม่บีบตัวหยุดเลือดหลังคลอด จึงเสี่ยง postpartum hemorrhage (ยากลุ่ม -flurane ปัจจุบันใช้แทน ether/halothane เพราะไม่ระเบิดและพิษต่ออวัยวะน้อยกว่า)"},{"t":"ยาดมสลบทำให้เกล็ดเลือดไม่ทำงานเหมือน Aspirin","why":"ผิด — ยาดมสลบไม่ได้ยับยั้ง Cyclooxygenase ของเกล็ดเลือด"},{"t":"ยาดมสลบทำให้หลอดลมหดเกร็งจนมดลูกขาดออกซิเจน","why":"ผิด — ยาดมสลบทำให้ bronchodilation ไม่ใช่หลอดลมหดเกร็ง"},{"t":"ยาดมสลบกด cortisol จาก adrenal เหมือน Etomidate","why":"ผิด — การกด cortisol เป็นข้อจำกัดของ Etomidate (ยาทางหลอดเลือดดำ) ไม่ใช่ปัญหาหลักของยาดมสลบ"}],"principle":"ควร: พิจารณายาดมสลบในผู้ป่วยผ่าตัดคลอดอย่างระวัง ลด dose/เตรียมยากระตุ้นมดลูก (ต) ไม่ควร: ให้ยาดมสลบขนาดสูงนานโดยไม่ประเมินความเสี่ยงเลือดออกหลังคลอด","pearl":"ยาดมสลบ halogenated → bronchodilation + uterine relaxation → postpartum hemorrhage","src":"ตามอาจารย์ + (ต) เรื่องยากระตุ้นมดลูก"}]}];
+const Q = {}; DATA.forEach(d => d.questions.forEach(q => { q.lec = d.lec; Q[q.id] = q; }));
+const ALL = Object.keys(Q);
+const COLOR = {5:'#1f8a68', 6:'#4f5bd5', 7:'#c7861d', 8:'#c8466b'};
+const KEY = 'pharm-lec5-8-scenario-v1';
+const DEF = {best:{}, history:[], wrong:{}, marks:[], theme:'auto', font:16, settings:{mode:'study', shufQ:true, timer:0}, session:null};
+let S = load(), tick = null, navOpen = false, rvTab = 'all', brQ = '', brLec = 'all', view = 'home';
+
+function load(){ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return {...DEF, ...s, settings:{...DEF.settings, ...(s.settings||{})}}; } catch(e){ return JSON.parse(JSON.stringify(DEF)); } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 const $ = s => document.querySelector(s);
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-let list = [], idx = 0, results = [], shuffleQ = true;
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.random()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const fmt = t => { t = Math.max(0, Math.round(t)); return `${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`; };
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+const isMark = id => S.marks.includes(id);
 
-function menu() {
-  const app = $('#app');
-  app.innerHTML = `<h1>Pharmacology Lec 5–8 · Scenario Mock Exam</h1>
-  <p class="sub">40 ข้อ (Lec ละ 10) · โจทย์ scenario ระดับยาก · ตัวเลือกยาวใกล้เคียงกัน สลับลำดับทุกครั้ง · เฉลยละเอียดทุกตัวเลือก<br>ที่มา: คลิปอาจารย์ Lec5–8 ผ่านโน้ต 50-DRUG/67-DRUG · <b>(ต)</b> = textbook consensus ที่เติมเอง ไม่ใช่คำอาจารย์ · ตรวจชื่อยา/ตัวเลขกับ slide ก่อนสอบ</p>
-  <div class="menu">` + DATA.map(l => `<button class="lec" data-l="${l.lec}"><div class="n">${esc(l.title)}</div><div class="d">10 ข้อ</div></button>`).join('') +
-  `<button class="lec" data-l="all"><div class="n">รวมทั้ง 4 Lec · 40 ข้อ</div><div class="d">สลับข้อ ทำต่อเนื่องเหมือนสอบจริง</div></button></div>
-  <label><input type="checkbox" id="sq" checked> สลับลำดับข้อ</label>`;
-  app.querySelectorAll('button.lec').forEach(b => b.onclick = () => {
-    shuffleQ = $('#sq').checked;
-    const l = b.dataset.l, qs = DATA.filter(d => l === 'all' || d.lec == l).flatMap(d => d.questions.map(q => ({...q, lec: d.lec})));
-    start(qs);
+function applyLook(){
+  const dark = S.theme === 'dark' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.style.fontSize = S.font + 'px';
+}
+function toggleTheme(){ S.theme = {auto:'dark', dark:'light', light:'auto'}[S.theme]; save(); applyLook(); render(); }
+function fontStep(d){ S.font = Math.min(20, Math.max(13, S.font + d)); save(); applyLook(); }
+
+function confirmBox(msg, ok, okText){
+  $('#modal').innerHTML = `<div class="modal"><div class="card"><p style="margin-top:0">${msg}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="mNo">ยกเลิก</button><button class="btn" id="mOk">${okText}</button></div></div></div>`;
+  $('#mNo').onclick = () => $('#modal').innerHTML = '';
+  $('#mOk').onclick = () => { $('#modal').innerHTML = ''; ok(); };
+}
+function render(){ clearInterval(tick); ({home, quiz, result, browse})[view](); }
+function go(v){ view = v; window.scrollTo(0,0); render(); }
+
+/* ---------- HOME ---------- */
+function deckDefs(){
+  const wrongIds = Object.keys(S.wrong).filter(id => Q[id]);
+  return [
+    ...DATA.map(d => ({key:'lec'+d.lec, k:'LEC '+d.lec, t:d.title.replace(/^Lec \d+ · /,''), d:'10 ข้อ', ids:d.questions.map(q=>q.id), c:COLOR[d.lec]})),
+    {key:'all', k:'FULL EXAM', t:'รวมทั้ง 4 Lec', d:'40 ข้อ เหมือนสอบจริง', ids:ALL, c:'#3f7f6a'},
+    {key:'rand20', k:'QUICK', t:'สุ่ม 20 ข้อ', d:'สุ่มใหม่ทุกครั้งจากทุก Lec', ids:ALL, c:'#0e8aa0'},
+    {key:'wrong', k:'WEAK SPOTS', t:'ข้อที่เคยผิด', d:wrongIds.length + ' ข้อ · ตอบถูกแล้วจะออกจากชุดนี้', ids:wrongIds, c:'#d14343'},
+    {key:'marks', k:'BOOKMARK', t:'ข้อที่บุ๊กมาร์กไว้', d:S.marks.length + ' ข้อ', ids:S.marks.filter(id => Q[id]), c:'#d98e04'},
+  ];
+}
+function home(){
+  const st = S.settings, h = S.history, avg = h.length ? Math.round(h.reduce((a,x)=>a+pct(x.score,x.total),0)/h.length) : 0;
+  const ses = S.session && !S.session.done ? S.session : null;
+  $('#app').innerHTML = `
+  <div class="hero"><div class="top"><a href="index.html">← คลังข้อสอบทั้งหมด</a><div class="tools">
+    <button class="ib" id="fM" title="ตัวอักษรเล็กลง">A−</button><button class="ib" id="fP" title="ตัวอักษรใหญ่ขึ้น">A+</button>
+    <button class="ib" id="th" title="ธีม: ${S.theme}">${{auto:'Auto',dark:'มืด',light:'สว่าง'}[S.theme]}</button></div></div>
+    <h1>Pharmacology Lec 5–8<br>Scenario Mock Exam</h1>
+    <p>Neuro block · 40 ข้อ · เฉลยทุกตัวเลือก + หลักการใช้ยา ควร/ไม่ควร</p>
+    <div class="stats"><div class="stat"><b>${h.length}</b><span>ครั้งที่ทำ</span></div><div class="stat"><b>${h.length?avg+'%':'–'}</b><span>คะแนนเฉลี่ย</span></div>
+    <div class="stat"><b>${Object.keys(S.wrong).length}</b><span>ข้อที่ยังผิด</span></div><div class="stat"><b>${S.marks.length}</b><span>บุ๊กมาร์ก</span></div></div>
+  </div>
+  ${ses ? `<div class="resume"><div><b>ทำค้างไว้:</b> ${esc(ses.label)} · ตอบแล้ว ${Object.keys(ses.ans).length}/${ses.ids.length} ข้อ</div><button class="btn" id="res">ทำต่อ</button><button class="btn ghost" id="drop">ทิ้ง</button></div>` : ''}
+  <h2>ตั้งค่า</h2>
+  <div class="card set">
+    <div class="setrow"><div class="l">โหมด<small>${st.mode==='study'?'เฉลยทันทีหลังตอบแต่ละข้อ':'ไม่เฉลยจนกว่าจะส่ง เปลี่ยนคำตอบได้'}</small></div>
+      <div class="seg" data-k="mode"><button data-v="study">ฝึก</button><button data-v="exam">สอบจริง</button></div></div>
+    <div class="setrow"><div class="l">จับเวลา<small>${st.timer?'นับถอยหลัง หมดเวลาแล้วส่งอัตโนมัติ':'นับเวลาที่ใช้ ไม่จำกัด'}</small></div>
+      <div class="seg" data-k="timer"><button data-v="0">ไม่จำกัด</button><button data-v="60">1 นาที/ข้อ</button><button data-v="90">1.5 นาที/ข้อ</button></div></div>
+    <div class="setrow"><div class="l">ลำดับข้อ<small>ตัวเลือกสลับตำแหน่งทุกครั้งเสมอ</small></div>
+      <div class="seg" data-k="shufQ"><button data-v="true">สุ่ม</button><button data-v="false">ตามลำดับ</button></div></div>
+  </div>
+  <h2>เลือกชุดข้อสอบ</h2>
+  <div class="decks">${deckDefs().map(d => { const b = S.best[d.key];
+    return `<button class="deck" data-key="${d.key}" style="--c:${d.c}" ${d.ids.length ? '' : 'disabled'}>
+      <div class="k">${d.k}</div><div class="t">${esc(d.t)}</div><div class="d">${esc(d.d)}</div>
+      ${['wrong','marks'].includes(d.key) ? '' : `<div class="meter"><i style="width:${b?pct(b[0],b[1]):0}%"></i></div><div class="d" style="margin-top:4px">${b?`ดีที่สุด ${b[0]}/${b[1]}`:'ยังไม่เคยทำ'}</div>`}</button>`; }).join('')}</div>
+  <h2>อ่านทวน</h2>
+  <button class="deck" id="br" style="width:100%;--c:#5f6e66"><div class="k">QUESTION BANK</div><div class="t">คลังโจทย์ + เฉลยทั้งหมด</div><div class="d">ค้นหาตามชื่อยา/คำ กรองตาม Lec แตะแต่ละข้อเพื่อดูเฉลย</div></button>
+  ${h.length ? `<h2>ประวัติล่าสุด</h2><div class="card hist">${h.slice(-6).reverse().map(x => `<div><span>${esc(x.label)} · ${x.mode==='exam'?'สอบ':'ฝึก'} · ${new Date(x.at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</span><b>${x.score}/${x.total} · ${fmt(x.time)}</b></div>`).join('')}
+    <div style="justify-content:flex-end"><button class="btn ghost" id="clr" style="padding:5px 10px;font-size:.78rem">ล้างประวัติและสถิติ</button></div></div>` : ''}
+  <p class="note" style="text-align:center;margin-top:18px">ที่มา: คลิปอาจารย์ Lec5–8 ผ่านโน้ต 50-DRUG/67-DRUG · <b>(ต)</b> = textbook consensus ที่เติมเอง ไม่ใช่คำอาจารย์ · ตรวจชื่อยา/ตัวเลขกับ slide ก่อนสอบ</p>`;
+  document.querySelectorAll('.seg').forEach(g => { const k = g.dataset.k;
+    g.querySelectorAll('button').forEach(b => { if (String(st[k]) === b.dataset.v) b.classList.add('on');
+      b.onclick = () => { const v = b.dataset.v; st[k] = k==='mode' ? v : k==='shufQ' ? v==='true' : +v; save(); home(); }; }); });
+  document.querySelectorAll('.deck[data-key]').forEach(b => b.onclick = () => {
+    const d = deckDefs().find(x => x.key === b.dataset.key);
+    const startIt = () => startSession(d.key, d.t, d.key === 'rand20' ? shuffle(ALL).slice(0,20) : d.ids);
+    ses ? confirmBox('มีชุดที่ทำค้างอยู่ เริ่มชุดใหม่จะทิ้งชุดเดิม', startIt, 'เริ่มใหม่') : startIt();
   });
+  $('#br').onclick = () => go('browse');
+  $('#fM').onclick = () => fontStep(-1); $('#fP').onclick = () => fontStep(1); $('#th').onclick = toggleTheme;
+  if (ses){ $('#res').onclick = () => go('quiz'); $('#drop').onclick = () => confirmBox('ทิ้งชุดที่ทำค้างไว้?', () => { S.session = null; save(); home(); }, 'ทิ้ง'); }
+  if (h.length) $('#clr').onclick = () => confirmBox('ล้างประวัติ คะแนนดีที่สุด และคลังข้อที่ผิดทั้งหมด? (บุ๊กมาร์กยังอยู่)', () => { S.history = []; S.best = {}; S.wrong = {}; save(); home(); }, 'ล้าง');
 }
 
-function start(qs) { list = shuffleQ ? shuffle(qs) : qs; idx = 0; results = []; show(); }
-
-function show() {
-  if (idx >= list.length) return finish();
-  const q = list[idx], order = shuffle(q.opts.map((o, i) => i)); // opts[0] = correct
-  const app = $('#app');
-  app.innerHTML = `<div class="row"><button class="btn ghost" id="home">← เมนู</button><span class="tag">Lec ${q.lec}</span><span class="tag">${esc(q.topic)}</span><span class="tag ${q.level === 'ยาก' ? 'hard' : ''}">${esc(q.level)}</span><span class="note" style="margin-left:auto">ข้อ ${idx + 1}/${list.length}</span></div>
-  <div class="bar"><i style="width:${idx / list.length * 100}%"></i></div>
-  <div class="card"><div class="stem">${esc(q.stem)}</div><div id="opts"></div><div id="fb"></div></div>`;
-  $('#home').onclick = menu;
-  const box = $('#opts');
-  order.forEach((oi, k) => {
-    const b = document.createElement('button'); b.className = 'opt'; b.dataset.oi = oi;
-    b.innerHTML = `<b>${'ABCD'[k]}</b>${esc(q.opts[oi].t)}`;
-    b.onclick = () => answer(q, order, oi);
-    box.append(b);
-  });
+/* ---------- SESSION ---------- */
+function startSession(deck, label, ids){
+  const st = S.settings; ids = st.shufQ ? shuffle(ids) : ids.slice();
+  const order = {}; ids.forEach(id => order[id] = shuffle([0,1,2,3])); // opts[0] is always the correct answer
+  S.session = {deck, label, ids, order, ans:{}, flags:[], idx:0, mode:st.mode, limit:st.timer*ids.length, elapsed:0, done:false};
+  save(); navOpen = false; go('quiz');
+}
+function grade(id, oi){ if (oi === 0) delete S.wrong[id]; else S.wrong[id] = (S.wrong[id] || 0) + 1; }
+function submit(){
+  const s = S.session; if (s.done) return;
+  s.done = true;
+  if (s.mode === 'exam') s.ids.forEach(id => grade(id, s.ans[id]));
+  const score = s.ids.filter(id => s.ans[id] === 0).length;
+  S.history.push({label:s.label, mode:s.mode, score, total:s.ids.length, time:s.elapsed, at:Date.now()});
+  S.history = S.history.slice(-50);
+  if (!['wrong','marks','retry'].includes(s.deck)){ const b = S.best[s.deck]; if (!b || pct(score,s.ids.length) >= pct(b[0],b[1])) S.best[s.deck] = [score, s.ids.length]; }
+  rvTab = s.ids.some(id => s.ans[id] !== 0) ? 'bad' : 'all';
+  save(); go('result');
+}
+function trySubmit(){
+  const s = S.session, left = s.ids.filter(id => s.ans[id] === undefined).length, fl = s.flags.length;
+  confirmBox((left ? `ยังไม่ได้ตอบ <b>${left}</b> ข้อ` : 'ตอบครบทุกข้อแล้ว') + (fl ? ` · ปักธงไว้ ${fl} ข้อ` : '') + '<br>ส่งข้อสอบเลยไหม?', submit, 'ส่งข้อสอบ');
 }
 
-function answer(q, order, oi) {
-  if ($('#fb').innerHTML) return;
-  const right = oi === 0;
-  results.push({q, right});
-  [...document.querySelectorAll('.opt')].forEach(b => {
-    const i = +b.dataset.oi; b.disabled = true;
-    if (i === 0) b.classList.add('ok'); else if (i === oi) b.classList.add('bad');
-    const w = document.createElement('div'); w.className = 'why' + (i === 0 ? ' ok' : '');
-    w.innerHTML = (i === oi ? '<span class="me">คุณเลือกข้อนี้ · </span>' : '') + esc(q.opts[i].why);
-    b.append(w);
-  });
-  $('#fb').innerHTML = `<div class="box"><h4>${right ? '✓ ถูก' : '✗ ผิด'} · หลักการใช้ยา (ควร / ไม่ควร)</h4>${esc(q.principle)}</div>
-  <div class="box"><h4>High-yield</h4>${esc(q.pearl)}</div>
-  <div class="note">แหล่ง: ${esc(q.src)}${q.note ? '<br>หมายเหตุ: ' + esc(q.note) : ''}</div>
-  <div style="margin-top:12px"><button class="btn" id="next">${idx + 1 < list.length ? 'ข้อต่อไป →' : 'ดูคะแนน'}</button></div>`;
-  $('#next').onclick = () => { idx++; show(); window.scrollTo(0, 0); };
-  $('#next').focus();
+/* ---------- QUIZ ---------- */
+function quiz(){
+  const s = S.session; if (!s) return go('home');
+  const id = s.ids[s.idx], q = Q[id], a = s.ans[id];
+  const reveal = s.done || (s.mode === 'study' && a !== undefined);
+  const answered = Object.keys(s.ans).length, last = s.idx === s.ids.length - 1, showRes = s.done || s.mode === 'study';
+  $('#app').innerHTML = `
+  <div class="qbar"><div class="qtop">
+    <button class="btn ghost" id="hm" style="padding:6px 11px" title="${s.done?'กลับหน้าผล':'เมนู (บันทึกความคืบหน้าไว้)'}">←</button>
+    <div class="name">${esc(s.label)} · ${s.done?'ทบทวน':s.mode==='exam'?'สอบจริง':'ฝึก'}</div>
+    <span class="pill" id="clock">⏱ ${fmt(s.limit ? s.limit - s.elapsed : s.elapsed)}</span>
+    <button class="pill" id="nv">${s.idx+1}/${s.ids.length} ▾</button></div>
+    <div class="prog"><i style="width:${pct(s.done ? s.ids.length : answered, s.ids.length)}%"></i></div>
+    <div class="nav ${navOpen?'open':''}" id="nav">${s.ids.map((x,i) => { const v = s.ans[x];
+      const c = v === undefined ? '' : showRes ? (v === 0 ? 'ok' : 'bad') : 'ans';
+      return `<button data-i="${i}" class="${c} ${i===s.idx?'cur':''} ${s.flags.includes(x)?'fl':''}">${i+1}</button>`; }).join('')}
+      <div class="navleg"><span>จุดส้ม = ปักธง</span><span>${showRes?'เขียว ถูก · แดง ผิด':'เขียวอ่อน = ตอบแล้ว'}</span></div></div>
+  </div>
+  <div class="card">
+    <div class="tags"><span class="tag lec" style="--c:${COLOR[q.lec]}">Lec ${q.lec}</span><span class="tag">${esc(q.topic)}</span><span class="tag ${q.level==='ยาก'?'hard':''}">${esc(q.level)}</span>
+      <span style="flex:1"></span><button class="star ${isMark(id)?'on':''}" id="mk" title="บุ๊กมาร์ก (B)">${isMark(id)?'★':'☆'}</button></div>
+    <p class="stem">${esc(q.stem)}</p>
+    <div id="opts">${s.order[id].map((oi,k) => {
+      const cls = reveal ? (oi === 0 ? 'ok' : oi === a ? 'bad' : '') : (oi === a ? 'sel' : '');
+      return `<button class="opt ${cls}" data-oi="${oi}" ${reveal?'disabled':''}><span class="let">${'ABCD'[k]}</span><span class="body">${esc(q.opts[oi].t)}${reveal && oi===a ? '<span class="me">คุณเลือก</span>' : ''}${reveal ? `<div class="why">${esc(q.opts[oi].why)}</div>` : ''}</span></button>`; }).join('')}</div>
+    ${reveal ? `<div class="verdict ${a===0?'ok':'bad'}">${a===undefined?'— ไม่ได้ตอบ':a===0?'✓ ถูกต้อง':'✗ ยังไม่ถูก'}</div>
+      <div class="box"><h4>หลักการใช้ยา · ควร / ไม่ควร</h4>${esc(q.principle)}</div>
+      <div class="box pearl"><h4>HIGH-YIELD</h4>${esc(q.pearl)}</div>
+      <div class="note">แหล่ง: ${esc(q.src)}${q.note ? '<br>หมายเหตุ: ' + esc(q.note) : ''}</div>` : ''}
+  </div>
+  <div class="kbd">คีย์ลัด: 1–4 เลือก · ← → เลื่อนข้อ · Enter ถัดไป · F ปักธง · B บุ๊กมาร์ก</div>
+  <div class="actions"><div class="in">
+    <button class="btn ghost" id="pv" ${s.idx===0?'disabled':''}>← ก่อน</button>
+    ${s.done ? '' : `<button class="btn ghost flag ${s.flags.includes(id)?'on':''}" id="fl">⚑ ${s.flags.includes(id)?'ปักแล้ว':'ปักธง'}</button>`}
+    <span class="sp"></span>
+    ${s.done ? `<button class="btn ghost" id="toR">ผลสอบ</button>` : last ? '' : `<button class="btn ghost" id="sb">ส่ง</button>`}
+    <button class="btn" id="nx" ${last && s.done ? 'disabled' : ''}>${last && !s.done ? 'ส่งข้อสอบ' : 'ถัดไป →'}</button>
+  </div></div>`;
+  document.querySelectorAll('button.opt:not([disabled])').forEach(b => b.onclick = () => pick(+b.dataset.oi));
+  document.querySelectorAll('#nav button').forEach(b => b.onclick = () => { s.idx = +b.dataset.i; save(); quiz(); window.scrollTo(0,0); });
+  $('#nv').onclick = () => { navOpen = !navOpen; $('#nav').classList.toggle('open', navOpen); };
+  $('#hm').onclick = () => go(s.done ? 'result' : 'home');
+  $('#mk').onclick = toggleMark;
+  $('#pv').onclick = () => move(-1);
+  $('#nx').onclick = () => last ? (s.done || trySubmit()) : move(1);
+  if (s.done) $('#toR').onclick = () => go('result');
+  else { $('#fl').onclick = toggleFlag; if (!last) $('#sb').onclick = trySubmit; startClock(); }
+}
+function pick(oi){
+  const s = S.session, id = s.ids[s.idx];
+  if (s.done || (s.mode === 'study' && s.ans[id] !== undefined)) return;
+  s.ans[id] = oi;
+  if (s.mode === 'study') grade(id, oi);
+  save(); quiz();
+  if (s.mode === 'study') $('.verdict')?.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function move(d){ const s = S.session, n = s.idx + d; if (n < 0 || n >= s.ids.length) return; s.idx = n; save(); quiz(); window.scrollTo(0,0); }
+function toggleFlag(){ const s = S.session, id = s.ids[s.idx], i = s.flags.indexOf(id); i < 0 ? s.flags.push(id) : s.flags.splice(i,1); save(); quiz(); }
+function markToggle(id){ const i = S.marks.indexOf(id); i < 0 ? S.marks.push(id) : S.marks.splice(i,1); save(); }
+function toggleMark(){ markToggle(S.session.ids[S.session.idx]); quiz(); }
+function startClock(){
+  const s = S.session;
+  tick = setInterval(() => {
+    s.elapsed++; const el = $('#clock'); if (!el) return;
+    const left = s.limit - s.elapsed;
+    el.textContent = '⏱ ' + fmt(s.limit ? left : s.elapsed);
+    if (s.limit) el.classList.toggle('low', left <= 60);
+    if (s.elapsed % 5 === 0) save();
+    if (s.limit && left <= 0){ clearInterval(tick); $('#modal').innerHTML = ''; submit(); }
+  }, 1000);
 }
 
-function finish() {
-  const ok = results.filter(r => r.right).length, byLec = {};
-  results.forEach(r => { const k = r.q.lec; (byLec[k] = byLec[k] || [0, 0]); byLec[k][1]++; if (r.right) byLec[k][0]++; });
-  const wrong = results.filter(r => !r.right);
-  $('#app').innerHTML = `<h1>ผลสอบ</h1><div class="card"><div class="score">${ok}/${results.length}</div>
-  <table><tr><th>Lec</th><th>คะแนน</th></tr>${Object.keys(byLec).sort().map(k => `<tr><td>Lec ${k}</td><td>${byLec[k][0]}/${byLec[k][1]}</td></tr>`).join('')}</table>
-  ${wrong.length ? '<h4>ข้อที่ผิด (ทวนหลักการ)</h4>' + wrong.map(r => `<div class="box"><b>${esc(r.q.id)} · ${esc(r.q.topic)}</b><br>${esc(r.q.pearl)}</div>`).join('') : '<p>ถูกทุกข้อ</p>'}
-  <div class="row" style="margin-top:12px">${wrong.length ? '<button class="btn" id="redo">ทำเฉพาะข้อที่ผิดซ้ำ</button>' : ''}<button class="btn ghost" id="again">กลับเมนู</button></div></div>`;
-  if (wrong.length) $('#redo').onclick = () => start(wrong.map(r => r.q));
-  $('#again').onclick = menu;
+/* ---------- RESULT ---------- */
+function result(){
+  const s = S.session; if (!s || !s.done) return go('home');
+  const n = s.ids.length, ok = s.ids.filter(id => s.ans[id] === 0).length, p = pct(ok, n);
+  const by = {}; s.ids.forEach(id => { const l = Q[id].lec; by[l] = by[l] || [0,0]; by[l][1]++; if (s.ans[id] === 0) by[l][0]++; });
+  const R = 46, C = 2*Math.PI*R;
+  const G = {all:s.ids, bad:s.ids.filter(id => s.ans[id] !== undefined && s.ans[id] !== 0), skip:s.ids.filter(id => s.ans[id] === undefined), flag:s.flags, ok:s.ids.filter(id => s.ans[id] === 0)};
+  const wrongIds = [...G.bad, ...G.skip];
+  $('#app').innerHTML = `
+  <div class="card"><div class="ring">
+    <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/>
+      <circle cx="60" cy="60" r="${R}" fill="none" stroke="${p>=80?'var(--ok)':p>=60?'var(--warn)':'var(--bad)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 60 60)"/>
+      <text x="60" y="67" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${p}%</text></svg>
+    <div><div class="big">${ok}/${n}</div><div class="note">${esc(s.label)} · ${s.mode==='exam'?'สอบจริง':'ฝึก'} · ใช้เวลา ${fmt(s.elapsed)} (เฉลี่ย ${fmt(s.elapsed/n)}/ข้อ)</div>
+      <div class="note">${p>=80?'พร้อมสอบ ทวนข้อที่ผิดอีกรอบ':p>=60?'พอใช้ เน้นทวนหลักการในข้อที่ผิด':'ทวน Tier 1 ในโน้ต 67-DRUG แล้วทำซ้ำ'}</div></div></div>
+    ${Object.keys(by).sort().map(l => `<div class="lecbar"><b style="color:${COLOR[l]}">Lec ${l}</b><div class="meter" style="margin:0;--c:${COLOR[l]}"><i style="width:${pct(by[l][0],by[l][1])}%"></i></div><span>${by[l][0]}/${by[l][1]}</span></div>`).join('')}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      ${wrongIds.length ? `<button class="btn" id="rw">ทำข้อที่ผิด/ไม่ได้ตอบซ้ำ (${wrongIds.length})</button>` : ''}
+      ${s.flags.length ? `<button class="btn ghost" id="rf">ทำข้อที่ปักธงซ้ำ (${s.flags.length})</button>` : ''}
+      <button class="btn ghost" id="rv1">ดูทีละข้อ</button><button class="btn ghost" id="again">ทำชุดนี้ใหม่</button><button class="btn ghost" id="hm">เมนู</button></div>
+  </div>
+  <div class="tabs">${[['all','ทั้งหมด'],['bad','ผิด'],['skip','ไม่ได้ตอบ'],['flag','ปักธง'],['ok','ถูก']].map(([k,t]) => `<button data-t="${k}" class="${rvTab===k?'on':''}">${t} (${G[k].length})</button>`).join('')}</div>
+  <div>${G[rvTab].length ? G[rvTab].map(id => reviewCard(id, s.ans[id], s.ids.indexOf(id)+1)).join('') : '<div class="empty">ไม่มีข้อในหมวดนี้</div>'}</div>`;
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { rvTab = b.dataset.t; result(); });
+  bindStars();
+  if (wrongIds.length) $('#rw').onclick = () => startSession('retry', 'ทำซ้ำ: ข้อที่ผิด', wrongIds);
+  if (s.flags.length) $('#rf').onclick = () => startSession('retry', 'ทำซ้ำ: ข้อที่ปักธง', s.flags.slice());
+  $('#rv1').onclick = () => { s.idx = 0; go('quiz'); };
+  $('#again').onclick = () => startSession(s.deck, s.label, s.ids);
+  $('#hm').onclick = () => go('home');
+}
+function reviewCard(id, a, num){
+  const q = Q[id], st = a === undefined ? '' : a === 0 ? 'ok' : 'bad';
+  return `<details class="rv ${st}"><summary><span class="tag lec" style="--c:${COLOR[q.lec]}">${num ? 'ข้อ ' + num : 'Lec ' + q.lec}</span>
+    <span class="s"><b>${esc(q.topic)}</b><br>${esc(q.stem.length > 110 ? q.stem.slice(0,110) + '…' : q.stem)}</span>
+    <button class="star ${isMark(id)?'on':''}" data-mark="${id}" title="บุ๊กมาร์ก">${isMark(id)?'★':'☆'}</button></summary>
+    <div class="inner"><p class="stem" style="font-size:.95rem">${esc(q.stem)}</p>
+    ${q.opts.map((o,i) => `<div class="opt ${i===0?'ok':i===a?'bad':''}"><span class="let">${i===0?'✓':i===a?'✗':'·'}</span><span class="body">${esc(o.t)}${i===a?'<span class="me">คุณเลือก</span>':''}<div class="why">${esc(o.why)}</div></span></div>`).join('')}
+    <div class="box"><h4>หลักการใช้ยา · ควร / ไม่ควร</h4>${esc(q.principle)}</div>
+    <div class="box pearl"><h4>HIGH-YIELD</h4>${esc(q.pearl)}</div>
+    <div class="note">แหล่ง: ${esc(q.src)}${q.note ? '<br>หมายเหตุ: ' + esc(q.note) : ''}</div></div></details>`;
+}
+function bindStars(){
+  document.querySelectorAll('[data-mark]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); markToggle(b.dataset.mark);
+    const on = isMark(b.dataset.mark); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; });
 }
 
+/* ---------- BROWSE ---------- */
+function browse(){
+  $('#app').innerHTML = `
+  <div class="qbar"><div class="qtop"><button class="btn ghost" id="hm" style="padding:6px 11px">←</button><div class="name">คลังโจทย์ + เฉลย</div></div></div>
+  <input class="search" id="sq" placeholder="ค้นหา เช่น Naloxone, ไต, ตั้งครรภ์, Ketamine" value="${esc(brQ)}">
+  <div class="tabs" id="lf">${['all','5','6','7','8','mark'].map(l => `<button data-l="${l}" class="${brLec===l?'on':''}">${l==='all'?'ทั้งหมด':l==='mark'?'★ บุ๊กมาร์ก':'Lec '+l}</button>`).join('')}</div>
+  <div id="bl"></div>`;
+  const list = () => {
+    const t = brQ.trim().toLowerCase();
+    const ids = ALL.filter(id => { const q = Q[id];
+      if (brLec === 'mark' ? !isMark(id) : brLec !== 'all' && String(q.lec) !== brLec) return false;
+      return !t || JSON.stringify(q).toLowerCase().includes(t); });
+    $('#bl').innerHTML = `<div class="note" style="margin-bottom:6px">${ids.length} ข้อ</div>` + (ids.map(id => reviewCard(id)).join('') || '<div class="empty">ไม่พบโจทย์</div>');
+    bindStars();
+  };
+  $('#sq').oninput = e => { brQ = e.target.value; list(); };
+  document.querySelectorAll('#lf button').forEach(b => b.onclick = () => { brLec = b.dataset.l; browse(); });
+  $('#hm').onclick = () => go('home');
+  list();
+}
+
+/* ---------- KEYS ---------- */
 document.addEventListener('keydown', e => {
-  const n = $('#next'); if (n && (e.key === 'Enter' || e.key === 'ArrowRight')) { n.click(); return; }
-  const k = '1234'.indexOf(e.key); const bs = document.querySelectorAll('.opt'); if (k >= 0 && bs[k] && !bs[k].disabled) bs[k].click();
+  if (view !== 'quiz' || $('#modal').innerHTML || e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey) return;
+  const k = e.key.toLowerCase(), i = '1234'.indexOf(k);
+  if (i >= 0){ const b = document.querySelectorAll('button.opt')[i]; if (b && !b.disabled) b.click(); }
+  else if (k === 'arrowleft') move(-1);
+  else if (k === 'arrowright' || k === 'enter'){ e.preventDefault(); $('#nx')?.click(); }
+  else if (k === 'f' && !S.session.done) toggleFlag();
+  else if (k === 'b') toggleMark();
 });
-menu();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (S.theme === 'auto') applyLook(); });
+applyLook(); render();
 </script>
-<!--auto-home-btn-->
-<a href="index.html" class="auto-home-btn" aria-label="กลับไปหน้าเมนู">&#8592; เมนู</a>
-<style>
-.auto-home-btn{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;background:#ffffff;color:#1f2937;border:1px solid rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.18);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.auto-home-btn:hover,.auto-home-btn:focus-visible{background:#f3f4f6;outline:none}
-@media (prefers-color-scheme:dark){.auto-home-btn{background:#1f2937;color:#f3f4f6;border-color:rgba(255,255,255,.2)}.auto-home-btn:hover,.auto-home-btn:focus-visible{background:#374151}}
-@media print{.auto-home-btn{display:none!important}}
-</style>
 </body>
 </html>
