@@ -6,25 +6,31 @@
 <meta name="color-scheme" content="light dark">
 <title>MedRecall · คลังข้อสอบแยก block</title>
 <style>
-:root{--bg:#e9ecee;--paper:#f5f7f7;--ink:#2b3336;--sub:#5d686c;--line:#d0d7da;--brand:#3b5866}
-@media(prefers-color-scheme:dark){:root{--bg:#1b2023;--paper:#23292c;--ink:#ccd3d5;--sub:#929da1;--line:#343c40;--brand:#9db8c4}}
+:root{--bg:#f0eef7;--paper:#fdfcff;--ink:#292342;--sub:#655f7d;--line:#d9d4e8;--brand:#51419e;--hero:#43358c;--pupil:21px;--mixc:#000;--mixp:0%}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1726;--paper:#262236;--ink:#dcd7ea;--sub:#a39dba;--line:#3a3450;--brand:#b0a2f0;--hero:#352a6b;--pupil:43px;--mixc:#fff;--mixp:42%}}
+[style*="--c:"]{--t:color-mix(in srgb,var(--c),var(--mixc) var(--mixp))}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Sarabun","Leelawadee UI","Thonburi","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:660px;margin:0 auto;padding:36px 20px 80px}
 h1{font-size:1.55rem;line-height:1.35;margin:0;font-weight:600}
 .lead{color:var(--sub);margin:2px 0 20px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
-#q{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+#q{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:10px 18px}
 nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:10px}
-nav a{text-decoration:none;color:var(--sub);font-size:.94rem;padding:2px 0}
+nav a{text-decoration:none;color:var(--t);font-weight:600;font-size:.94rem;padding:2px 0}
 nav a:hover{color:var(--ink)}
-section{padding-top:34px;scroll-margin-top:130px}
-h2{font-size:1.1rem;margin:0 0 6px;font-weight:600}
-.grid{border-top:1px solid var(--line)}
+.hero{display:block;text-decoration:none;background:var(--hero);color:#fff;border-radius:22px;padding:26px 24px;margin:18px 0;position:relative;overflow:hidden;min-height:200px}
+.hero b{display:block;font-size:1.7rem;line-height:1.35;max-width:62%}.hero p{margin:6px 0 16px;color:#dcd5f7;max-width:58%;line-height:1.55}
+.hero span{position:relative;display:inline-block;background:#ffd9e6;color:#4a1430;border-radius:99px;padding:9px 20px;font-weight:600}
+.eye{position:absolute;right:-46px;top:50%;width:230px;height:230px;margin-top:-115px}.pupil{r:var(--pupil)}
+@media(max-width:560px){.eye{width:190px;height:190px;margin-top:-95px;right:-82px}.hero h1,.hero b{font-size:1.5rem;max-width:66%}.hero p{max-width:62%}}
+section{padding-top:32px;scroll-margin-top:110px}
+h2{display:inline-block;font-size:1rem;margin:0 0 10px;font-weight:600;color:#fff;background:var(--c);border-radius:99px;padding:3px 16px}
+.grid{background:var(--paper);border-radius:14px;padding:2px 18px}.card:last-child{border:0!important}.name{font-weight:600}
 .card{display:flex;gap:16px;justify-content:space-between;align-items:baseline;text-decoration:none;color:inherit;padding:13px 0;border-bottom:1px solid var(--line)}
-.card:hover .name{color:var(--brand)}
+.card:hover .name{color:var(--t)}
 a:focus-visible,#q:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.kind{font-size:.88rem;color:var(--sub);flex:none}
+.kind{font-size:.88rem;color:var(--t);font-weight:600;flex:none}
 .desc{font-size:.92rem;color:var(--sub);line-height:1.6}
 .empty{color:var(--sub);padding:40px 0}
 [hidden]{display:none!important}
@@ -34,6 +40,7 @@ a:focus-visible,#q:focus-visible{outline:2px solid var(--brand);outline-offset:2
 <div class="wrap">
   <h1>MedRecall</h1>
   <p class="lead">คลังข้อสอบและ flashcard แยกตาม block</p>
+  <a class="hero" id="hero" href="20-EXAM-hi-brain-past-paper-mock.html"><b>ข้อสอบจำลอง Hi&nbsp;Brain</b><p>238 ข้อ พร้อมเฉลย</p><span>เข้าทำข้อสอบ</span></a>
   <div class="bar">
     <input id="q" type="search" placeholder="ค้นหา เช่น ตา, pharmacology, flashcard" aria-label="ค้นหาชุดข้อสอบ">
     <nav id="nav" aria-label="เลือก block"></nav>
@@ -45,10 +52,10 @@ a:focus-visible,#q:focus-visible{outline:2px solid var(--brand);outline-offset:2
 /* เพิ่มชุดใหม่: ใส่ [ไฟล์, ชนิด, ชื่อ, คำอธิบาย] ใน block ที่ต้องการ
    ไฟล์ .html ใหม่ที่ยังไม่ใส่ จะถูกจัดเข้า block ตามคำในชื่อไฟล์ (match) ให้อัตโนมัติ */
 const BLOCKS = [
-  {id:'hi-brain', name:'Hi Brain', full:'Higher Brain Function and Special Sensation', match:/hi-?brain|special-?sens/i, items:[
+  {id:'hi-brain', c:'#b83268', name:'Hi Brain', full:'Higher Brain Function and Special Sensation', match:/hi-?brain|special-?sens/i, items:[
     ['20-EXAM-hi-brain-past-paper-mock.html','ข้อสอบ','ข้อสอบจำลองรวมโพย','238 ข้อ: อ.สุเมธ 100 · TBL ตาและหู · MED18 Block 5 และ Block 9 มีโหมดจำลองสอบ 120 ข้อ'],
   ]},
-  {id:'neuro', name:'Neuro', full:'Nervous System', match:/neuro|cbd|brain|cns/i, items:[
+  {id:'neuro', c:'#4e4bc4', name:'Neuro', full:'Nervous System', match:/neuro|cbd|brain|cns/i, items:[
     ['14-EXAM-neuro-mcq-exam-1.html','ข้อสอบ','Neuro MCQ Exam 1','51 ข้อ จาก TBL, PBL, CBD, Lecture 1–4'],
     ['15-EXAM-neuro-mcq-exam-1-set-2.html','ข้อสอบ','Neuro MCQ Exam 1 · Set 2','51 ข้อ เน้นหลอดเลือด, ventricle, Brodmann area, tract'],
     ['16-EXAM-neuro-pharmacology-lec5-8-scenario-mock.html','ข้อสอบ','Pharmacology Lec 5–8','40 ข้อ ยาคลายกล้ามเนื้อ, opioid, ยาแก้ปวด, ยาชาและยาสลบ'],
@@ -58,26 +65,27 @@ const BLOCKS = [
     ['19-CASE-cbd-cns-infection-nine-cases-detailed.html','Case','CbD 9 เคส ติดเชื้อระบบประสาท (ละเอียด)','สรุป 3 ชั้น + flashcard 32 ใบ + quiz 24 ข้อ'],
     ['17-CASE-cbd-round-2-nine-cases.html','Case','CbD รอบ 2 · 9 เคส','การดำเนินโรค, investigation, การรักษา'],
   ]},
-  {id:'endocrine', name:'Endocrine', full:'Endocrine System', match:/endocrin/i, items:[
+  {id:'endocrine', c:'#7a42b3', name:'Endocrine', full:'Endocrine System', match:/endocrin/i, items:[
     ['Endocrine Exam 1 Mock.html','ข้อสอบ','Endocrine Exam 1','Set 1'],
     ['Endocrine Exam 1 · Set 2 Mock.html','ข้อสอบ','Endocrine Exam 1 · Set 2',''],
     ['Endocrine Exam 1 · Set 3 Mock.html','ข้อสอบ','Endocrine Exam 1 · Set 3',''],
     ['endocrine-exam1-set4-no-guess.html','ข้อสอบ','Endocrine Exam 1 · Set 4','แบบเดาจากตัวเลือกไม่ได้'],
   ]},
-  {id:'msk-skin', name:'กระดูก กล้ามเนื้อ ผิวหนัง', full:'Musculoskeletal and Integumentary System', match:/derm|skin|bone|joint|muscul|msk/i, items:[
+  {id:'msk-skin', c:'#a35a08', name:'กระดูก กล้ามเนื้อ ผิวหนัง', full:'Musculoskeletal and Integumentary System', match:/derm|skin|bone|joint|muscul|msk/i, items:[
     ['pathology-bone-joint-soft-tissue-tumor-exam.html','ข้อสอบ','Bone, Joint & Soft Tissue Tumor','Pathology พร้อมเฉลยละเอียด'],
     ['dermpath_exam.html','ข้อสอบ','Dermatopathology Exam','พร้อมเฉลยละเอียด'],
     ['dermpath.html','ข้อสอบ','EXAM SKIN SUMET MODULE 185','พร้อมเฉลยละเอียด'],
   ]},
-  {id:'infection', name:'ติดเชื้อและยาต้านจุลชีพ', full:'Infectious Disease and Antimicrobial Drugs', match:/anti(biotic|viral|fungal|microb)|parasit|infect|micro/i, items:[
+  {id:'infection', c:'#13756d', name:'ติดเชื้อและยาต้านจุลชีพ', full:'Infectious Disease and Antimicrobial Drugs', match:/anti(biotic|viral|fungal|microb)|parasit|infect|micro/i, items:[
     ['antibiotics.html','Flashcard','Antimicrobial','ยาต้านแบคทีเรีย 76 ใบ'],
     ['antiviral-antifungal-antiparasitic.html','Flashcard','Antiviral / Antifungal / Antiparasitic','42 ใบ'],
     ['flashcards_pro.html','Flashcard','Parasitology','โปรโตซัว หนอนพยาธิ แมลง 32 ใบ'],
   ]},
-  {id:'other', name:'รายวิชาอื่น', full:'พื้นฐานวิชาชีพเวชกรรม และไฟล์ที่ยังไม่จัด block', match:/./, items:[
+  {id:'other', c:'#5f5a75', name:'รายวิชาอื่น', full:'พื้นฐานวิชาชีพเวชกรรม และไฟล์ที่ยังไม่จัด block', match:/./, items:[
     ['11-EXAM-mock-final-fundamental-medical-profession-1.html','ข้อสอบ','พื้นฐานวิชาชีพเวชกรรม 1','ข้อสอบจำลอง final'],
   ]},
 ];
+const EYE = `<svg class="eye" viewBox="0 0 230 230" aria-hidden="true"><circle cx="115" cy="115" r="112" fill="#f4eefe"/><circle cx="115" cy="115" r="82" fill="#c8467a"/>${Array.from({length:60},(_,i)=>{const a=i*Math.PI/30,p=r=>(115+r*Math.cos(a)).toFixed(1)+' '+(115+r*Math.sin(a)).toFixed(1);return `<path d="M${p(24)}L${p(i%2?79:70)}" stroke="${i%3?'#f3a3c1':'#8e2857'}" stroke-width="2.6" stroke-linecap="round"/>`}).join('')}<circle cx="115" cy="115" r="82" fill="none" stroke="#6d1c43" stroke-width="5"/><circle class="pupil" cx="115" cy="115" r="21" fill="#1d1636"/><circle cx="96" cy="90" r="9" fill="#fff"/></svg>`;
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -87,12 +95,13 @@ function render(){
   $('main').innerHTML = BLOCKS.map(b => {
     const hit = b.items.filter(it => [b.name, b.full, ...it].join(' ').toLowerCase().includes(t));
     shown += hit.length;
-    return hit.length ? `<section id="${b.id}"><h2>${esc(b.name)}</h2><div class="grid">` +
+    return hit.length ? `<section id="${b.id}" style="--c:${b.c}"><h2>${esc(b.name)}</h2><div class="grid">` +
       hit.map(([f,k,n,d]) => `<a class="card" href="${encodeURIComponent(f)}"><div><div class="name">${esc(n)}</div>${d ? `<div class="desc">${esc(d)}</div>` : ''}</div><div class="kind">${esc(k)}</div></a>`).join('') + '</div></section>' : '';
   }).join('');
   $('none').hidden = shown > 0;
 }
-$('nav').innerHTML = BLOCKS.map(b => `<a href="#${b.id}">${esc(b.name)}</a>`).join('');
+$('hero').insertAdjacentHTML('afterbegin', EYE);
+$('nav').innerHTML = BLOCKS.map(b => `<a href="#${b.id}" style="--c:${b.c}">${esc(b.name)}</a>`).join('');
 $('nav').onclick = () => { if ($('q').value){ $('q').value = ''; render(); } };
 $('q').oninput = render;
 render();
